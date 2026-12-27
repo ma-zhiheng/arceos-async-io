@@ -1,0 +1,48 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.67s
+     Running `/root/os-env/tgoskits-s4-target-1/debug/tg-xtask clippy --package arceos-s4-window-bench`
+clippy started at: 2026-12-09 16:31:59 +0800
+running clippy for 1 package(s) with 3 check(s) from /root/os-env/tgoskits-async-io-s4
+[1/3] arceos-s4-window-bench (base, target: riscv64gc-unknown-linux-musl)
+          cd /root/os-env/tgoskits-async-io-s4 && AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany CARGO_UNSTABLE_JSON_TARGET_SPEC=true CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector cargo clippy --no-deps -p arceos-s4-window-bench --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z json-target-spec -Z build-std=std,panic_abort -- -D warnings
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s4/memory/dma-api)
+    Checking s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-async-io-s4/components/s4-bench-metrics)
+    Checking rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s4/drivers/interface/rdif-block)
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s4/components/axklib)
+    Checking nvme-driver v0.8.2 (/root/os-env/tgoskits-async-io-s4/drivers/blk/nvme-driver)
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s4/fs/ax-block)
+    Checking ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s4/drivers/ax-driver)
+    Checking ax-fs-ng v0.11.2 (/root/os-env/tgoskits-async-io-s4/fs/ax-fs-ng)
+    Checking axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s4/platforms/axplat-dyn)
+    Checking ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axhal)
+    Checking ax-ipi v0.6.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axipi)
+    Checking ax-mm v0.8.4 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axmm)
+    Checking axfs-backends v0.1.0 (/root/os-env/tgoskits-async-io-s4/fs/axfs-backends)
+    Checking ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axruntime)
+    Checking ax-api v0.8.6 (/root/os-env/tgoskits-async-io-s4/os/arceos/api/arceos_api)
+    Checking ax-posix-api v0.6.8 (/root/os-env/tgoskits-async-io-s4/os/arceos/api/arceos_posix_api)
+    Checking ax-std v0.7.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/ulib/axstd)
+    Checking arceos-s4-window-bench v0.1.0 (/root/os-env/tgoskits-async-io-s4/apps/arceos/s4-window-bench)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.44s
+ok: arceos-s4-window-bench (base, target: riscv64gc-unknown-linux-musl)
+[2/3] arceos-s4-window-bench (feature: arceos, target: riscv64gc-unknown-linux-musl)
+          cd /root/os-env/tgoskits-async-io-s4 && AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany CARGO_UNSTABLE_JSON_TARGET_SPEC=true CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector cargo clippy --no-deps -p arceos-s4-window-bench --no-default-features --features arceos --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z json-target-spec -Z build-std=std,panic_abort -- -D warnings
+    Checking arceos-s4-window-bench v0.1.0 (/root/os-env/tgoskits-async-io-s4/apps/arceos/s4-window-bench)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.52s
+ok: arceos-s4-window-bench (feature: arceos, target: riscv64gc-unknown-linux-musl)
+[3/3] arceos-s4-window-bench (feature: bounded, target: riscv64gc-unknown-linux-musl)
+          cd /root/os-env/tgoskits-async-io-s4 && AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany CARGO_UNSTABLE_JSON_TARGET_SPEC=true CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector cargo clippy --no-deps -p arceos-s4-window-bench --no-default-features --features bounded --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z json-target-spec -Z build-std=std,panic_abort -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s4/fs/ax-block)
+    Checking ax-fs-ng v0.11.2 (/root/os-env/tgoskits-async-io-s4/fs/ax-fs-ng)
+    Checking axfs-backends v0.1.0 (/root/os-env/tgoskits-async-io-s4/fs/axfs-backends)
+    Checking ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axruntime)
+    Checking ax-api v0.8.6 (/root/os-env/tgoskits-async-io-s4/os/arceos/api/arceos_api)
+    Checking ax-posix-api v0.6.8 (/root/os-env/tgoskits-async-io-s4/os/arceos/api/arceos_posix_api)
+    Checking ax-std v0.7.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/ulib/axstd)
+    Checking arceos-s4-window-bench v0.1.0 (/root/os-env/tgoskits-async-io-s4/apps/arceos/s4-window-bench)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.06s
+ok: arceos-s4-window-bench (feature: bounded, target: riscv64gc-unknown-linux-musl)
+clippy summary: 1 package(s), 3 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 3, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-09 16:32:05 +0800
+clippy elapsed: 5s
+all clippy checks passed

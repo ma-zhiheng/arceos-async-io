@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "rustc",
+    "--print",
+    "sysroot"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020251.034116Z/rust-sysroot.resources.txt",
+    "--",
+    "rustc",
+    "--print",
+    "sysroot"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-09T02:02:56.796414+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05643288199999574,
+  "cumulative_child_max_rss_kib": 41308,
+  "log_sha256": "d7dd3debdf9dadfbc90476699bddad6d1650429f7bf344d6ea4aad74e53d4a81"
+}

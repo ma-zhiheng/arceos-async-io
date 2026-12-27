@@ -1,0 +1,8 @@
+args = ["-machine", "virt", "-cpu", "rv64", "-m", "256M", "-smp", "1", "-nographic", "-drive", "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-2-backend-0/images-data/s1-root-fat32.img", "-device", "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3", "-drive", "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-2-backend-0/images-data/s1-data.img", "-device", "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3", "-append", "root=/dev/nvme0n1"]
+timeout = 1200
+uefi = false
+to_bin = false
+fail_regex = ["(?i)\\bpanic(?:ked)?\\b", "S4_FAIL"]
+
+[[shell_check_steps]]
+success_regex = ["S4_PASS"]

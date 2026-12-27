@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "config",
+    "core.longpaths",
+    "true"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-checkpoint-judlpirn\\source",
+  "started_utc": "2026-12-10T01:11:59.380463+00:00",
+  "elapsed_seconds": 0.05023720000008325,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

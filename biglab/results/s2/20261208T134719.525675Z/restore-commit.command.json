@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "test: restore full asynchronous group draining"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134719.525675Z/restore-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "test: restore full asynchronous group draining"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s2",
+  "started_utc": "2026-12-08T13:54:33.404043+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.0681824139999776,
+  "cumulative_child_max_rss_kib": 1698612,
+  "log_sha256": "9a132fe465448a5159d3a4591282c29c6cc62cd833eab7d2dceabd6a30527739"
+}

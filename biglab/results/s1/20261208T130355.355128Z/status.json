@@ -1,0 +1,6 @@
+{
+  "status": "blocked_or_failed",
+  "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T130355.355128Z\\wsl-run.log",
+  "actual_acceptance": false,
+  "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T130355.355128Z"
+}

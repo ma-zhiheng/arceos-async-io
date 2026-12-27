@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "-machine",
+    "virt",
+    "-cpu",
+    "rv64",
+    "-m",
+    "256M",
+    "-smp",
+    "1",
+    "-nographic",
+    "-drive",
+    "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-1-backend-0/images-data/s1-root-fat32.img",
+    "-device",
+    "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+    "-drive",
+    "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-1-backend-0/images-data/s1-data.img",
+    "-device",
+    "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+    "-append",
+    "root=/dev/nvme0n1",
+    "-kernel",
+    "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+    "-initrd",
+    "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio"
+  ],
+  "executable": "/usr/bin/qemu-system-riscv64",
+  "pid": 6294,
+  "kernel_path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+  "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114",
+  "started_monotonic": 528.332639002,
+  "max_rss_kib": 97688,
+  "boot_artifacts": {
+    "-kernel": {
+      "path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+      "sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    "-initrd": {
+      "path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio",
+      "sha256": "80083eacb09e5a227f593986916fc78c1452fab5b3c473a74c7d79e64aa1efd1"
+    }
+  },
+  "user_seconds": 28.57,
+  "system_seconds": 5.79,
+  "observed_elapsed_seconds": 47.50062527200009,
+  "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+}

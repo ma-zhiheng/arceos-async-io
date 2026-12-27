@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/axklib/src/dma.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/axklib/src/dma.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:17:02.903165+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05988939999997456,
+  "log_sha256": "626abdfc2aac9b1a7295f889abc6bb7153aee7065ca559f357dd76232680d871"
+}

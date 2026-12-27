@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:components/s4-bench-metrics/src/lib.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/build/base-29.resources.txt",
+    "--",
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:components/s4-bench-metrics/src/lib.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:41:01.311182+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.059431919000004996,
+  "cumulative_child_max_rss_kib": 56100,
+  "log_sha256": "0e1f716e415a6f84926ed3d6aa357bfa66f2e5200f772a5cc20db52cec05a458"
+}

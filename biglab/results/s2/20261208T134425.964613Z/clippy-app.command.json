@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s2-async-batch"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134425.964613Z/clippy-app.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s2-async-batch"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s2",
+  "started_utc": "2026-12-08T13:45:24.654004+00:00",
+  "exit_code": 1,
+  "elapsed_seconds": 16.567384989000004,
+  "cumulative_child_max_rss_kib": 369572,
+  "log_sha256": "1f0a036ba70b2dc56dec057da035b18ec51acafaa3bf604f9ab30b779c549c50"
+}

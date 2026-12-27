@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--name-only"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T022833.311491Z/restore-staged.resources.txt",
+    "--",
+    "git",
+    "diff",
+    "--cached",
+    "--name-only"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:31:40.488602+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.057579054000001406,
+  "cumulative_child_max_rss_kib": 1236920,
+  "log_sha256": "d6841b2aa200308529ff9a9d9437f543c515676b5abfe4344f8d101448f649d4"
+}

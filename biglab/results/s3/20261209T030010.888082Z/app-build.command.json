@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s3-bounded-io",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/build.toml"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/app-build.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s3-bounded-io",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/build.toml"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T03:05:06.828596+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 20.544970233999948,
+  "cumulative_child_max_rss_kib": 1237876,
+  "log_sha256": "6844c4dfe618fdb30ed4d10824e587991cdf129122ffb624ee0751fe96a5c66c"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:components/axklib/src/dma.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:17:11.843922+00:00",
+  "elapsed_seconds": 0.048509199999898556,
+  "exit_code": 0,
+  "log_sha256": "f4ade100659fc99989985cfcac7689208f2451af6afe9c41a737205ae60787da"
+}

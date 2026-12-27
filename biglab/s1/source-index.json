@@ -1,0 +1,117 @@
+{
+  "commit": "ba171450980e05fbec4dd646a2319eabc2ffaa95",
+  "retrieved_on": "2026-12-08",
+  "retrieval": "GitHub connector, pinned source text; not a local build",
+  "sources": [
+    {
+      "path": "Cargo.toml",
+      "lines": 378,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/Cargo.toml"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "lines": 12,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/rust-toolchain.toml"
+    },
+    {
+      "path": "fs/ax-block/src/access.rs",
+      "lines": 899,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/access.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/mod.rs",
+      "lines": 613,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/mod.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/lifecycle/mod.rs",
+      "lines": 1697,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/lifecycle/mod.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/lifecycle/io.rs",
+      "lines": 354,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/lifecycle/io.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/lifecycle/device.rs",
+      "lines": 1082,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/lifecycle/device.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/lifecycle/submission.rs",
+      "lines": 261,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/lifecycle/submission.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/completion.rs",
+      "lines": 995,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/completion.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/hctx/mod.rs",
+      "lines": 1036,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/hctx/mod.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/hctx/submission.rs",
+      "lines": 331,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/hctx/submission.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/irq.rs",
+      "lines": 687,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/irq.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/dma.rs",
+      "lines": 58,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/dma.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/io_stats.rs",
+      "lines": 224,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/io_stats.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/runtime/metrics.rs",
+      "lines": 135,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/runtime/metrics.rs"
+    },
+    {
+      "path": "fs/ax-block/src/block/cache/device.rs",
+      "lines": 298,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/fs/ax-block/src/block/cache/device.rs"
+    },
+    {
+      "path": "components/ax-task/src/executor/mod.rs",
+      "lines": 646,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/components/ax-task/src/executor/mod.rs"
+    },
+    {
+      "path": "components/ax-task/src/executor/block_on.rs",
+      "lines": 74,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/components/ax-task/src/executor/block_on.rs"
+    },
+    {
+      "path": "os/arceos/modules/axruntime/src/fs/block.rs",
+      "lines": 496,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/os/arceos/modules/axruntime/src/fs/block.rs"
+    },
+    {
+      "path": "drivers/interface/rdif-block/src/hardware.rs",
+      "lines": 339,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/drivers/interface/rdif-block/src/hardware.rs"
+    },
+    {
+      "path": "drivers/blk/nvme-driver/src/block/io_queue.rs",
+      "lines": 680,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/drivers/blk/nvme-driver/src/block/io_queue.rs"
+    },
+    {
+      "path": "scripts/axbuild/src/arceos/mod.rs",
+      "lines": 585,
+      "url": "https://github.com/rcore-os/tgoskits/blob/ba171450980e05fbec4dd646a2319eabc2ffaa95/scripts/axbuild/src/arceos/mod.rs"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Debian",
+    "--user",
+    "root",
+    "--exec",
+    "bash",
+    "-lc",
+    "if [ -f \"$HOME/.cargo/env\" ]; then . \"$HOME/.cargo/env\"; fi; exec python3 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s2.py' run"
+  ],
+  "executed_argv": [
+    "wsl.exe",
+    "-d",
+    "Debian",
+    "--user",
+    "root",
+    "--exec",
+    "bash",
+    "-lc",
+    "if [ -f \"$HOME/.cargo/env\" ]; then . \"$HOME/.cargo/env\"; fi; exec python3 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s2.py' run"
+  ],
+  "cwd": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887",
+  "started_utc": "2026-12-08T13:41:02.787330+00:00",
+  "exit_code": 1,
+  "elapsed_seconds": 72.41596420000042,
+  "log_sha256": "43f90cd7e8bfaccaed68651e085642b680b4c2947f6f812c2184d2a65d2353b6"
+}

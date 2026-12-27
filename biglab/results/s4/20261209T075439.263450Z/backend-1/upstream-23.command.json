@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/axklib/src/dma.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075439.263450Z/backend-1/upstream-23.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/axklib/src/dma.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T07:55:26.948514+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.07982285399999967,
+  "cumulative_child_max_rss_kib": 56124,
+  "log_sha256": "626abdfc2aac9b1a7295f889abc6bb7153aee7065ca559f357dd76232680d871"
+}

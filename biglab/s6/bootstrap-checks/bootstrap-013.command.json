@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "git",
+    "bundle",
+    "create",
+    "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\s6\\s3-checkpoint.bundle",
+    "refs/heads/s6-s3-checkpoint"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-checkpoint-judlpirn\\source",
+  "started_utc": "2026-12-10T01:12:11.508023+00:00",
+  "elapsed_seconds": 0.7492630000001554,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

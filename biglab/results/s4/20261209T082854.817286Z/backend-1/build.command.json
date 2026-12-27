@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s4-window-bench",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-1/build.toml"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-1/build.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s4-window-bench",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-1/build.toml"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T08:30:10.318184+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 34.35784503699999,
+  "cumulative_child_max_rss_kib": 307048,
+  "log_sha256": "3dfbc50e4f6f79514c9cfc735068a71a8225483fa4e4777b2bfab9d3b75eb2ec"
+}

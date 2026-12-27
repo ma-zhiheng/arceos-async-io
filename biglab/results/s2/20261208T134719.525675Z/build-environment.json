@@ -1,0 +1,6 @@
+{
+  "toolchain": "nightly-2026-11-13",
+  "jobs": "2",
+  "inherited_axtest_flag": false,
+  "application_reports_actual_cfg_axtest": true
+}

@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "cases": {
+    "s5": {
+      "status": "passed",
+      "files": 37,
+      "mapping": {
+        "stage": "s5",
+        "checkpoint_mapping": true,
+        "historical_checkpoint": "cc6684d51981156eaf64756b3c78a1c821905d38",
+        "effective_checkpoint": "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361",
+        "content_metadata": "s6/s3-checkpoint.json",
+        "content_metadata_sha256": "bd98b6ca253217e2f81085f06787541f23610ea7f8bf91b84fdb031ef3095ed5"
+      }
+    },
+    "s4-0": {
+      "status": "passed",
+      "files": 7,
+      "mapping": {
+        "stage": "s4",
+        "checkpoint_mapping": true,
+        "historical_checkpoint": "cc6684d51981156eaf64756b3c78a1c821905d38",
+        "effective_checkpoint": "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361",
+        "content_metadata": "s6/s3-checkpoint.json",
+        "content_metadata_sha256": "bd98b6ca253217e2f81085f06787541f23610ea7f8bf91b84fdb031ef3095ed5"
+      }
+    },
+    "s4-1": {
+      "status": "passed",
+      "files": 35,
+      "mapping": {
+        "stage": "s4",
+        "checkpoint_mapping": true,
+        "historical_checkpoint": "cc6684d51981156eaf64756b3c78a1c821905d38",
+        "effective_checkpoint": "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361",
+        "content_metadata": "s6/s3-checkpoint.json",
+        "content_metadata_sha256": "bd98b6ca253217e2f81085f06787541f23610ea7f8bf91b84fdb031ef3095ed5"
+      }
+    }
+  },
+  "scope": "Fresh portable Git restoration and real legacy source preparation; no additional native performance study."
+}

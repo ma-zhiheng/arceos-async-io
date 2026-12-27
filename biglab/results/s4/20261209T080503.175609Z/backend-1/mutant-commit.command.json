@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "bench: fixed S4 matched-work measurement"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T080503.175609Z/backend-1/mutant-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "bench: fixed S4 matched-work measurement"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T08:12:13.362015+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.11963135000002012,
+  "cumulative_child_max_rss_kib": 1943172,
+  "log_sha256": "45e4fe3b5126461b406221225c921bab991cb9bfb4d56247a4f5e199f941f8bb"
+}

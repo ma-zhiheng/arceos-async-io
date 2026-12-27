@@ -1,0 +1,170 @@
+{
+  "status": "passed",
+  "reviewed_utc": "2026-12-09T03:07:41.183715+00:00",
+  "action": "Windows/Linux revalidation of actual logs, three data images, source inputs, lock entries and patch reconstruction",
+  "runs": [
+    {
+      "run": 1,
+      "log_sha256": "3b607604b84f81b13324cad2d58e30834b77ec1b8dd259cfbd4338db824196fd",
+      "trace_sha256": "137e7f99c565947580fa170929afdd9c4303c9b36f9f5e1b349d49d2bd38a859",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+      }
+    },
+    {
+      "run": 2,
+      "log_sha256": "257b996c1581991e483c2a59fedd6b1c57e04b9d56b9159adf291f7aacc6066f",
+      "trace_sha256": "dead0bc703f57e6515fc470be8fc0ec0c819e6e38ed659eca3b7e62a2a97dd05",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+      }
+    },
+    {
+      "run": 3,
+      "log_sha256": "992e4bdec12eab54bcf3c8535e72a9b663ee16cdb8a3b41751591f68f70fc647",
+      "trace_sha256": "6fb78dd6880b4b1dc609365b90b17d09b1bda979e84ee2c2de2f3a84df0731d0",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+      }
+    }
+  ],
+  "checks": {
+    "format": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clippy-block": {
+      "exit_code": 0,
+      "log_sha256": "166fe3a1c514a3f061b5ff0dcd79003f88a9aaec77c6f9680c604a9ad720e3cd"
+    },
+    "clippy-dma": {
+      "exit_code": 0,
+      "log_sha256": "122b20fa88e0ff1297b4f0843980f19561953e23eed05b24ce5556dc2144ed95"
+    },
+    "clippy-allocator": {
+      "exit_code": 0,
+      "log_sha256": "9c14b128148f5c5f60a87dd19ca55a6d1b11d1ac34f4890425d0d3bd53af2f2e"
+    },
+    "clippy-app": {
+      "exit_code": 0,
+      "log_sha256": "6f6e8191d81c928660c2906ff71756d90d034fba5013823e2720cc3c47775a60"
+    },
+    "std-tests-red": {
+      "exit_code": 1,
+      "log_sha256": "7d4582e280bbcadea0994360a772bd6fc9fbfc7a0ea9dd8b8971093c55c9a797"
+    },
+    "std-tests": {
+      "exit_code": 0,
+      "log_sha256": "28f9e117cdc58a65f5d0a49ae703f7887c70a271ba8f8651fafdf8103d7b03e8"
+    },
+    "app-build": {
+      "exit_code": 0,
+      "log_sha256": "6844c4dfe618fdb30ed4d10824e587991cdf129122ffb624ee0751fe96a5c66c"
+    },
+    "final-source-status": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "packages_passed": [
+    "ax-net",
+    "ax-hal",
+    "dma-api",
+    "ax-driver",
+    "ahci-driver",
+    "rdif-block",
+    "aic8800",
+    "rdif-eth",
+    "ax-runtime",
+    "ax-block",
+    "ax-fs-ng",
+    "axfs-backends",
+    "axklib",
+    "rd-net",
+    "sdmmc-host",
+    "sdmmc-protocol",
+    "cqhci-host",
+    "crab-usb",
+    "sdhci-host",
+    "dwmmc-host",
+    "intel-hda",
+    "motorcomm-yt6801",
+    "nvme-driver",
+    "realtek-rtl8125",
+    "rockchip-jpeg",
+    "rockchip-npu",
+    "rockchip-rga",
+    "rockchip-soc",
+    "sg200x-audio",
+    "ax-display",
+    "ax-posix-api",
+    "axvm",
+    "virtualization-tests",
+    "media-uvc",
+    "sg200x-jpu",
+    "starry-kernel",
+    "ax-drm",
+    "starry-signal"
+  ],
+  "passed_test_executions": 3187,
+  "ignored_upstream_doc_tests": [
+    "test net/ax-net/src/service.rs - service (line 49) ... ignored",
+    "test net/ax-net/src/service.rs - service (line 34) ... ignored",
+    "test memory/dma-api/src/../README.md - (line 101) ... ignored",
+    "test memory/dma-api/src/../README.md - (line 163) ... ignored",
+    "test memory/dma-api/src/../README.md - (line 171) ... ignored",
+    "test memory/dma-api/src/../README.md - (line 183) ... ignored",
+    "test memory/dma-api/src/../README.md - (line 196) ... ignored",
+    "test memory/dma-api/src/../README.md - (line 37) ... ignored",
+    "test memory/dma-api/src/../README.md - (line 50) ... ignored",
+    "test drivers/ax-driver/src/soc/rockchip/cpufreq/pmic_spi.rs - soc::rockchip::cpufreq::pmic_spi (line 69) ... ignored",
+    "test components/axklib/src/lib.rs - (line 29) ... ignored",
+    "test drivers/blk/sdmmc-protocol/src/lib.rs - (line 38) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/clock/mod.rs - clock::ClockOp::clk_disable (line 58) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/clock/mod.rs - clock::ClockOp::clk_enable (line 39) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/grf/mod.rs - grf::define_grf (line 11) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/pinctrl/gpio/mod.rs - pinctrl::gpio::GpioBank::set_direction (line 81) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/variants/rk3588/cru/clock/mod.rs - variants::rk3588::cru::clock::clk_id_group (line 18) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/variants/rk3588/cru/gate.rs - variants::rk3588::cru::gate::clk_gate_table (line 49) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/variants/rk3588/cru/mod.rs - variants::rk3588::cru::Cru::clk_disable (line 318) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/variants/rk3588/cru/mod.rs - variants::rk3588::cru::Cru::clk_enable (line 273) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/variants/rk3588/cru/mod.rs - variants::rk3588::cru::Cru::clrsetreg (line 543) ... ignored",
+    "test drivers/soc/rockchip/rockchip-soc/src/variants/rk3588/cru/pll.rs - variants::rk3588::cru::pll::pll_rate (line 459) ... ignored"
+  ],
+  "required_s3_test_executions": {
+    "quota_retains_results_and_quarantine_until_last_resource_owner": 2,
+    "dma_payload_charge_matches_page_rounding_without_charging_address_alignment": 1,
+    "quota_fifo_cancel_close_and_window_changes_preserve_bounds": 2,
+    "retained_dma_follows_cpu_prepared_inflight_completed_and_failed_release": 1,
+    "dropping_async_completion_receiver_keeps_enqueued_submission": 2,
+    "data_admission_waits_on_flush_and_rolls_back_when_cancelled": 2,
+    "flush_admission_holds_and_rolls_back_while_draining_data": 2,
+    "async_data_submit_waiting_on_full_channel_returns_dma_when_device_fails": 2
+  },
+  "mutation_detected": true,
+  "original_locked_entries_unchanged": 983,
+  "intentional_locked_entry_changes": [
+    {
+      "package": "dma-api",
+      "version": "0.10.2",
+      "change": "add existing workspace ax-runtime as a host-only dev dependency for synchronization interfaces"
+    }
+  ],
+  "added_locked_packages": [
+    [
+      "arceos-s3-bounded-io",
+      "0.1.0",
+      "workspace"
+    ]
+  ],
+  "patch_reconstructs_tested_formatted_sources": true,
+  "current_bundle_matches_tested_formatted_sources": true,
+  "adopted_during_this_review": true,
+  "reviewer_sha256": "41f0015d8d885873995099a575da6dce1a0988532943f4d9fc7beb19df1bdb3a",
+  "patch_sha256": "2db9bd660359e219e5ad13709e0c75b6c013b755c8a37afc56971271b825ef75",
+  "source_files": 28,
+  "note": "Adoption is formatting only and byte-identical to exported tested files. Guest boot hashes compared from launch records; ELF was not reread from Windows. This is not another guest run or maintainer design review."
+}

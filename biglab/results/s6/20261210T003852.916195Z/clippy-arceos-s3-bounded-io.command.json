@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s3-bounded-io"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T003852.916195Z/clippy-arceos-s3-bounded-io.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s3-bounded-io"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T003852.916195Z",
+  "started_utc": "2026-12-10T00:45:35.803045+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 99.17833394400003,
+  "cumulative_child_max_rss_kib": 1942496,
+  "log_sha256": "36bd84c4a783b0f13f9ea93ee0de556ade44f4aa7265b868a4e7ef62e88653ed"
+}

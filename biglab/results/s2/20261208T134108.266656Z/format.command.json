@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "cargo",
+    "fmt",
+    "--package",
+    "ax-block",
+    "--package",
+    "arceos-s2-async-batch"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134108.266656Z/format.resources.txt",
+    "--",
+    "cargo",
+    "fmt",
+    "--package",
+    "ax-block",
+    "--package",
+    "arceos-s2-async-batch"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s2",
+  "started_utc": "2026-12-08T13:41:26.074516+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.7096530420000029,
+  "cumulative_child_max_rss_kib": 56244,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

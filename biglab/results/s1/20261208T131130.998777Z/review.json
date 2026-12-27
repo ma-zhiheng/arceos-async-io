@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "reviewed_utc": "2026-12-08T13:14:49.521895+00:00",
+  "action": "Independent Windows read-only revalidation of recorded logs, arguments and all three data images",
+  "inputs_match_run_snapshot": true,
+  "original_locked_package_entries_unchanged": 984,
+  "added_locked_packages": [
+    [
+      "arceos-s1-io-baseline",
+      "0.1.0",
+      "workspace"
+    ]
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "log_sha256": "50d16bff4bba9373cf217be9e762e4e3855f25b888a29e622e38185c9913104b",
+      "trace_sha256": "ea3ae263ccced2ad61cd08f309c92ef1e4612512d072bc1e46e9c7ad9c833d1c",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "4c576048a200318b4a7f37a4cd8c6de5b3082de128c6919d8ed7d4b362fd5665"
+      }
+    },
+    {
+      "run": 2,
+      "log_sha256": "eac6d7020522ff433aa9ec82701fe60886335c0d7ec65534960f09bca7b738be",
+      "trace_sha256": "ea3ae263ccced2ad61cd08f309c92ef1e4612512d072bc1e46e9c7ad9c833d1c",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "4c576048a200318b4a7f37a4cd8c6de5b3082de128c6919d8ed7d4b362fd5665"
+      }
+    },
+    {
+      "run": 3,
+      "log_sha256": "09293f43de1d7a13d24e76eed14e82e240e8a68fc892926da9f2f02cde38c11f",
+      "trace_sha256": "ea3ae263ccced2ad61cd08f309c92ef1e4612512d072bc1e46e9c7ad9c833d1c",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "4c576048a200318b4a7f37a4cd8c6de5b3082de128c6919d8ed7d4b362fd5665"
+      }
+    }
+  ],
+  "evidence_boundary": "Recorded WSL/QEMU results verified from Windows; not a fourth guest execution"
+}

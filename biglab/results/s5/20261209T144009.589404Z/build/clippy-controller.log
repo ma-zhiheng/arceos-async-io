@@ -1,0 +1,14 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.47s
+     Running `/root/os-env/tgoskits-s5-target/debug/tg-xtask clippy --package s5-window-control`
+clippy started at: 2026-12-09 22:43:58 +0800
+running clippy for 1 package(s) with 1 check(s) from /root/os-env/tgoskits-async-io-s5
+[1/1] s5-window-control (base)
+          cd /root/os-env/tgoskits-async-io-s5 && cargo clippy --no-deps -p s5-window-control -- -D warnings
+    Checking s5-window-control v0.1.0 (/root/os-env/tgoskits-async-io-s5/components/s5-window-control)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+ok: s5-window-control (base)
+clippy summary: 1 package(s), 1 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 1, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-09 22:43:58 +0800
+clippy elapsed: 442ms
+all clippy checks passed

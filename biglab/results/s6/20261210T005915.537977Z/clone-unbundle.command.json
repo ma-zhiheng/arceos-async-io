@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "bundle",
+    "unbundle",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/s6/upstream.bundle"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clone-unbundle.resources.txt",
+    "--",
+    "git",
+    "bundle",
+    "unbundle",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/s6/upstream.bundle"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z",
+  "started_utc": "2026-12-10T00:59:23.649602+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 7.2816183800000545,
+  "cumulative_child_max_rss_kib": 32520,
+  "log_sha256": "eecddb80bc0a5d1934a3e54ea530dbf0961ae4c608300d3e0c2a3335e675bc76"
+}

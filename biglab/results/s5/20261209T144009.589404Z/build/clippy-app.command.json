@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s5-feedback-bench"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/build/clippy-app.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s5-feedback-bench"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:43:58.783097+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 62.65552017900001,
+  "cumulative_child_max_rss_kib": 1942548,
+  "log_sha256": "42995d0214d17acbbd647acfbf3b4a51c61fb87c8510800cf48b3e808d67a3c5"
+}

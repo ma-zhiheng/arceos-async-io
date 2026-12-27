@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/src/lib.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/src/lib.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:17:05.720299+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.11204330000009577,
+  "log_sha256": "96871cd9af98c1f243deabd7a597b71a32906b98a5e715b2b5d36fc64398f601"
+}

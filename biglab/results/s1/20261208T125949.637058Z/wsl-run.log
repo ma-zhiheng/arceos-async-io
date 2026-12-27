@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s1.py", line 510, in <module>
+    return 1
+    
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s1.py", line 499, in main
+    shell = 'if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi; exec ' + shlex.join(command)
+    ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s1.py", line 381, in run_linux
+    # synchronize components. Install explicitly before any short query.
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s1.py", line 216, in prepare_cross_compiler
+    stream.extractall(cache, members=members, filter='data')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/tarfile.py", line 2375, in extractall
+    tarinfo, unfiltered = self._get_extract_tarinfo(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        member, filter_function, path)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/tarfile.py", line 2465, in _get_extract_tarinfo
+    self._handle_fatal_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/tarfile.py", line 2463, in _get_extract_tarinfo
+    filtered = filter_function(unfiltered, path)
+  File "/usr/lib/python3.13/tarfile.py", line 856, in data_filter
+    new_attrs = _get_filtered_attrs(member, dest_path, True)
+  File "/usr/lib/python3.13/tarfile.py", line 823, in _get_filtered_attrs
+    raise AbsoluteLinkError(member)
+tarfile.AbsoluteLinkError: 'riscv64-linux-musl-cross/riscv64-linux-musl/lib/ld-musl-riscv64.so.1' is a link to an absolute path

@@ -1,0 +1,142 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask arceos qemu --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-1/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/phase-0-rep-1-backend-1/qemu.toml'`
+[2026-12-09T08:03:33Z INFO  axbuild::context] Workspace root: /root/os-env/tgoskits-async-io-s4
+[2026-12-09T08:03:33Z INFO  axbuild::context] Cargo target directory: /root/os-env/tgoskits-s1-target
+[2026-12-09T08:03:33Z INFO  ostool::run::qemu] Using QEMU config file: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/phase-0-rep-1-backend-1/qemu.toml
+[axbuild] qemu build+run package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-1/build.toml ...
+[axbuild] cargo build package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-1/build.toml ...
+sh -c /root/os-env/tgoskits-s1-target/axbuild/std/prebuild/prebuild-riscv64gc-unknown-linux-musl-d5c225e8ce1f7f5b.sh
+AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar
+AX_LOG=warn
+AX_NOHZ_FULL=
+AX_SCHEDULER_TICK_MS=5
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_TASK_STACK_SIZE=262144
+BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc
+CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+SMP=1
+cargo build --config /root/os-env/tgoskits-s1-target/axbuild/std/config/7f8b3f4e44224af6/config-riscv64gc-unknown-linux-musl-dynamic.toml -p arceos-s4-window-bench --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z unstable-options --target-dir /root/os-env/tgoskits-s1-target --features bounded -Z json-target-spec --release --message-format json-render-diagnostics
+   Compiling ax-cpu v0.10.3 (/root/os-env/tgoskits-async-io-s4/components/axcpu)
+   Compiling cpu-local v0.4.3 (/root/os-env/tgoskits-async-io-s4/components/cpu-local)
+   Compiling ax-percpu v0.4.24 (/root/os-env/tgoskits-async-io-s4/components/percpu/percpu)
+   Compiling ax-alloc v0.9.2 (/root/os-env/tgoskits-async-io-s4/memory/ax-alloc)
+   Compiling somehal v0.11.3 (/root/os-env/tgoskits-async-io-s4/platforms/somehal)
+   Compiling scope-local v0.6.5 (/root/os-env/tgoskits-async-io-s4/components/scope-local)
+   Compiling ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s4/fs/ax-block)
+error[E0405]: cannot find trait `DmaRetention` in crate `dma_api`
+   --> fs/ax-block/src/async_budget.rs:334:15
+    |
+334 | impl dma_api::DmaRetention for BatchLease {
+    |               ^^^^^^^^^^^^ not found in `dma_api`
+
+error[E0405]: cannot find trait `DmaRetention` in crate `dma_api`
+  --> fs/ax-block/src/block/runtime/completion.rs:49:40
+   |
+49 |     resources: Option<Arc<dyn dma_api::DmaRetention>>,
+   |                                        ^^^^^^^^^^^^ not found in `dma_api`
+
+error[E0405]: cannot find trait `DmaRetention` in crate `dma_api`
+   --> fs/ax-block/src/block/runtime/completion.rs:194:72
+    |
+194 |     pub(crate) fn retain_resources(&self, resources: &Arc<dyn dma_api::DmaRetention>) {
+    |                                                                        ^^^^^^^^^^^^ not found in `dma_api`
+
+error[E0405]: cannot find trait `DmaRetention` in crate `dma_api`
+   --> fs/ax-block/src/block/runtime/lifecycle/submission.rs:176:44
+    |
+176 |         resources: Option<Arc<dyn dma_api::DmaRetention>>,
+    |                                            ^^^^^^^^^^^^ not found in `dma_api`
+
+For more information about this error, try `rustc --explain E0405`.
+error: could not compile `ax-block` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+Error: failed with status: exit status: 101
+
+Stack backtrace:
+   0: <anyhow::Error>::msg::<alloc::string::String>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.104/src/backtrace.rs:10:14
+   1: anyhow::__private::format_err
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.104/src/lib.rs:690:13
+   2: <ostool::build::cargo_pipeline::CargoBuildPipeline>::run_cargo_and_resolve_artifact::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ostool-0.32.0/src/build/cargo_pipeline.rs:345:13
+   3: <ostool::build::cargo_pipeline::CargoBuildPipeline>::run_cargo::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ostool-0.32.0/src/build/cargo_pipeline.rs:283:47
+   4: <ostool::build::cargo_pipeline::CargoBuildPipeline>::execute::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ostool-0.32.0/src/build/cargo_pipeline.rs:271:41
+   5: ostool::build::cargo_build::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ostool-0.32.0/src/build/mod.rs:371:70
+   6: <axbuild::context::AppContext>::build::<core::option::Option<std::path::PathBuf>>::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/context/mod.rs:158:18
+   7: <axbuild::context::AppContext>::qemu::<core::option::Option<std::path::PathBuf>>::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/context/mod.rs:213:67
+   8: <axbuild::arceos::ArceOS>::run_qemu_request_with_cargo::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/arceos/mod.rs:449:14
+   9: <axbuild::arceos::ArceOS>::run_qemu_request::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/arceos/mod.rs:350:66
+  10: <axbuild::arceos::ArceOS>::qemu::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/arceos/mod.rs:192:44
+  11: <axbuild::arceos::ArceOS>::execute::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/arceos/mod.rs:168:52
+  12: axbuild::cli::run_root_cli::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/cli/mod.rs:128:73
+  13: axbuild::cli::run::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild/src/cli/mod.rs:99:23
+  14: tg_xtask::main::{closure#0}
+             at /root/os-env/tgoskits-async-io-s4-g0/xtask/src/main.rs:7:20
+  15: <core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>> as core::future::future::Future>::poll
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/future/future.rs:133:9
+  16: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:71
+  17: tokio::task::coop::with_budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:167:5
+  18: tokio::task::coop::budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:133:5
+  19: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:31
+  20: <tokio::runtime::context::blocking::BlockingRegionGuard>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/blocking.rs:66:14
+  21: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:92:22
+  22: tokio::runtime::context::runtime::enter_runtime::<<tokio::runtime::scheduler::multi_thread::MultiThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}, core::result::Result<(), anyhow::Error>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/runtime.rs:65:16
+  23: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:91:9
+  24: <tokio::runtime::runtime::Runtime>::block_on_inner::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:376:50
+  25: <tokio::runtime::runtime::Runtime>::block_on::<tg_xtask::main::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:341:18
+  26: tg_xtask::main
+             at /root/os-env/tgoskits-async-io-s4-g0/xtask/src/main.rs:8:7
+  27: <fn() -> core::result::Result<(), anyhow::Error> as core::ops::function::FnOnce<()>>::call_once
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+  28: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), anyhow::Error>, core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+  29: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>::{closure#0}
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:206:18
+  30: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/core/src/ops/function.rs:287:21
+  31: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  32: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  33: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  34: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:175:24
+  35: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  36: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  37: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  38: std::rt::lang_start_internal
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:171:5
+  39: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:205:5
+  40: main
+  41: <unknown>
+  42: __libc_start_main
+  43: _start

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "mkfs.fat",
+    "-F",
+    "32",
+    "-i",
+    "53310001",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/images-2/s1-root-fat32.img"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/images-2-mkfs.resources.txt",
+    "--",
+    "mkfs.fat",
+    "-F",
+    "32",
+    "-i",
+    "53310001",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/images-2/s1-root-fat32.img"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-09T03:05:44.951620+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.37006284700004244,
+  "cumulative_child_max_rss_kib": 1237876,
+  "log_sha256": "f522bf46cc2cfa3bf6c540db3d8ef9b4bc325392ddd52adf477f54eaa13906e6"
+}

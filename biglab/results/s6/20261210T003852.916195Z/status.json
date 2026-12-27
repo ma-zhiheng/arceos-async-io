@@ -1,0 +1,5 @@
+{
+  "status": "failed_or_blocked",
+  "actual_acceptance": false,
+  "error": "S6 inputs changed; evidence preserved; restart required"
+}

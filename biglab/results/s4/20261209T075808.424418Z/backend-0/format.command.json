@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "cargo",
+    "fmt",
+    "--package",
+    "s4-bench-metrics",
+    "--package",
+    "arceos-s4-window-bench"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-0/format.resources.txt",
+    "--",
+    "cargo",
+    "fmt",
+    "--package",
+    "s4-bench-metrics",
+    "--package",
+    "arceos-s4-window-bench"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4-g0",
+  "started_utc": "2026-12-09T08:00:51.592224+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.3209815320000189,
+  "cumulative_child_max_rss_kib": 434328,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,325 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask arceos qemu --package arceos-helloworld --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/qemu-hello.toml'`
+[2026-12-08T13:11:44Z INFO  axbuild::context] Workspace root: /root/os-env/tgoskits-async-io-s1
+[2026-12-08T13:11:44Z INFO  axbuild::context] Cargo target directory: /root/os-env/tgoskits-s1-target
+[2026-12-08T13:11:44Z INFO  ostool::run::qemu] Using QEMU config file: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/qemu-hello.toml
+[axbuild] qemu build+run package=arceos-helloworld target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml ...
+[axbuild] cargo build package=arceos-helloworld target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml ...
+sh -c /root/os-env/tgoskits-s1-target/axbuild/std/prebuild/prebuild-riscv64gc-unknown-linux-musl-d5c225e8ce1f7f5b.sh
+AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar
+AX_LOG=warn
+AX_NOHZ_FULL=
+AX_SCHEDULER_TICK_MS=5
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_TASK_STACK_SIZE=262144
+BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc
+CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+SMP=1
+cargo build --config /root/os-env/tgoskits-s1-target/axbuild/std/config/7f8b3f4e44224af6/config-riscv64gc-unknown-linux-musl-dynamic.toml -p arceos-helloworld --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z unstable-options --target-dir /root/os-env/tgoskits-s1-target -Z json-target-spec --release --message-format json-render-diagnostics
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling syn v3.0.7
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling syn v2.0.119
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling rustc-demangle v0.1.28
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling hashbrown v0.17.1
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling cfg-if v1.0.4
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling heapless v0.9.3
+   Compiling unicode-segmentation v1.13.3
+   Compiling paste v1.0.15
+   Compiling async-trait v0.1.92
+   Compiling convert_case v0.8.0
+   Compiling semver v1.0.28
+   Compiling trait-ffi-macros v0.4.0 (/root/os-env/tgoskits-async-io-s1/components/trait-ffi/trait-ffi-macros)
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling byteorder v1.5.0
+   Compiling bitflags v2.13.2
+   Compiling log v0.4.34
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling rdif-def v0.4.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-def)
+   Compiling rdif-base v0.9.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-base)
+   Compiling ax-memory-addr v0.7.1 (/root/os-env/tgoskits-async-io-s1/memory/memory_addr)
+   Compiling num-align v0.1.0
+   Compiling trait-ffi v0.3.1 (/root/os-env/tgoskits-async-io-s1/components/trait-ffi/trait-ffi)
+   Compiling scopeguard v1.2.0
+   Compiling bit_field v0.10.3
+   Compiling embedded-hal v1.0.0
+   Compiling critical-section v1.2.0
+   Compiling riscv-types v0.1.0
+   Compiling convert_case v0.10.0
+   Compiling ax-crate-interface v0.5.8 (/root/os-env/tgoskits-async-io-s1/components/crate_interface)
+   Compiling unicode-xid v0.2.6
+   Compiling ax-cpu v0.10.3 (/root/os-env/tgoskits-async-io-s1/components/axcpu)
+   Compiling pastey v0.2.3
+   Compiling derive_more-impl v2.1.1
+   Compiling riscv v0.16.1
+   Compiling pci_types v0.10.1
+   Compiling lock_api v0.4.14
+   Compiling page-table-generic v0.9.1 (/root/os-env/tgoskits-async-io-s1/memory/page-table-generic)
+   Compiling tock-registers v0.10.1
+   Compiling ax-lazyinit v0.5.1 (/root/os-env/tgoskits-async-io-s1/components/ax-lazyinit)
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling enum_dispatch v0.3.13
+   Compiling ax-sync v0.6.0 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axsync)
+   Compiling fdt-raw v0.3.0
+   Compiling derive_more v2.1.1
+   Compiling irq-framework v0.5.0 (/root/os-env/tgoskits-async-io-s1/components/irq-framework)
+   Compiling cpu-local v0.4.3 (/root/os-env/tgoskits-async-io-s1/components/cpu-local)
+   Compiling fdt-edit v0.2.3
+   Compiling spinning_top v0.3.0
+   Compiling static_assertions v1.1.0
+   Compiling smallvec v1.16.3
+   Compiling ax-percpu v0.4.24 (/root/os-env/tgoskits-async-io-s1/components/percpu/percpu)
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling acpi v7.0.0-pre2
+   Compiling rdif-msi v0.3.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-msi)
+   Compiling mmio-api v0.3.1 (/root/os-env/tgoskits-async-io-s1/memory/mmio-api)
+   Compiling rdif-pcie v0.3.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-pcie)
+   Compiling ax-percpu-macros v0.4.12 (/root/os-env/tgoskits-async-io-s1/components/percpu/percpu_macros)
+   Compiling serde_core v1.0.229
+   Compiling pcie v0.7.1 (/root/os-env/tgoskits-async-io-s1/drivers/pci/pcie)
+   Compiling rdif-pinctrl v0.2.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-pinctrl)
+   Compiling rdif-power v0.9.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-power)
+   Compiling rdif-reset v0.2.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-reset)
+   Compiling rdif-iommu v0.1.0 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-iommu)
+   Compiling rdif-clk v0.5.7 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-clk)
+   Compiling rdrive-macros v0.4.3 (/root/os-env/tgoskits-async-io-s1/drivers/rdrive-macros)
+   Compiling prettyplease v0.3.0
+   Compiling strsim v0.11.1
+   Compiling serde v1.0.229
+   Compiling ident_case v1.0.1
+   Compiling darling_core v0.23.0
+   Compiling rdrive v0.25.0 (/root/os-env/tgoskits-async-io-s1/drivers/rdrive)
+   Compiling rdif-intc v0.16.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-intc)
+   Compiling serde_derive v1.0.229
+   Compiling rust_decimal v1.43.0
+   Compiling heck v0.5.0
+   Compiling strum_macros v0.27.2
+   Compiling darling_macro v0.23.0
+   Compiling sbi-spec v0.0.9
+   Compiling rdif-serial v0.10.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-serial)
+   Compiling const-str v1.1.0
+   Compiling arrayvec v0.7.8
+   Compiling ax-plat-macros v0.3.10 (/root/os-env/tgoskits-async-io-s1/platforms/ax-plat-macros)
+   Compiling ax-alloc v0.9.2 (/root/os-env/tgoskits-async-io-s1/memory/ax-alloc)
+   Compiling anyhow v1.0.104
+   Compiling ax-plat v0.15.0 (/root/os-env/tgoskits-async-io-s1/platforms/ax-plat)
+   Compiling some-serial v0.7.8 (/root/os-env/tgoskits-async-io-s1/drivers/serial/some-serial)
+   Compiling sbi-rt v0.0.4
+   Compiling someboot v0.7.2 (/root/os-env/tgoskits-async-io-s1/platforms/someboot)
+   Compiling darling v0.23.0
+   Compiling ax-config v0.1.0 (/root/os-env/tgoskits-async-io-s1/components/ax-config)
+   Compiling strum v0.27.2
+   Compiling buddy-slab-allocator v0.6.1 (/root/os-env/tgoskits-async-io-s1/memory/buddy-slab-allocator)
+   Compiling ranges-ext v0.6.4 (/root/os-env/tgoskits-async-io-s1/memory/ranges-ext)
+   Compiling mbarrier v0.1.3
+   Compiling utf8-width v0.1.9
+   Compiling kernutil v0.3.1 (/root/os-env/tgoskits-async-io-s1/components/kernutil)
+   Compiling byte-unit v5.2.6
+   Compiling dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s1/memory/dma-api)
+   Compiling somehal-macros v0.1.7 (/root/os-env/tgoskits-async-io-s1/platforms/somehal-macros)
+   Compiling somehal v0.11.3 (/root/os-env/tgoskits-async-io-s1/platforms/somehal)
+   Compiling ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s1/drivers/ax-driver)
+   Compiling libc v0.2.190
+   Compiling axklib v0.9.1 (/root/os-env/tgoskits-async-io-s1/components/axklib)
+   Compiling ax-riscv-plic v0.4.9 (/root/os-env/tgoskits-async-io-s1/drivers/intc/riscv_plic)
+   Compiling riscv_goldfish v0.1.1
+   Compiling axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s1/platforms/axplat-dyn)
+   Compiling glob v0.3.4
+   Compiling clang-sys v1.9.1
+   Compiling ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axhal)
+   Compiling axbacktrace v0.4.12 (/root/os-env/tgoskits-async-io-s1/components/axbacktrace)
+   Compiling fdt-parser v0.4.19
+   Compiling minimal-lexical v0.2.1
+   Compiling regex-syntax v0.8.11
+   Compiling memchr v2.8.3
+   Compiling nom v7.1.3
+   Compiling regex-automata v0.4.18
+   Compiling libloading v0.8.9
+   Compiling ax-linked-list-r4l v0.5.7 (/root/os-env/tgoskits-async-io-s1/components/linked_list_r4l)
+   Compiling linux-raw-sys v0.12.1
+   Compiling either v1.19.0
+   Compiling bindgen v0.72.1
+   Compiling itertools v0.13.0
+   Compiling axpoll v0.7.0 (/root/os-env/tgoskits-async-io-s1/components/axpoll)
+   Compiling ax-sched v0.5.11 (/root/os-env/tgoskits-async-io-s1/components/axsched)
+   Compiling regex v1.13.1
+   Compiling cexpr v0.6.0
+   Compiling ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axruntime)
+   Compiling ax-memory-set v0.8.0 (/root/os-env/tgoskits-async-io-s1/memory/memory_set)
+   Compiling axpanic v0.1.1 (/root/os-env/tgoskits-async-io-s1/components/axpanic)
+   Compiling bitmaps v3.2.1
+   Compiling ax-ctor-bare-macros v0.4.10 (/root/os-env/tgoskits-async-io-s1/components/ctor_bare/ctor_bare_macros)
+   Compiling shlex v1.3.0
+   Compiling rustc-hash v2.1.3
+   Compiling ax-ctor-bare v0.4.10 (/root/os-env/tgoskits-async-io-s1/components/ctor_bare/ctor_bare)
+   Compiling ax-log v0.6.1 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axlog)
+   Compiling ax-mm v0.8.4 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axmm)
+   Compiling ax-task v0.8.4 (/root/os-env/tgoskits-async-io-s1/components/ax-task)
+   Compiling axpoll-set v0.1.1 (/root/os-env/tgoskits-async-io-s1/components/axpoll-set)
+   Compiling ax-ipi v0.6.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axipi)
+   Compiling chrono v0.4.45
+   Compiling rdif-cpufreq v0.1.0 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-cpufreq)
+   Compiling scope-local v0.6.5 (/root/os-env/tgoskits-async-io-s1/components/scope-local)
+   Compiling syscalls v0.8.1
+   Compiling indoc v2.0.8
+   Compiling ax-io v0.7.2 (/root/os-env/tgoskits-async-io-s1/components/axio)
+   Compiling ax-posix-api v0.6.8 (/root/os-env/tgoskits-async-io-s1/os/arceos/api/arceos_posix_api)
+   Compiling ax-cpumask v0.4.1 (/root/os-env/tgoskits-async-io-s1/components/cpumask)
+   Compiling ax-api v0.8.6 (/root/os-env/tgoskits-async-io-s1/os/arceos/api/arceos_api)
+   Compiling flatten_objects v0.2.4
+   Compiling ax-std v0.7.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/ulib/axstd)
+   Compiling arceos-helloworld v0.1.0 (/root/os-env/tgoskits-async-io-s1/apps/arceos/helloworld)
+    Finished `release` profile [optimized] target(s) in 1m 08s
+[axbuild] cargo build package=arceos-helloworld target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml ... done (69.40s)
+[axbuild] AXBT map: /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.axbt
+[axbuild] cargo build elf=/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld
+[axbuild] cargo build artifact_dir=/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release
+Stripping ELF file...
+  original elf: /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld
+  stripped elf: /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.elf
+/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-objcopy --binary-architecture=riscv64 /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.elf
+host initramfs: /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.initramfs.cpio
+host initramfs: /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.initramfs.symbols_kernel.axks.cpio
+[axbuild] qemu run package=arceos-helloworld target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json ...
+qemu-system-riscv64 -machine virt -cpu rv64 -m 256M -smp 1 -nographic -kernel /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.elf -initrd /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.initramfs.cpio
+
+OpenSBI v1.6
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 325 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 69 KB
+Firmware Heap Offset        : 0x48000
+Firmware Heap Size          : 37 KB (total), 2 KB (reserved), 13 KB (used), 21 KB (free)
+Firmware Scratch Size       : 4096 B (total), 440 B (used), 3656 B (free)
+Runtime SBI Version         : 2.0
+Standard SBI Extensions     : ipi,pmu,srst,hsm,rfnc,time,base,legacy,dbcn
+Experimental SBI Extensions : sse,fwft,dbtr
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03            : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04            : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x000000008fe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+RISC-V64 SBI kernel entry.
+Boot entropy source: FDT /chosen/rng-seed
+VM Load @PA:0x80200000
+VM Load Offset: 0x0
+Memory Map:
+  Rsv    0x00000080000000 - 0x00000080060000 (384 KiB)
+  Free   0x00000080060000 - 0x00000080200000 (1.63 MiB)
+  KImg   0x00000080200000 - 0x000000803c5000 (1.77 MiB)
+  Free   0x000000803c5000 - 0x00000088200000 (126.23 MiB)
+  Rsv    0x00000088200000 - 0x00000088345000 (1.27 MiB)
+  Free   0x00000088345000 - 0x00000090000000 (124.73 MiB)
+Initialize RAM allocator: 0x803c5000..0x88200000
+Reserving CPU-local areas
+CPU-local area stride: 0x41000 bytes
+Total CPU-local allocation: 0x41000 bytes (1 CPUs)
+Flushed RAM used range to memory map: 0x803c5000..0x803c7000, current: 0x803c7000
+Flushed RAM used range to memory map: 0x803c7000..0x80408000, current: 0x80408000
+CPU-local areas allocated at 0x803c7000 - 0x80408000
+Mapping early memory regions...
+Ram                 : [0x0000000080000000, 0x0000000090000000) -> [0x0000000080000000, 0x0000000090000000) (256 MiB)
+Boot page table at physical address: 0x80408000
+MMU Entry point at physical address: 0x802b68e4
+Enabling MMU...
+MMU enabled, jumping to 0x802b68e4, sp=0x80408000
+Trap vector at 0x802bea58
+Memory Map:
+  Rsv    0x00000080000000 - 0x00000080060000 (384 KiB)
+  Free   0x00000080060000 - 0x00000080200000 (1.63 MiB)
+  KImg   0x00000080200000 - 0x000000803c5000 (1.77 MiB)
+  Rsv    0x000000803c5000 - 0x000000803c7000 (8 KiB)
+  PerCPU 0x000000803c7000 - 0x00000080408000 (260 KiB)
+  Boot   0x00000080408000 - 0x0000008048a000 (520 KiB)
+  Free   0x0000008048a000 - 0x00000088200000 (125.46 MiB)
+  Rsv    0x00000088200000 - 0x00000088345000 (1.27 MiB)
+  Free   0x00000088345000 - 0x00000090000000 (124.73 MiB)
+Jumping to main entry point at 0x802a2b04 with SP 0x0000000080408000
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = riscv64
+platform = riscv-virtio,qemu
+target = riscv64gc-unknown-none-elf
+build_mode = 
+log_level = warn
+backtrace = false
+smp = 1
+
+Hello, world!
+[axbuild] qemu run package=arceos-helloworld target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json ... done (626.67ms)
+[axbuild] qemu build+run package=arceos-helloworld target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml ... done (70.34s)

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4",
+  "started_utc": "2026-12-10T01:17:48.659216+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05558789999986402,
+  "log_sha256": "aeebc94ca46eca39b79f2c626a5c56d4c44976b1fbdfc7d02e0d540c206d3be4"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:fs/ax-block/src/block/runtime/waiters.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:16:38.288285+00:00",
+  "elapsed_seconds": 0.049333800000113115,
+  "exit_code": 0,
+  "log_sha256": "c8a7643a929ede2784f07d1324dbca16ffa7b12f00f43f6f73b8dbeb7c3e90d7"
+}

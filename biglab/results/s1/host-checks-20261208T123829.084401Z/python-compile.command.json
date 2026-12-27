@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "C:\\Users\\user\\miniconda3\\python.exe",
+    "-m",
+    "py_compile",
+    "biglab/scripts/s1.py",
+    "biglab/scripts/s1_evidence.py"
+  ],
+  "executed_argv": [
+    "C:\\Users\\user\\miniconda3\\python.exe",
+    "-m",
+    "py_compile",
+    "biglab/scripts/s1.py",
+    "biglab/scripts/s1_evidence.py"
+  ],
+  "cwd": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887",
+  "started_utc": "2026-12-08T12:38:29.716252+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.1642480999998952,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

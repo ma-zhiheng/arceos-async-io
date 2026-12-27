@@ -1,0 +1,70 @@
+S3 NOT ACCEPTED: affected DMA package did not pass the project runner
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z
+--profile minimal --component rust-src,llvm-tools,rustfmt,clippy --target riscv64gc-unknown-none-elf
+[rust-sysroot] rustc --print sysroot
+[qemu-version] /usr/bin/qemu-system-riscv64 --version
+[rustc-version] rustc -Vv
+[qemu-trace-events] /usr/bin/qemu-system-riscv64 -trace help
+[source-head] git rev-parse HEAD
+[source-status] git status --porcelain
+[base-file-0] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/array.rs
+[base-file-1] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/common.rs
+[base-file-2] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/lib.rs
+[base-file-3] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/owned.rs
+[base-file-4] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/op/mod.rs
+[base-file-5] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/Cargo.toml
+[base-file-6] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_budget.rs
+[base-file-7] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_io.rs
+[base-file-8] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/lib.rs
+[base-file-9] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/cache/mod.rs
+[base-file-10] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/cache/registry.rs
+[base-file-11] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/channel.rs
+[base-file-12] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/completion.rs
+[base-file-13] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/dma.rs
+[base-file-14] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/waiters.rs
+[base-file-15] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/device.rs
+[base-file-16] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/mod.rs
+[base-file-17] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/submission.rs
+[base-file-18] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
+[base-file-19] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:components/axklib/src/dma.rs
+[base-file-20] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/Cargo.toml
+[base-file-21] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/main.rs
+[base-file-22] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/progress.rs
+[base-file-23] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/stress.rs
+[baseline-lock] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.lock
+[installed-inputs-head] git rev-parse HEAD
+[format] cargo fmt --package ax-block --package dma-api --package axklib --package arceos-s3-bounded-io
+[formatted-head] git rev-parse HEAD
+[clippy-block] cargo xtask clippy --package ax-block
+[clippy-dma] cargo xtask clippy --package dma-api
+[clippy-allocator] cargo xtask clippy --package axklib
+[clippy-app] cargo xtask clippy --package arceos-s3-bounded-io
+[implementation-stage] git add -- memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.lock
+[implementation-staged] git diff --cached --name-only
+[implementation-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'feat(ax-block): add authorized asynchronous batches'
+[implementation-head] git rev-parse HEAD
+[sensitivity-stage] git add -- memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.lock
+[sensitivity-staged] git diff --cached --name-only
+[sensitivity-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'test: bypass shared byte quota for sensitivity check'
+[sensitivity-head] git rev-parse HEAD
+[std-tests-red] cargo xtask test --since ba171450980e05fbec4dd646a2319eabc2ffaa95
+[std-tests-red] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 120 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 150 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 180 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 210 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 240 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 270 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 300 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 330 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[std-tests-red] running for 360 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests-red.log
+[restore-stage] git add -- memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.lock
+[restore-staged] git diff --cached --name-only
+[restore-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'test: restore shared byte quota'
+[restore-head] git rev-parse HEAD
+[std-tests] cargo xtask test --since ba171450980e05fbec4dd646a2319eabc2ffaa95
+[std-tests] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests.log
+[std-tests] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests.log
+[std-tests] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/std-tests.log

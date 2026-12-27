@@ -1,0 +1,13 @@
+usage: reproduce.py [-h] [--wsl-user WSL_USER]
+                    {verify,smoke,watch,full,_stage,plots,demo}
+                    [{s1,s2,s3,s4,s5}]
+
+Unified entry for verification, fresh native checks and historical replay.
+
+positional arguments:
+  {verify,smoke,watch,full,_stage,plots,demo}
+  {s1,s2,s3,s4,s5}
+
+options:
+  -h, --help            show this help message and exit
+  --wsl-user WSL_USER

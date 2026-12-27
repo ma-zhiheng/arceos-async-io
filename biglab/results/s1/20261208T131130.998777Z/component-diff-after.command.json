@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--exit-code",
+    "HEAD",
+    "--",
+    "fs",
+    "drivers",
+    "components",
+    "memory",
+    "os"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/component-diff-after.resources.txt",
+    "--",
+    "git",
+    "diff",
+    "--exit-code",
+    "HEAD",
+    "--",
+    "fs",
+    "drivers",
+    "components",
+    "memory",
+    "os"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s1",
+  "started_utc": "2026-12-08T13:13:37.517706+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.0683550380000213,
+  "cumulative_child_max_rss_kib": 918584,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

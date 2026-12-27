@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "checkout",
+    "--detach",
+    "cc6684d51981156eaf64756b3c78a1c821905d38"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075439.263450Z/backend-1/checkout.resources.txt",
+    "--",
+    "git",
+    "checkout",
+    "--detach",
+    "cc6684d51981156eaf64756b3c78a1c821905d38"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T07:54:56.892639+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.622694033000002,
+  "cumulative_child_max_rss_kib": 56124,
+  "log_sha256": "fb46573ed4df26c0907c689c9235c45f069860a29a1ef166c684026f8abacb57"
+}

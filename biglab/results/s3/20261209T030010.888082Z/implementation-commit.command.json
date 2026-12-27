@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "feat(ax-block): add authorized asynchronous batches"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/implementation-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "feat(ax-block): add authorized asynchronous batches"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T03:01:28.883740+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.12192578499998774,
+  "cumulative_child_max_rss_kib": 210748,
+  "log_sha256": "b4add7199404e5a08894876451a94e38d1acb80113f1fc5897d5b8e42ae3e23c"
+}

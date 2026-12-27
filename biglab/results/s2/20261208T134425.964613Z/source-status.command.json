@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "status",
+    "--porcelain"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134425.964613Z/source-status.resources.txt",
+    "--",
+    "git",
+    "status",
+    "--porcelain"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s2",
+  "started_utc": "2026-12-08T13:44:38.462683+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.16707247200000097,
+  "cumulative_child_max_rss_kib": 41140,
+  "log_sha256": "2cf763e1de666a66ad08a074cd86645a2e08ef851f68a4f521a35ebe53d76f43"
+}

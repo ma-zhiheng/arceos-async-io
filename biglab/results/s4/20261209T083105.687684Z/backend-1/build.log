@@ -1,0 +1,42 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.67s
+     Running `/root/os-env/tgoskits-s4-target-1/debug/tg-xtask arceos build --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-1/build.toml'`
+[2026-12-09T08:32:17Z INFO  axbuild::context] Workspace root: /root/os-env/tgoskits-async-io-s4
+[2026-12-09T08:32:17Z INFO  axbuild::context] Cargo target directory: /root/os-env/tgoskits-s4-target-1
+[axbuild] cargo build package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-1/build.toml ...
+sh -c /root/os-env/tgoskits-s4-target-1/axbuild/std/prebuild/prebuild-riscv64gc-unknown-linux-musl-c01115885322e74e.sh
+AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar
+AX_LOG=warn
+AX_NOHZ_FULL=
+AX_SCHEDULER_TICK_MS=5
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_TASK_STACK_SIZE=262144
+BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc
+CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+SMP=1
+cargo build --config /root/os-env/tgoskits-s4-target-1/axbuild/std/config/cc5e871326894b5d/config-riscv64gc-unknown-linux-musl-dynamic.toml -p arceos-s4-window-bench --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z unstable-options --target-dir /root/os-env/tgoskits-s4-target-1 --features bounded -Z json-target-spec --release --message-format json-render-diagnostics
+   Compiling dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s4/memory/dma-api)
+   Compiling s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-async-io-s4/components/s4-bench-metrics)
+   Compiling rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s4/drivers/interface/rdif-block)
+   Compiling nvme-driver v0.8.2 (/root/os-env/tgoskits-async-io-s4/drivers/blk/nvme-driver)
+   Compiling axklib v0.9.1 (/root/os-env/tgoskits-async-io-s4/components/axklib)
+   Compiling ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s4/fs/ax-block)
+   Compiling ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s4/drivers/ax-driver)
+   Compiling axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s4/platforms/axplat-dyn)
+   Compiling ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axhal)
+   Compiling ax-fs-ng v0.11.2 (/root/os-env/tgoskits-async-io-s4/fs/ax-fs-ng)
+   Compiling axfs-backends v0.1.0 (/root/os-env/tgoskits-async-io-s4/fs/axfs-backends)
+   Compiling ax-mm v0.8.4 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axmm)
+   Compiling ax-ipi v0.6.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axipi)
+   Compiling ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/modules/axruntime)
+   Compiling ax-api v0.8.6 (/root/os-env/tgoskits-async-io-s4/os/arceos/api/arceos_api)
+   Compiling ax-posix-api v0.6.8 (/root/os-env/tgoskits-async-io-s4/os/arceos/api/arceos_posix_api)
+   Compiling ax-std v0.7.5 (/root/os-env/tgoskits-async-io-s4/os/arceos/ulib/axstd)
+   Compiling arceos-s4-window-bench v0.1.0 (/root/os-env/tgoskits-async-io-s4/apps/arceos/s4-window-bench)
+    Finished `release` profile [optimized] target(s) in 29.83s
+[axbuild] cargo build package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-1/build.toml ... done (30.42s)
+[axbuild] AXBT map: /root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.axbt
+[axbuild] cargo build elf=/root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench
+[axbuild] cargo build artifact_dir=/root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release

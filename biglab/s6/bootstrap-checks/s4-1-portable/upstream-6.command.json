@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/tests/std.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/tests/std.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4",
+  "started_utc": "2026-12-10T01:17:40.893674+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05924490000006699,
+  "log_sha256": "4241833ca8e329a9ca8162cc4ae4b6e60b68bb106eeff190cf3df7260d42a954"
+}

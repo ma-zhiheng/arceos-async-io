@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "cat-file",
+    "-e",
+    "cc6684d51981156eaf64756b3c78a1c821905d38^{commit}"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:16:36.789529+00:00",
+  "elapsed_seconds": 0.051080199999887554,
+  "exit_code": 128,
+  "log_sha256": "909ae49f8e382217eba0596965dce5b9291acaa4f6814fbbd6704c2d67385fab"
+}

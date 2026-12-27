@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/sensitivity-head.resources.txt",
+    "--",
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T03:01:31.454753+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06032284200000504,
+  "cumulative_child_max_rss_kib": 210748,
+  "log_sha256": "f0a27d69e0300013b6b7e556df951d0a685111d13dc8a05991d7ac45d409645f"
+}

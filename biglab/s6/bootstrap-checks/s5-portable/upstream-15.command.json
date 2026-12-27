@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/channel.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/channel.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:16:58.089871+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05831880000005185,
+  "log_sha256": "577008f065c367da0d606055047085eddabd1ba97d86ce1305e9294a96ac2260"
+}

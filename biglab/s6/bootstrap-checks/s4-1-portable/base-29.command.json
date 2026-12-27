@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s4-window-bench/Cargo.toml"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s4-window-bench/Cargo.toml"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4",
+  "started_utc": "2026-12-10T01:17:52.594671+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.10769680000021253,
+  "log_sha256": "d99d3e63524f3e5c800b2e166834c1b78aaf568485a1f5a7c97f739135b38aac"
+}

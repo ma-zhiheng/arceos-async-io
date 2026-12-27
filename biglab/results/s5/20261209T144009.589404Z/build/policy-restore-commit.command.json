@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "experiment: S5 bounded feedback control"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/build/policy-restore-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "experiment: S5 bounded feedback control"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:45:06.733527+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.060094936999973925,
+  "cumulative_child_max_rss_kib": 1942548,
+  "log_sha256": "11d696e7f6e64ee09b8c403014ea7dc241a0621b4bdb29cfe01d76c83dd5fceb"
+}

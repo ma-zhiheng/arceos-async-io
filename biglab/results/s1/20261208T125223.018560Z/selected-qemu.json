@@ -1,0 +1,4 @@
+{
+  "executable": "/usr/bin/qemu-system-riscv64",
+  "policy": "prefer system QEMU over a legacy compiler-tree binary earlier in PATH"
+}

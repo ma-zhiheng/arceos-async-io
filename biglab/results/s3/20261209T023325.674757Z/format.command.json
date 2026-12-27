@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "cargo",
+    "fmt",
+    "--package",
+    "ax-block",
+    "--package",
+    "dma-api",
+    "--package",
+    "axklib",
+    "--package",
+    "arceos-s3-bounded-io"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T023325.674757Z/format.resources.txt",
+    "--",
+    "cargo",
+    "fmt",
+    "--package",
+    "ax-block",
+    "--package",
+    "dma-api",
+    "--package",
+    "axklib",
+    "--package",
+    "arceos-s3-bounded-io"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:33:55.301545+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.7657909700000118,
+  "cumulative_child_max_rss_kib": 57232,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

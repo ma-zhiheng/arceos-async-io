@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s2-async-batch/src/progress.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134719.525675Z/base-file-15.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s2-async-batch/src/progress.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s2",
+  "started_utc": "2026-12-08T13:47:35.965915+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.06980708600000085,
+  "cumulative_child_max_rss_kib": 41048,
+  "log_sha256": "377960732c5dab8c6c982392cdf133c56d54258a289ebbc81f66833466332bdb"
+}

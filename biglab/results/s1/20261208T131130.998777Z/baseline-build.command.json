@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s1-io-baseline",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/baseline-build.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s1-io-baseline",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s1",
+  "started_utc": "2026-12-08T13:12:55.205819+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 25.114884403999994,
+  "cumulative_child_max_rss_kib": 918584,
+  "log_sha256": "5c180c2fbe4c473d5bbbfa4b110d453e87a5e07e1f3b8c79aa575fc1715e666a"
+}

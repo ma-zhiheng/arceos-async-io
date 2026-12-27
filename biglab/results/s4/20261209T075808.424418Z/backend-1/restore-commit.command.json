@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "bench: fixed S4 matched-work measurement"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-1/restore-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "bench: fixed S4 matched-work measurement"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T07:59:29.060960+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.061700601999973514,
+  "cumulative_child_max_rss_kib": 258644,
+  "log_sha256": "36f08b52db8ad8ebceaa056821a438aa3a7d59460605360907c2f465c3305cc8"
+}

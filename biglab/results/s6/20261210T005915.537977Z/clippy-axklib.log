@@ -1,0 +1,64 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.62s
+     Running `/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/debug/tg-xtask clippy --package axklib`
+clippy started at: 2026-12-10 09:03:46 +0800
+running clippy for 1 package(s) with 3 check(s) from /root/os-env/tgoskits-s6-source-20261210T005915.537977Z
+[1/3] axklib (base)
+          cd /root/os-env/tgoskits-s6-source-20261210T005915.537977Z && cargo clippy --no-deps -p axklib -- -D warnings
+   Compiling ax-alloc v0.9.2 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/memory/ax-alloc)
+    Checking ax-sync v0.6.0 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/modules/axsync)
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/axklib)
+warning: unused dependency `ax-alloc`
+  --> components/axklib/Cargo.toml:14:1
+   |
+14 | ax-alloc = { workspace = true }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `ax-alloc`
+warning: `axklib` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.90s
+ok: axklib (base)
+[2/3] axklib (feature: buddy-slab)
+          cd /root/os-env/tgoskits-s6-source-20261210T005915.537977Z && cargo clippy --no-deps -p axklib --no-default-features --features buddy-slab -- -D warnings
+   Compiling ax-cpu v0.10.3 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/axcpu)
+   Compiling cpu-local v0.4.3 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/cpu-local)
+   Compiling ax-percpu v0.4.24 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/percpu/percpu)
+    Checking rdrive v0.25.0 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/drivers/rdrive)
+    Checking buddy-slab-allocator v0.6.1 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/memory/buddy-slab-allocator)
+    Checking ax-plat v0.15.0 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/platforms/ax-plat)
+    Checking ax-alloc v0.9.2 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/memory/ax-alloc)
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/axklib)
+warning: unused dependency `ax-alloc`
+  --> components/axklib/Cargo.toml:14:1
+   |
+14 | ax-alloc = { workspace = true }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `ax-alloc`
+warning: `axklib` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.08s
+ok: axklib (feature: buddy-slab)
+[3/3] axklib (feature: tlsf)
+          cd /root/os-env/tgoskits-s6-source-20261210T005915.537977Z && cargo clippy --no-deps -p axklib --no-default-features --features tlsf -- -D warnings
+   Compiling libc v0.2.190
+   Compiling ax-alloc v0.9.2 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/memory/ax-alloc)
+    Checking const-default v1.0.0
+    Checking rlsf v0.2.3
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/axklib)
+warning: unused dependency `ax-alloc`
+  --> components/axklib/Cargo.toml:14:1
+   |
+14 | ax-alloc = { workspace = true }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `ax-alloc`
+warning: `axklib` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.13s
+ok: axklib (feature: tlsf)
+clippy summary: 1 package(s), 3 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 3, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-10 09:03:50 +0800
+clippy elapsed: 4s
+all clippy checks passed

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--name-only"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/build/policy-restore-staged.resources.txt",
+    "--",
+    "git",
+    "diff",
+    "--cached",
+    "--name-only"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:45:06.495151+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.058616855999957806,
+  "cumulative_child_max_rss_kib": 1942548,
+  "log_sha256": "5a23d9c00d94cd9f2c5eddfe8275ebe2bb92f73c442ec33d6b998d08888992f1"
+}

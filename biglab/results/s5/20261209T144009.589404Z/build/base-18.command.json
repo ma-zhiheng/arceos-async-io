@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/waiters.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/build/base-18.resources.txt",
+    "--",
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/waiters.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:40:53.599346+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05944170300000451,
+  "cumulative_child_max_rss_kib": 56100,
+  "log_sha256": "c8a7643a929ede2784f07d1324dbca16ffa7b12f00f43f6f73b8dbeb7c3e90d7"
+}

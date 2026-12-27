@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "dma-api"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-dma-api.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "dma-api"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z",
+  "started_utc": "2026-12-10T01:03:38.290841+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.842746832000103,
+  "cumulative_child_max_rss_kib": 1943592,
+  "log_sha256": "e24a6a7d840f3cb1d9bc3b401838aceba29e729b3943a2584652afce55f146aa"
+}

@@ -1,0 +1,11 @@
+{
+  "commit": "ba171450980e05fbec4dd646a2319eabc2ffaa95",
+  "repository": "https://github.com/rcore-os/tgoskits.git",
+  "checkout": "/root/os-env/tgoskits-async-io-s1",
+  "baseline_lock_sha256": "17e64032af6d0b249b5a2070432d4d38974905517ce3a0422c65c811149d444f",
+  "application_inputs": {
+    "s1/app/Cargo.toml": "386b965a8a6edd7a127ecc9d10b18b4a010be96d766e5ebbf7e794d7745c3572",
+    "s1/app/src/main.rs": "97ad398973867d307555c028422b6073ff493d7e1a2234583089efddd7bc97f2"
+  },
+  "component_modifications": "none"
+}

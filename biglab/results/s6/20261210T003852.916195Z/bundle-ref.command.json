@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "update-ref",
+    "refs/heads/s6-upstream",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T003852.916195Z/bundle-ref.resources.txt",
+    "--",
+    "git",
+    "update-ref",
+    "refs/heads/s6-upstream",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T003852.916195Z",
+  "started_utc": "2026-12-10T00:39:10.633630+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06673212300000131,
+  "cumulative_child_max_rss_kib": 56368,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

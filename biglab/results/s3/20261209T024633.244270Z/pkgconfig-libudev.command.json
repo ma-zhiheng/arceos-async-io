@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "pkg-config",
+    "--modversion",
+    "libudev"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T024633.244270Z/pkgconfig-libudev.resources.txt",
+    "--",
+    "pkg-config",
+    "--modversion",
+    "libudev"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-09T02:46:41.781850+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.0761542359998657,
+  "cumulative_child_max_rss_kib": 19456,
+  "log_sha256": "0ef4e1a6f9e2e77d081c8943f03b3df5fc6339e2690024c928a14f3e04ea7954"
+}

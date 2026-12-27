@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "fsck",
+    "--connectivity-only"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4",
+  "started_utc": "2026-12-10T01:17:32.785569+00:00",
+  "elapsed_seconds": 0.15535359999967113,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

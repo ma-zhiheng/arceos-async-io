@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "init",
+    "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clone-init.resources.txt",
+    "--",
+    "git",
+    "init",
+    "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-10T00:59:23.276364+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05968824299998232,
+  "cumulative_child_max_rss_kib": 32520,
+  "log_sha256": "b63f7a339ec782ee05dba76db97b00d1cb3efb26c6bc5dba251a3f05ebe462d2"
+}

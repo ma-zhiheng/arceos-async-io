@@ -1,0 +1,17 @@
+S3 NOT ACCEPTED: source file differs from both base and owned state; preserved: /root/os-env/tgoskits-async-io-s3/fs/ax-block/src/async_budget.rs
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T022636.915954Z
+scv64gc-unknown-none-elf
+[rust-sysroot] rustc --print sysroot
+[qemu-version] /usr/bin/qemu-system-riscv64 --version
+[rustc-version] rustc -Vv
+[qemu-trace-events] /usr/bin/qemu-system-riscv64 -trace help
+[source-head] git rev-parse HEAD
+[source-status] git status --porcelain
+[base-file-0] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:scripts/test/std_crates.csv
+[base-file-1] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/array.rs
+[base-file-2] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/common.rs
+[base-file-3] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/lib.rs
+[base-file-4] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/owned.rs
+[base-file-5] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/op/mod.rs
+[base-file-6] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/Cargo.toml
+[base-file-7] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_budget.rs

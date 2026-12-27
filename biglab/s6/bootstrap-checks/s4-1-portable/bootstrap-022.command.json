@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:fs/ax-block/src/block/runtime/lifecycle/mod.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:17:36.558698+00:00",
+  "elapsed_seconds": 0.04124259999980495,
+  "exit_code": 0,
+  "log_sha256": "9208e43f195f8467ff53cf6321d5e46dc4a70263dabbb6977301ed4c1849f496"
+}

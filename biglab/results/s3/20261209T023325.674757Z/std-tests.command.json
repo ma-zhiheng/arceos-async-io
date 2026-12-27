@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "test",
+    "--since",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T023325.674757Z/std-tests.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "test",
+    "--since",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:36:16.572310+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 103.13364364100005,
+  "cumulative_child_max_rss_kib": 1238652,
+  "log_sha256": "8ba746a95a8fb59d67835855549364da88f031751d2a76c1e4095a4c27c47b87"
+}

@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "bench: fixed S4 matched-work measurement"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/retirement-restore-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "bench: fixed S4 matched-work measurement"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T08:33:17.268878+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.11221054999998614,
+  "cumulative_child_max_rss_kib": 307044,
+  "log_sha256": "f5d449f0396454c19b42ae0740428cfc9a5feeeb9aa8f77e503e234d4f2d9df5"
+}

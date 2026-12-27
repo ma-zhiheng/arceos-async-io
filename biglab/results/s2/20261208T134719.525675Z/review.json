@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "reviewed_utc": "2026-12-08T14:08:02.140680+00:00",
+  "action": "Windows/Linux revalidation of actual logs, three data images, source inputs, lock entries and patch reconstruction",
+  "runs": [
+    {
+      "run": 1,
+      "log_sha256": "36089c7c4356759e3abd9ec2c3103e5b3cac5a074d2a1eb7b38d0f6e722173d2",
+      "trace_sha256": "f96a6ed054d5da396efc21e87041b408e77bedb0a159bb5cb00684c3a3ec1502",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+      }
+    },
+    {
+      "run": 2,
+      "log_sha256": "3f3784600828ceb574bf0d817934adf3b35eea4a6961516d0092e564bad5c387",
+      "trace_sha256": "27f93939a89d5b7bdf709a29cefa4aca122a43b4e4d0117fd37e18e684c8f335",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+      }
+    },
+    {
+      "run": 3,
+      "log_sha256": "11637ae894f14caa908573c65bb3fcd6b5d3b704ea6578e016f764f34badd58c",
+      "trace_sha256": "8cc4166c578a20f187f9d79834888efee4374011f62ad62a5362422f11e0862d",
+      "host_readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+      }
+    }
+  ],
+  "checks": {
+    "format": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clippy-block": {
+      "exit_code": 0,
+      "log_sha256": "f912b28ca9c26c21bb06a81c825d48627edf985b780ea5869a35cfb84873db3d"
+    },
+    "clippy-app": {
+      "exit_code": 0,
+      "log_sha256": "7c442aca04142f2d95f97d34112805a460319ceb69c065955ada6dcd2c03f188"
+    },
+    "std-tests-red": {
+      "exit_code": 1,
+      "log_sha256": "9b301a58362f5a0add555a4e589ebc0c7ceae9615b06d79a25ef0fa255766fa9"
+    },
+    "std-tests": {
+      "exit_code": 0,
+      "log_sha256": "3af2956952972bfcb2503176028bda5fb67a8427b30afa3393d5b6571fc647b1"
+    },
+    "app-build": {
+      "exit_code": 0,
+      "log_sha256": "322d1e6de0b41e20f01ac2f596fbadc700631800dc445ddbe94a14a454caa5fb"
+    },
+    "final-source-status": {
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "packages_passed": [
+    "ax-net",
+    "ax-hal",
+    "ax-driver",
+    "aic8800",
+    "rdif-eth",
+    "ax-runtime",
+    "ax-block",
+    "ax-fs-ng",
+    "axfs-backends",
+    "rd-net",
+    "motorcomm-yt6801",
+    "realtek-rtl8125",
+    "ax-display",
+    "ax-posix-api",
+    "axvm",
+    "virtualization-tests",
+    "starry-kernel",
+    "ax-drm",
+    "starry-signal"
+  ],
+  "passed_test_executions": 2501,
+  "ignored_upstream_doc_tests": [
+    "test net/ax-net/src/service.rs - service (line 49) ... ignored",
+    "test net/ax-net/src/service.rs - service (line 34) ... ignored",
+    "test drivers/ax-driver/src/soc/rockchip/cpufreq/pmic_spi.rs - soc::rockchip::cpufreq::pmic_spi (line 69) ... ignored"
+  ],
+  "required_s2_tests_executed_twice_each": true,
+  "mutation_detected_twice": true,
+  "original_locked_entries_unchanged": 984,
+  "added_locked_packages": [
+    [
+      "arceos-s2-async-batch",
+      "0.1.0",
+      "workspace"
+    ]
+  ],
+  "patch_reconstructs_tested_formatted_sources": true,
+  "current_bundle_matches_tested_formatted_sources": true,
+  "adopted_during_this_review": false,
+  "reviewer_sha256": "07a5165f16d66a75918b9bceba75552a1f95a614d930bf66e493274287f8ee5d",
+  "patch_sha256": "1c406ebce10b73705ba4cad17ad1ce4f72c676933a1cf9c7db537a231f313d66",
+  "source_files": 16,
+  "note": "Adoption is formatting only and byte-identical to exported tested files. Guest boot hashes compared from launch records; ELF was not reread from Windows. This is not another guest run or maintainer design review."
+}

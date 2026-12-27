@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "du",
+    "-sk",
+    "/root/os-env/tgoskits-async-io-s3",
+    "/root/os-env/tgoskits-s1-target",
+    "/root/os-env/tgoskits-s1-tools"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T024633.244270Z/disk-usage.resources.txt",
+    "--",
+    "du",
+    "-sk",
+    "/root/os-env/tgoskits-async-io-s3",
+    "/root/os-env/tgoskits-s1-target",
+    "/root/os-env/tgoskits-s1-tools"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:54:06.413264+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2820654330000707,
+  "cumulative_child_max_rss_kib": 1238228,
+  "log_sha256": "1b7dc6b0d23b74c7f5fc02eee91ce027b5f77ebbb329eaf9714c73082fbb15f7"
+}

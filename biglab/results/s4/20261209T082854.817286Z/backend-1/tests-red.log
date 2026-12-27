@@ -1,0 +1,114 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running `/root/os-env/tgoskits-s4-target-1/debug/tg-xtask test --since cc6684d51981156eaf64756b3c78a1c821905d38`
+using input ref `cc6684d51981156eaf64756b3c78a1c821905d38` (`cc6684d51981156eaf64756b3c78a1c821905d38`) as incremental diff base
+incremental std tests since cc6684d51981156eaf64756b3c78a1c821905d38: changed [arceos-s4-window-bench, s4-bench-metrics], affected [arceos-s4-window-bench, s4-bench-metrics]
+running std tests for 1 package(s) from /root/os-env/tgoskits-async-io-s4/scripts/test/std_crates.csv
+[1/1] cargo test -p s4-bench-metrics
+
+running 1 test
+test tests::quantiles_preserve_rank_and_boundaries_without_storing_samples ... FAILED
+
+failures:
+
+---- tests::quantiles_preserve_rank_and_boundaries_without_storing_samples stdout ----
+
+thread 'tests::quantiles_preserve_rank_and_boundaries_without_storing_samples' (1164) panicked at components/s4-bench-metrics/src/lib.rs:107:13:
+assertion failed: observed >= rank && observed <= rank + rank / 32 + 1
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/core/src/panicking.rs:80:14
+   2: core::panicking::panic
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/core/src/panicking.rs:150:5
+   3: s4_bench_metrics::tests::quantiles_preserve_rank_and_boundaries_without_storing_samples
+             at ./src/lib.rs:107:13
+   4: s4_bench_metrics::tests::quantiles_preserve_rank_and_boundaries_without_storing_samples::{closure#0}
+             at ./src/lib.rs:97:72
+   5: <s4_bench_metrics::tests::quantiles_preserve_rank_and_boundaries_without_storing_samples::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+   6: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    tests::quantiles_preserve_rank_and_boundaries_without_storing_samples
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-async-io-s4/components/s4-bench-metrics)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.17s
+     Running unittests src/lib.rs (/root/os-env/tgoskits-s4-target-1/debug/build/s4-bench-metrics/8e66a652b6b0a5a2/out/s4_bench_metrics-8e66a652b6b0a5a2)
+error: test failed, to rerun pass `-p s4-bench-metrics --lib`
+failed: s4-bench-metrics
+std tests failed for 1 package(s): s4-bench-metrics
+Error: std test run failed
+
+Stack backtrace:
+   0: <anyhow::Error>::msg::<&str>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.104/src/backtrace.rs:10:14
+   1: anyhow::__private::format_err
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.104/src/lib.rs:687:13
+   2: axbuild::test::std::run_std_test_command
+             at ./scripts/axbuild/src/test/std.rs:292:5
+   3: axbuild::cli::run_root_cli::{closure#0}
+             at ./scripts/axbuild/src/cli/mod.rs:118:33
+   4: axbuild::cli::run::{closure#0}
+             at ./scripts/axbuild/src/cli/mod.rs:99:23
+   5: tg_xtask::main::{closure#0}
+             at ./xtask/src/main.rs:7:20
+   6: <core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>> as core::future::future::Future>::poll
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/future/future.rs:133:9
+   7: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:71
+   8: tokio::task::coop::with_budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:167:5
+   9: tokio::task::coop::budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:133:5
+  10: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:31
+  11: <tokio::runtime::context::blocking::BlockingRegionGuard>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/blocking.rs:66:14
+  12: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:92:22
+  13: tokio::runtime::context::runtime::enter_runtime::<<tokio::runtime::scheduler::multi_thread::MultiThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}, core::result::Result<(), anyhow::Error>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/runtime.rs:65:16
+  14: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:91:9
+  15: <tokio::runtime::runtime::Runtime>::block_on_inner::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:376:50
+  16: <tokio::runtime::runtime::Runtime>::block_on::<tg_xtask::main::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:341:18
+  17: tg_xtask::main
+             at ./xtask/src/main.rs:8:7
+  18: <fn() -> core::result::Result<(), anyhow::Error> as core::ops::function::FnOnce<()>>::call_once
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+  19: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), anyhow::Error>, core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+  20: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>::{closure#0}
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:206:18
+  21: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/core/src/ops/function.rs:287:21
+  22: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  23: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  24: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  25: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:175:24
+  26: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  27: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  28: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  29: std::rt::lang_start_internal
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:171:5
+  30: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:205:5
+  31: main
+  32: <unknown>
+  33: __libc_start_main
+  34: _start

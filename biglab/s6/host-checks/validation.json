@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "python_tests": 19,
+  "commands": 10,
+  "note": "Final verifier, cross-platform exports and declared checkpoint-only mapping checked; not guest execution."
+}

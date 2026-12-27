@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/Cargo.toml"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-1/upstream-33.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/Cargo.toml"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T08:29:37.537320+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.06317492499999844,
+  "cumulative_child_max_rss_kib": 31752,
+  "log_sha256": "10b02e9d2a8c9dcaad3f7fafa3f68f7f289dc44cad306ab9a7b197238172c8d0"
+}

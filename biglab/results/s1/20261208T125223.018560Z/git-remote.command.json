@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "git",
+    "remote",
+    "add",
+    "origin",
+    "https://github.com/rcore-os/tgoskits.git"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/git-remote.resources.txt",
+    "--",
+    "git",
+    "remote",
+    "add",
+    "origin",
+    "https://github.com/rcore-os/tgoskits.git"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s1",
+  "started_utc": "2026-12-08T12:53:05.716960+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05545466000000232,
+  "cumulative_child_max_rss_kib": 548892,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

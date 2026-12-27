@@ -1,0 +1,107 @@
+S4 NOT ACCEPTED: clippy-app failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-0/clippy-app.log
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z
+ help
+[head] git rev-parse HEAD
+[status] git status --porcelain
+[base-0] git show cc6684d51981156eaf64756b3c78a1c821905d38:scripts/test/std_crates.csv
+[upstream-0] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:scripts/test/std_crates.csv
+[base-1] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/Cargo.toml
+[upstream-1] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/Cargo.toml
+[base-2] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/src/array.rs
+[upstream-2] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/array.rs
+[base-3] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/src/common.rs
+[upstream-3] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/common.rs
+[base-4] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/src/lib.rs
+[upstream-4] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/lib.rs
+[base-5] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/src/owned.rs
+[upstream-5] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/owned.rs
+[base-6] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/tests/std.rs
+[upstream-6] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/tests/std.rs
+[base-7] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/tests/test.rs
+[upstream-7] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/tests/test.rs
+[base-8] git show cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/src/op/mod.rs
+[upstream-8] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:memory/dma-api/src/op/mod.rs
+[base-9] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/Cargo.toml
+[upstream-9] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/Cargo.toml
+[base-10] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/async_budget.rs
+[upstream-10] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_budget.rs
+[base-11] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/async_io.rs
+[upstream-11] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_io.rs
+[base-12] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/lib.rs
+[upstream-12] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/lib.rs
+[base-13] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/cache/mod.rs
+[upstream-13] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/cache/mod.rs
+[base-14] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/cache/registry.rs
+[upstream-14] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/cache/registry.rs
+[base-15] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/channel.rs
+[upstream-15] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/channel.rs
+[base-16] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/completion.rs
+[upstream-16] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/completion.rs
+[base-17] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/dma.rs
+[upstream-17] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/dma.rs
+[base-18] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/waiters.rs
+[upstream-18] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/waiters.rs
+[base-19] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/lifecycle/device.rs
+[upstream-19] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/device.rs
+[base-20] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/lifecycle/mod.rs
+[upstream-20] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/mod.rs
+[base-21] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/lifecycle/submission.rs
+[upstream-21] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/submission.rs
+[base-22] git show cc6684d51981156eaf64756b3c78a1c821905d38:fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
+[upstream-22] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
+[base-23] git show cc6684d51981156eaf64756b3c78a1c821905d38:components/axklib/src/dma.rs
+[upstream-23] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:components/axklib/src/dma.rs
+[base-24] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s3-async-batch/Cargo.toml
+[upstream-24] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/Cargo.toml
+[base-25] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s3-async-batch/src/main.rs
+[upstream-25] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/main.rs
+[base-26] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s3-async-batch/src/progress.rs
+[upstream-26] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/progress.rs
+[base-27] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s3-async-batch/src/stress.rs
+[upstream-27] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/stress.rs
+[base-28] git show cc6684d51981156eaf64756b3c78a1c821905d38:Cargo.toml
+[upstream-28] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.toml
+[base-29] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s4-window-bench/Cargo.toml
+[upstream-29] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/Cargo.toml
+[base-30] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s4-window-bench/src/bounded.rs
+[upstream-30] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/bounded.rs
+[base-31] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s4-window-bench/src/main.rs
+[upstream-31] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/main.rs
+[base-32] git show cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s4-window-bench/src/progress.rs
+[upstream-32] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/progress.rs
+[base-33] git show cc6684d51981156eaf64756b3c78a1c821905d38:components/s4-bench-metrics/Cargo.toml
+[upstream-33] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/Cargo.toml
+[base-34] git show cc6684d51981156eaf64756b3c78a1c821905d38:components/s4-bench-metrics/src/lib.rs
+[upstream-34] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/src/lib.rs
+[lock-before] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.lock
+[format] cargo fmt --package s4-bench-metrics --package arceos-s4-window-bench
+[clippy-metrics] cargo xtask clippy --package s4-bench-metrics
+[clippy-app] cargo xtask clippy --package arceos-s4-window-bench
+[implementation-stage] git add -- scripts/test/std_crates.csv memory/dma-api/Cargo.toml memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/tests/std.rs memory/dma-api/tests/test.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.toml apps/arceos/s4-window-bench/Cargo.toml apps/arceos/s4-window-bench/src/bounded.rs apps/arceos/s4-window-bench/src/main.rs apps/arceos/s4-window-bench/src/progress.rs components/s4-bench-metrics/Cargo.toml components/s4-bench-metrics/src/lib.rs Cargo.lock
+[implementation-staged] git diff --cached --name-only
+[implementation-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'bench: fixed S4 matched-work measurement'
+[mutant-stage] git add -- scripts/test/std_crates.csv memory/dma-api/Cargo.toml memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/tests/std.rs memory/dma-api/tests/test.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.toml apps/arceos/s4-window-bench/Cargo.toml apps/arceos/s4-window-bench/src/bounded.rs apps/arceos/s4-window-bench/src/main.rs apps/arceos/s4-window-bench/src/progress.rs components/s4-bench-metrics/Cargo.toml components/s4-bench-metrics/src/lib.rs Cargo.lock
+[mutant-staged] git diff --cached --name-only
+[mutant-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'bench: fixed S4 matched-work measurement'
+[tests-red] cargo xtask test --since cc6684d51981156eaf64756b3c78a1c821905d38
+[restore-stage] git add -- scripts/test/std_crates.csv memory/dma-api/Cargo.toml memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/tests/std.rs memory/dma-api/tests/test.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.toml apps/arceos/s4-window-bench/Cargo.toml apps/arceos/s4-window-bench/src/bounded.rs apps/arceos/s4-window-bench/src/main.rs apps/arceos/s4-window-bench/src/progress.rs components/s4-bench-metrics/Cargo.toml components/s4-bench-metrics/src/lib.rs Cargo.lock
+[restore-staged] git diff --cached --name-only
+[restore-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'bench: fixed S4 matched-work measurement'
+[tests] cargo xtask test --since cc6684d51981156eaf64756b3c78a1c821905d38
+[patch] git diff --binary ba171450980e05fbec4dd646a2319eabc2ffaa95 -- scripts/test/std_crates.csv memory/dma-api/Cargo.toml memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/tests/std.rs memory/dma-api/tests/test.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.toml apps/arceos/s4-window-bench/Cargo.toml apps/arceos/s4-window-bench/src/bounded.rs apps/arceos/s4-window-bench/src/main.rs apps/arceos/s4-window-bench/src/progress.rs components/s4-bench-metrics/Cargo.toml components/s4-bench-metrics/src/lib.rs
+[build] cargo xtask arceos build --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-1/build.toml'
+[build] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-1/build.log
+[core-diff] git diff cc6684d51981156eaf64756b3c78a1c821905d38 -- fs/ax-block memory/dma-api components/axklib components/ax-task os/arceos
+[head] git rev-parse HEAD
+[status] git status --porcelain
+[base-0] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.toml
+[base-1] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/Cargo.toml
+[base-2] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/bounded.rs
+[base-3] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/main.rs
+[base-4] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/progress.rs
+[base-5] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/Cargo.toml
+[base-6] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/src/lib.rs
+[lock-before] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.lock
+[format] cargo fmt --package s4-bench-metrics --package arceos-s4-window-bench
+[clippy-metrics] cargo xtask clippy --package s4-bench-metrics
+[clippy-app] cargo xtask clippy --package arceos-s4-window-bench

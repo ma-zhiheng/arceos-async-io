@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s3-async-batch/src/main.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s3-async-batch/src/main.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4",
+  "started_utc": "2026-12-10T01:17:50.327334+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.057479999999941356,
+  "log_sha256": "bcb6117e82ae47529b985422aed2153d94e7c2ea043b9b9150969c6005cb0b8c"
+}

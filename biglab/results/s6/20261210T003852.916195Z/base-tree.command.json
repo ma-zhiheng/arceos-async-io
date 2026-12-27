@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD^{tree}"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T003852.916195Z/base-tree.resources.txt",
+    "--",
+    "git",
+    "rev-parse",
+    "HEAD^{tree}"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T003852.916195Z",
+  "started_utc": "2026-12-10T00:39:07.242414+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.061480441999997026,
+  "cumulative_child_max_rss_kib": 56368,
+  "log_sha256": "07172167a1b6993df9f53888953ff8e5413c3054c0738b31b225ba8668888a0e"
+}

@@ -1,0 +1,5 @@
+{
+  "status": "blocked_or_failed",
+  "actual_acceptance": false,
+  "error": "affected DMA package did not pass the project runner"
+}

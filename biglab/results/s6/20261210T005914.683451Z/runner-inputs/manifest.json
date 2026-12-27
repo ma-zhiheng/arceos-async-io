@@ -1,0 +1,16 @@
+{
+  "patches/s5-feedback.patch": "2654911fcf5c82c89c7bba9b8706fb0704ba1bc8824cebec5250b84b9c53251f",
+  "s3/protocol.json": "5e83eea94a52e0e265fb1f4a163519bdfc4af5aadd60cbb6194a2bc0bbe44c81",
+  "s5/protocol.json": "db411ee8772ca018d6b234b393dd3fb61a9c838f9e0cbfce8ea3d8f825ab74d8",
+  "results/s5/20261209T144009.589404Z/build/source.json": "833059ab9cb1eac7a5fdbdc396fdc7ed7d8ec72d489e8aad889ee849355baa34",
+  "results/s5/20261209T144009.589404Z/build/Cargo.lock.after": "a49ee3892b9f51c7f1fdbdf6113e0d26a63dccf2b30a3f7bc98964e32915d43d",
+  "results/s5/20261209T144009.589404Z/frozen-config.json": "1678c5552e353636bc290a6d013060e8daaccf49b88a1a239a5ca64e3cdc1689",
+  "scripts/s6.py": "6febdb7a5bd6706d1c7404ddbbb84ed3602ea2b7686f28bc568e41a4135b1a46",
+  "scripts/s1.py": "2180dd1f45cfaa40cec173afbd170ea8faebdcb42149f017c47957c55273dc82",
+  "scripts/s1_evidence.py": "117ea7a4c046a5ecb98f3c967149d5ae993e7a8a312d1d64ed03e01df7f26c27",
+  "scripts/s2_evidence.py": "6cb0cb2ef460727073b5e792b83c3443e7502b3b13c82941233ec27703b3affa",
+  "scripts/s3_evidence.py": "98dfd82dbbce5def9d5e9f3fdeef0f70ef98935f170140d9fbdff110ef653d02",
+  "scripts/s4_evidence.py": "e8450811acf43ac8b17f249e63149af01ab0b7caaced96e1bf75a959b8b477b5",
+  "scripts/s5_evidence.py": "7e5bb3906a46a1f1c4b8e891418913c201daa7c0fcb0714f42ebcde1132279b8",
+  "scripts/s5.py": "ff31cac2f793b1353096c7a9baa18f84459632739b5532d323508e7469bed29e"
+}

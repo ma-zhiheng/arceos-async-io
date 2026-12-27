@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "archive_sha256": "989a72862fc72e32c6d138ddc1d9bbe7e05f370f2a0cef44a564177cee68839e",
+  "archive_bytes": 432841719,
+  "extracted_public_entry": {
+    "status": "passed",
+    "stage": "S6-delivery-verification",
+    "files": 8468,
+    "bytes": 12021749838,
+    "native_evidence": "results/s6/20261210T005915.537977Z",
+    "historical_stages": 5,
+    "scope": "Frozen artifacts verified; no new QEMU run was performed by this command."
+  },
+  "source_reconstruction": {
+    "status": "passed",
+    "files": 37,
+    "commit": "ba171450980e05fbec4dd646a2319eabc2ffaa95",
+    "bundle_sha256": "6fd6baa5a7495a9ac80b3333185e3867805a00b61275b2cf5c5dbb7236a19b30"
+  },
+  "portable_checkpoint": {
+    "stage": "s5",
+    "checkpoint_mapping": true,
+    "historical_checkpoint": "cc6684d51981156eaf64756b3c78a1c821905d38",
+    "effective_checkpoint": "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361",
+    "content_metadata": "s6/s3-checkpoint.json",
+    "content_metadata_sha256": "bd98b6ca253217e2f81085f06787541f23610ea7f8bf91b84fdb031ef3095ed5"
+  },
+  "note": "Archive hash is external to avoid a self-referential archive receipt."
+}

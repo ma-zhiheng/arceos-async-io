@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "S6: reconstruct delivered S5 patch"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T003852.916195Z/commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "S6: reconstruct delivered S5 patch"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T003852.916195Z",
+  "started_utc": "2026-12-10T00:39:09.800061+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.21950092999999882,
+  "cumulative_child_max_rss_kib": 56368,
+  "log_sha256": "0bc28289f665ef01dfca954b5a3654725de4211bf9b1d984c1ce2e5b3056e0c2"
+}

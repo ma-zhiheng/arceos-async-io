@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "bundle",
+    "unbundle",
+    "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\s6\\upstream.bundle"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s1",
+  "started_utc": "2026-12-10T01:12:50.569846+00:00",
+  "elapsed_seconds": 1.2598466999997981,
+  "exit_code": 0,
+  "log_sha256": "eecddb80bc0a5d1934a3e54ea530dbf0961ae4c608300d3e0c2a3335e675bc76"
+}

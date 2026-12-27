@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "cc6684d51981156eaf64756b3c78a1c821905d38",
+    "--",
+    "fs/ax-block",
+    "memory/dma-api",
+    "components/axklib",
+    "components/ax-task",
+    "os/arceos"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-1/core-diff.resources.txt",
+    "--",
+    "git",
+    "diff",
+    "cc6684d51981156eaf64756b3c78a1c821905d38",
+    "--",
+    "fs/ax-block",
+    "memory/dma-api",
+    "components/axklib",
+    "components/ax-task",
+    "os/arceos"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T08:00:42.071781+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06348722900003168,
+  "cumulative_child_max_rss_kib": 434328,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

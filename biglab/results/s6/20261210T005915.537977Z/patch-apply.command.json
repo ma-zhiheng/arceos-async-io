@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+    "apply",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/patches/s5-feedback.patch"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/patch-apply.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+    "apply",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/patches/s5-feedback.patch"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z",
+  "started_utc": "2026-12-10T00:59:34.625812+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05902006800010895,
+  "cumulative_child_max_rss_kib": 56492,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

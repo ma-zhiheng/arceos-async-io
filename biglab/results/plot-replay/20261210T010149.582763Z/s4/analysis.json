@@ -1,0 +1,47 @@
+{
+  "evidence": "C:\\Users\\user\\Desktop\\\u64cd\u4f5c\u7cfb\u7edf\\labs-2023010887\\biglab\\results\\s4\\20261209T083105.687684Z",
+  "review": "review.json",
+  "figures": [
+    "window-throughput.png",
+    "window-throughput.svg",
+    "window-tail-latency.png",
+    "window-tail-latency.svg",
+    "window-memory.png",
+    "window-memory.svg",
+    "compute-progress.png",
+    "compute-progress.svg"
+  ],
+  "confirmed_configurations": 18,
+  "review_sha256": "017deda7b5bb678cd8093c8d8c9b8c2a9f0f92ee9db6fb8869e30d40537e7455",
+  "analyzer_sha256": "11a5ab8703d6507503aec81285ebbefb6601743a24005f453a57c8b6c04c7cd2",
+  "outputs_sha256": {
+    "observations.csv": "6f068a74a1751522acad830f53f5ce831af7a62708935cd0dcc92084408e6eb2",
+    "raw-cases.json": "ac42177d3a0d81c3e2c391cc3a00118e461110f9fca6b1c971effa9a0f53f470",
+    "summary.json": "96953772bf359150feaa28008eb2baec63b7e7d5277e5dd52a2199cf958ff20c",
+    "summary.csv": "e474db3b387c6c359e8adf789c6eea3d4e637ec757fa1be6a2258183a2432fea",
+    "comparisons.json": "e02a52f2fa299161a23d9f3eaec5d243cba6551aa5db5b4b9d024c1800571a5e",
+    "window-throughput.png": "5b624ccf1c840ae70a54cdae5a5a536cfee73b549dd6e4e1063662209aea0fda",
+    "window-throughput.svg": "8574ab6cad12e3b52d9fd0171f58828460abbc0d331a104d9eae9dad607c81a6",
+    "window-tail-latency.png": "d0e2117dbede7320204aaa9e3a2cc0629047ed9bb35d0c3fb52c06140d2d8e1b",
+    "window-tail-latency.svg": "48cf5d4e0e3a6c3d83f9ba1077a0f10074714e34c259d828f4ac4cc72e9e00cb",
+    "window-memory.png": "33aff3b2c12d3ae9a05b5d97146f5bb20e6895a91a452a7ba80d0f1b3b6a2ef0",
+    "window-memory.svg": "bbdd779a398a257bde5870913da4341cbe37163423d51f0b5db582651a8777b4",
+    "compute-progress.png": "b5522cc2fcba4e5160f9901249153a4cf30282fcc1b6736c6703884f3bcc094c",
+    "compute-progress.svg": "32e3c386ad716c0e67d0d8dde6aef1886785429468bbcf5bbbef83556fa1bc8d"
+  },
+  "fixed_workload": {
+    "producers": 1,
+    "batch_requests": 1,
+    "compute_chunks_per_request": 4,
+    "compute_operations_per_chunk": 1024,
+    "dataset_bytes": 16777216,
+    "host_cache": "writeback",
+    "vcpus": 1,
+    "guest_memory_mib": 256
+  },
+  "repetition_summary": "median, inclusive IQR, min/max, median absolute deviation; five boots",
+  "percentile_summary": "nearest rank bin upper bounds, <=3.125% bin width for populated high exponents",
+  "confirmation_requests": 921600,
+  "confirmation_bytes": 13212057600,
+  "screening_separate": true
+}

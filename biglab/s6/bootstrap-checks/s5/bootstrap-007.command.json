@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "config",
+    "core.autocrlf",
+    "false"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:13:00.406982+00:00",
+  "elapsed_seconds": 0.04150409999965632,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

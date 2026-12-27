@@ -1,0 +1,122 @@
+{
+  "auth": {
+    "readonly": 1,
+    "invalid_plans": 7,
+    "cached_owner": 1,
+    "direct_owner": 1,
+    "rejected_device_io": 0
+  },
+  "config": {
+    "device": "nvme",
+    "role": "isolated-data",
+    "block_size": "512",
+    "disk_bytes": "134217728",
+    "io_bytes": "65536",
+    "active_bytes": "16777216",
+    "start_lba": "128",
+    "batch": "4",
+    "mode": "async-batch",
+    "axtest": "0"
+  },
+  "progress": {
+    "executor_owner": 4294967296,
+    "compute_owner": 4294967296,
+    "io_owner": 4294967296,
+    "polls": 386,
+    "pending": 129,
+    "wakes": 129,
+    "compute_chunks": 122145,
+    "pending_chunks": 122144,
+    "checksum": 7973938659244710760,
+    "compute_done": 1
+  },
+  "runtime": {
+    "reads": 256,
+    "writes": 256,
+    "read_sectors": 32768,
+    "write_sectors": 32768,
+    "submitted": 513,
+    "completed": 513,
+    "failed": 0,
+    "inflight": 0
+  },
+  "data": {
+    "verified_bytes": 16777216,
+    "ordered_results": 512,
+    "errors": 0
+  },
+  "phases": {
+    "write": {
+      "batches": 64,
+      "calls": 256,
+      "bytes": 16777216,
+      "wall_ns": 610403200,
+      "wall_mib_s": 26.212182373880083
+    },
+    "read": {
+      "batches": 64,
+      "calls": 256,
+      "bytes": 16777216,
+      "wall_ns": 409737400,
+      "wall_mib_s": 39.04940090897243
+    }
+  },
+  "raised_nvme_irqs": 302,
+  "qemu": {
+    "argv": [
+      "-machine",
+      "virt",
+      "-cpu",
+      "rv64",
+      "-m",
+      "256M",
+      "-smp",
+      "1",
+      "-nographic",
+      "-drive",
+      "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134719.525675Z/images-2/s1-root-fat32.img",
+      "-device",
+      "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+      "-drive",
+      "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134719.525675Z/images-2/s1-data.img",
+      "-device",
+      "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+      "-append",
+      "root=/dev/nvme0n1",
+      "-D",
+      "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134719.525675Z/qemu-2.trace",
+      "-trace",
+      "enable=pci_nvme_irq_msix",
+      "-trace",
+      "enable=pci_nvme_irq_pin",
+      "-kernel",
+      "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s2-async-batch.elf",
+      "-initrd",
+      "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s2-async-batch.initramfs.cpio"
+    ],
+    "executable": "/usr/bin/qemu-system-riscv64",
+    "pid": 60903,
+    "kernel_path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s2-async-batch.elf",
+    "kernel_sha256": "ef4e98f7847269ed5bec76911cfc411c855eb9e577f164e759714c47915fc6d0",
+    "started_monotonic": 600.36020819,
+    "max_rss_kib": 97044,
+    "boot_artifacts": {
+      "-kernel": {
+        "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s2-async-batch.elf",
+        "sha256": "ef4e98f7847269ed5bec76911cfc411c855eb9e577f164e759714c47915fc6d0"
+      },
+      "-initrd": {
+        "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s2-async-batch.initramfs.cpio",
+        "sha256": "bfc64e902b4f0fed3fcd11d74035a933cc5262ebd1db75fcf5fbc47e890af5f8"
+      }
+    },
+    "user_seconds": 1.42,
+    "system_seconds": 0.16,
+    "observed_elapsed_seconds": 1.6280629080000608,
+    "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+  },
+  "host_readback": {
+    "verified_bytes": 16777216,
+    "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+  }
+}

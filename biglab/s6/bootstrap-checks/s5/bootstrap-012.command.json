@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "update-ref",
+    "refs/heads/s6-s3-checkpoint",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:13:11.079803+00:00",
+  "elapsed_seconds": 0.08404780000000756,
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

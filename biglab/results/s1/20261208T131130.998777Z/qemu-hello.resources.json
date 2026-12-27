@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "-machine",
+    "virt",
+    "-cpu",
+    "rv64",
+    "-m",
+    "256M",
+    "-smp",
+    "1",
+    "-nographic",
+    "-kernel",
+    "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.elf",
+    "-initrd",
+    "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.initramfs.cpio"
+  ],
+  "executable": "/usr/bin/qemu-system-riscv64",
+  "pid": 4003,
+  "kernel_path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.elf",
+  "kernel_sha256": "0419047e58301ed503a06fad324ae2bbc2113fa7dc8761370e6f79401c796d21",
+  "started_monotonic": 87.414886555,
+  "max_rss_kib": 71408,
+  "boot_artifacts": {
+    "-kernel": {
+      "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.elf",
+      "sha256": "0419047e58301ed503a06fad324ae2bbc2113fa7dc8761370e6f79401c796d21"
+    },
+    "-initrd": {
+      "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-helloworld.initramfs.cpio",
+      "sha256": "3a82e9746fd94a8d5ad21b9b193e1725ab77803464dd4a3b7d9d86dec6c263a3"
+    }
+  },
+  "user_seconds": 0.23,
+  "system_seconds": 0.04,
+  "observed_elapsed_seconds": 0.2418899590000052,
+  "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+}

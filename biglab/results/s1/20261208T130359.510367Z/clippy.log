@@ -1,0 +1,588 @@
+   Compiling libudev-sys v0.1.4
+   Compiling kasuari v0.4.12
+   Compiling num v0.4.3
+   Compiling async-io v2.6.0
+   Compiling h2 v0.4.20
+   Compiling inout v0.2.2
+   Compiling zvariant v5.15.0
+   Compiling strum v0.28.0
+   Compiling icu_properties v2.3.0
+   Compiling icu_normalizer v2.3.0
+   Compiling zvariant_utils v4.2.0
+   Compiling libz-sys v1.1.29
+   Compiling darling v0.24.1
+   Compiling unicode-truncate v2.0.1
+   Compiling form_urlencoded v1.2.2
+   Compiling async-channel v2.5.0
+   Compiling enumflags2 v0.7.12
+   Compiling convert_case v0.10.0
+   Compiling darling_core v0.21.3
+   Compiling lru v0.18.5
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling zcheapstr v1.1.0
+   Compiling sync_wrapper v1.0.2
+   Compiling serde_spanned v1.1.2
+   Compiling serde_derive_internals v0.30.0
+   Compiling ref-cast-impl v1.0.27
+   Compiling toml_writer v1.1.3+spec-1.1.0
+   Compiling tower-layer v0.3.3
+   Compiling simd-adler32 v0.3.10
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle v1.0.14
+   Compiling bitflags v1.3.2
+   Compiling anstyle-query v1.1.5
+   Compiling colorchoice v1.0.5
+   Compiling adler2 v2.0.1
+   Compiling indoc v2.0.8
+   Compiling getrandom v0.4.3
+   Compiling critical-section v1.2.0
+   Compiling mime v0.3.17
+   Compiling unicase v2.10.0
+   Compiling mime_guess v2.0.5
+   Compiling instability v0.3.14
+   Compiling ratatui-core v0.1.2
+   Compiling miniz_oxide v0.9.1
+   Compiling anstream v1.0.0
+   Compiling darling_macro v0.21.3
+   Compiling ref-cast v1.0.27
+   Compiling schemars_derive v1.2.2
+   Compiling derive_more-impl v2.1.1
+   Compiling idna_adapter v1.2.2
+   Compiling hyper v1.12.0
+   Compiling zbus_names v4.3.4
+   Compiling cipher v0.5.2
+   Compiling async-signal v0.2.14
+   Compiling crc32fast v1.5.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling nix v0.31.3
+   Compiling http-body-util v0.1.5
+   Compiling async-lock v3.4.2
+   Compiling piper v0.2.5
+   Compiling aho-corasick v1.1.5
+   Compiling serde_repr v0.1.21
+   Compiling jiff-core v0.1.1
+   Compiling deranged v0.5.8
+   Compiling num-conv v0.2.2
+   Compiling num_threads v0.1.7
+   Compiling hex v0.4.3
+   Compiling powerfmt v0.2.1
+   Compiling ipnet v2.12.2
+   Compiling time-core v0.1.9
+   Compiling anyhow v1.0.104
+   Compiling camino v1.2.6
+   Compiling base64 v0.23.1
+   Compiling regex-syntax v0.8.11
+   Compiling dyn-clone v1.0.20
+   Compiling litrs v1.0.0
+   Compiling document-features v0.2.12
+   Compiling schemars v1.2.2
+   Compiling regex-automata v0.4.18
+   Compiling hyper-util v0.1.21
+   Compiling time v0.3.55
+   Compiling jiff v0.2.38
+   Compiling async-process v2.5.0
+   Compiling blocking v1.7.0
+   Compiling digest v0.10.7
+   Compiling flate2 v1.1.10
+   Compiling libudev v0.3.0
+   Compiling zbus_macros v5.19.0
+   Compiling idna v1.1.0
+   Compiling derive_more v2.1.1
+   Compiling darling v0.21.3
+   Compiling nix v0.26.4
+   Compiling tower v0.5.3
+   Compiling async-executor v1.14.0
+   Compiling hmac v0.13.0
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling async-broadcast v0.7.2
+   Compiling ahash v0.8.12
+   Compiling unescaper v0.1.10
+   Compiling line-clipping v0.3.8
+   Compiling ordered-stream v0.2.0
+   Compiling uuid v1.28.0
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling async-recursion v1.2.0
+   Compiling async-trait v0.1.92
+   Compiling cpufeatures v0.2.17
+   Compiling heapless v0.9.3
+   Compiling twox-hash v2.1.5
+   Compiling cpubits v0.1.1
+   Compiling clap_lex v1.1.1
+   Compiling openssl-probe v0.2.1
+   Compiling rustix v0.38.44
+   Compiling clap_builder v4.6.7
+   Compiling rustls-native-certs v0.8.4
+   Compiling aes v0.9.3
+   Compiling ruzstd v0.8.3
+   Compiling zbus v5.19.0
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling ratatui-widgets v0.3.2
+   Compiling serialport v4.10.1
+   Compiling rand_chacha v0.9.0
+   Compiling hkdf v0.13.0
+   Compiling enumset_derive v0.15.0
+   Compiling crossterm v0.29.0
+   Compiling url v2.5.8
+   Compiling regex v1.13.1
+   Compiling cbc v0.2.1
+   Compiling serde_urlencoded v0.7.1
+   Compiling tokio-rustls v0.26.6
+   Compiling sha2 v0.11.0
+   Compiling hash32 v0.3.1
+   Compiling nix v0.30.1
+   Compiling clap_derive v4.6.7
+   Compiling encoding_rs v0.8.42
+   Compiling uncased v0.9.10
+   Compiling semver v1.0.28
+   Compiling cargo-platform v0.3.3
+   Compiling enum-map-derive v0.17.0
+   Compiling linux-raw-sys v0.4.15
+   Compiling http-range-header v0.4.2
+   Compiling iana-time-zone v0.1.65
+   Compiling object v0.39.1
+   Compiling rust_decimal v1.43.0
+   Compiling crc-catalog v2.5.0
+   Compiling portable-atomic v1.15.0
+   Compiling crc v3.4.0
+   Compiling chrono v0.4.45
+   Compiling tower-http v0.6.11
+   Compiling enum-map v2.7.3
+   Compiling clap v4.6.7
+   Compiling cargo_metadata v0.23.1
+   Compiling secret-service v5.2.0
+   Compiling mio-serial v5.0.7
+   Compiling ratatui-crossterm v0.1.2
+   Compiling enumset v1.1.14
+   Compiling rand v0.9.5
+   Compiling ratatui-macros v0.7.2
+   Compiling sha1 v0.10.7
+   Compiling crossbeam-channel v0.5.17
+   Compiling futures-executor v0.3.34
+   Compiling figment v0.10.19
+   Compiling network-interface v2.0.5
+   Compiling lzma-sys v0.1.20
+   Compiling keyring-core v1.0.0
+   Compiling cursive-macros v0.1.0
+   Compiling simdutf8 v0.1.5
+   Compiling cpp_demangle v0.5.1
+   Compiling bitmaps v3.2.1
+   Compiling multiversion_no_op v1.0.0
+   Compiling arrayvec v0.7.8
+   Compiling core_detect v1.0.0
+   Compiling lazy_static v1.5.1
+   Compiling tftpd v0.5.3
+   Compiling utf-8 v0.7.6
+   Compiling data-encoding v2.11.1
+   Compiling xi-unicode v0.3.0
+   Compiling tungstenite v0.28.0
+   Compiling cursive_core v0.4.7
+   Compiling ax-cpumask v0.4.1 (/root/os-env/tgoskits-async-io-s1/components/cpumask)
+   Compiling zbus-secret-service-keyring-store v1.0.1
+   Compiling futures v0.3.34
+   Compiling ratatui v0.30.2
+   Compiling tokio-serial v5.5.0
+   Compiling fdt-raw v0.3.0
+   Compiling crossterm v0.28.1
+   Compiling hyper-rustls v0.27.10
+   Compiling env_filter v2.0.0
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling sha1 v0.11.0
+   Compiling console v0.16.6
+   Compiling httpboot-protocol v0.6.0
+   Compiling xattr v1.6.1
+   Compiling enum_dispatch v0.3.13
+   Compiling serde_path_to_error v0.1.20
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling filetime v0.2.29
+   Compiling matchit v0.8.4
+   Compiling device_tree v1.1.0
+   Compiling futures-timer v3.0.4
+   Compiling unicode-width v0.1.14
+   Compiling winnow v0.7.15
+   Compiling object v0.38.1
+   Compiling md5 v0.8.1
+   Compiling ax-memory-addr v0.7.1 (/root/os-env/tgoskits-async-io-s1/memory/memory_addr)
+   Compiling utf8-width v0.1.9
+   Compiling vm-fdt v0.3.0
+   Compiling colored v3.1.1
+   Compiling unit-prefix v0.5.2
+   Compiling indicatif v0.18.6
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling uboot-shell v0.2.10
+   Compiling fitimage v0.1.7
+   Compiling byte-unit v5.2.6
+   Compiling axvm-types v0.7.6 (/root/os-env/tgoskits-async-io-s1/virtualization/axvm-types)
+   Compiling cursive v0.21.1
+   Compiling axum v0.8.9
+   Compiling tar v0.4.46
+   Compiling fdt-edit v0.2.3
+   Compiling ostool-serial v0.2.0
+   Compiling reqwest v0.13.5
+   Compiling env_logger v0.11.11
+   Compiling jkconfig v0.2.5
+   Compiling keyring v4.2.0
+   Compiling tokio-tungstenite v0.28.0
+   Compiling lzma-rs v0.3.0
+   Compiling tempfile v3.27.0
+   Compiling fs4 v1.1.0
+   Compiling memmap2 v0.9.11
+   Compiling fallible-iterator v0.3.0
+   Compiling same-file v1.0.6
+   Compiling rustc-demangle v0.1.28
+   Compiling typed-arena v2.0.2
+   Compiling gimli v0.33.0
+   Compiling walkdir v2.5.0
+   Compiling ostool v0.32.0
+   Compiling addr2line v0.26.1
+   Compiling xz2 v0.1.7
+   Compiling ax-config v0.1.0 (/root/os-env/tgoskits-async-io-s1/components/ax-config)
+   Compiling jkconfig v0.1.8
+   Compiling axvmconfig v0.8.9 (/root/os-env/tgoskits-async-io-s1/virtualization/axvmconfig)
+   Compiling fatfs v0.3.6
+   Compiling sha2 v0.10.9
+   Compiling os_pipe v1.2.3
+   Compiling shlex v2.0.1
+   Compiling axbuild v0.9.1 (/root/os-env/tgoskits-async-io-s1/scripts/axbuild)
+   Compiling tg-xtask v0.5.11 (/root/os-env/tgoskits-async-io-s1/xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 52s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask clippy --package arceos-s1-io-baseline`
+clippy started at: 2026-12-08 21:06:06 +0800
+running clippy for 1 package(s) with 2 check(s) from /root/os-env/tgoskits-async-io-s1
+[1/2] arceos-s1-io-baseline (base, target: riscv64gc-unknown-linux-musl)
+          cd /root/os-env/tgoskits-async-io-s1 && AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany CARGO_UNSTABLE_JSON_TARGET_SPEC=true CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector cargo clippy --no-deps -p arceos-s1-io-baseline --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z json-target-spec -Z build-std=std,panic_abort -- -D warnings
+ Downloading crates ...
+  Downloaded darling_macro v0.23.0
+  Downloaded mbarrier v0.1.3
+  Downloaded glob v0.3.4
+  Downloaded ptr_meta_derive v0.3.2
+  Downloaded darling_macro v0.13.4
+  Downloaded ptr_meta v0.3.2
+  Downloaded inherit-methods-macro v0.1.0
+  Downloaded num-align v0.1.0
+  Downloaded uefi-macros v0.19.0
+  Downloaded x2apic v0.5.1
+  Downloaded convert_case v0.8.0
+  Downloaded uguid v2.2.1
+  Downloaded darling v0.13.4
+  Downloaded ucs2 v0.3.3
+  Downloaded pci_types v0.10.1
+  Downloaded pastey v0.2.3
+  Downloaded clang-sys v1.9.1
+  Downloaded fdt-parser v0.4.19
+  Downloaded darling v0.23.0
+  Downloaded sbi-spec v0.0.9
+  Downloaded lru v0.16.4
+  Downloaded riscv v0.16.1
+  Downloaded darling_core v0.13.4
+  Downloaded sbi-rt v0.0.4
+  Downloaded spinning_top v0.3.0
+  Downloaded starry-fatfs v0.4.1-preview.2
+  Downloaded uefi-raw v0.14.0
+  Downloaded darling_core v0.23.0
+  Downloaded prettyplease v0.3.0
+  Downloaded syscalls v0.8.1
+  Downloaded x86_64 v0.15.5
+  Downloaded acpi v7.0.0-pre2
+  Downloaded uefi v0.37.0
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded addr2line v0.27.1
+  Downloaded getopts v0.2.24
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded gimli v0.34.0
+  Downloaded libc v0.2.191
+   Compiling compiler_builtins v0.1.160 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling syn v3.0.7
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling syn v2.0.119
+   Compiling rustc-std-workspace-core v1.99.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling rustc-std-workspace-alloc v1.99.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling gimli v0.34.0
+   Compiling unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling memchr v2.8.3
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling addr2line v0.27.1
+   Compiling panic_unwind v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling std_detect v0.1.5 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling hashbrown v0.17.1
+   Compiling panic_abort v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling rustc-demangle v0.1.28
+   Compiling cfg-if v1.0.4
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling paste v1.0.15
+   Compiling heapless v0.9.3
+   Compiling async-trait v0.1.92
+   Compiling convert_case v0.10.0
+   Compiling ax-crate-interface v0.5.8 (/root/os-env/tgoskits-async-io-s1/components/crate_interface)
+   Compiling proc_macro v0.0.0 (/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling unicode-xid v0.2.6
+   Compiling derive_more-impl v2.1.1
+    Checking log v0.4.34
+    Checking bitflags v2.13.2
+    Checking byteorder v1.5.0
+    Checking hash32 v0.3.1
+    Checking rdif-def v0.4.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-def)
+    Checking stable_deref_trait v1.2.1
+    Checking rdif-base v0.9.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-base)
+    Checking cfg-if v1.0.5
+   Compiling convert_case v0.8.0
+   Compiling semver v1.0.28
+   Compiling trait-ffi-macros v0.4.0 (/root/os-env/tgoskits-async-io-s1/components/trait-ffi/trait-ffi-macros)
+    Checking num-align v0.1.0
+    Checking ax-sync v0.6.0 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axsync)
+    Checking ax-memory-addr v0.7.1 (/root/os-env/tgoskits-async-io-s1/memory/memory_addr)
+   Compiling ident_case v1.0.1
+    Checking trait-ffi v0.3.1 (/root/os-env/tgoskits-async-io-s1/components/trait-ffi/trait-ffi)
+    Checking riscv-types v0.1.0
+    Checking critical-section v1.2.0
+    Checking embedded-hal v1.0.0
+    Checking ax-lazyinit v0.5.1 (/root/os-env/tgoskits-async-io-s1/components/ax-lazyinit)
+   Compiling ax-cpu v0.10.3 (/root/os-env/tgoskits-async-io-s1/components/axcpu)
+   Compiling pastey v0.2.3
+    Checking derive_more v2.1.1
+    Checking page-table-generic v0.9.1 (/root/os-env/tgoskits-async-io-s1/memory/page-table-generic)
+    Checking riscv v0.16.1
+    Checking irq-framework v0.5.0 (/root/os-env/tgoskits-async-io-s1/components/irq-framework)
+    Checking smallvec v1.16.3
+    Checking bit_field v0.10.3
+    Checking scopeguard v1.2.0
+    Checking tock-registers v0.10.1
+   Compiling cpu-local v0.4.3 (/root/os-env/tgoskits-async-io-s1/components/cpu-local)
+    Checking lock_api v0.4.14
+    Checking pci_types v0.10.1
+   Compiling ax-percpu v0.4.24 (/root/os-env/tgoskits-async-io-s1/components/percpu/percpu)
+   Compiling enum_dispatch v0.3.13
+    Checking fdt-raw v0.3.0
+   Compiling ax-percpu-macros v0.4.12 (/root/os-env/tgoskits-async-io-s1/components/percpu/percpu_macros)
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+    Checking fdt-edit v0.2.3
+    Checking spinning_top v0.3.0
+    Checking mmio-api v0.3.1 (/root/os-env/tgoskits-async-io-s1/memory/mmio-api)
+    Checking mbarrier v0.1.3
+    Checking static_assertions v1.1.0
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s1/memory/dma-api)
+    Checking acpi v7.0.0-pre2
+    Checking rdif-pcie v0.3.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-pcie)
+    Checking rdif-msi v0.3.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-msi)
+   Compiling serde_core v1.0.229
+    Checking pcie v0.7.1 (/root/os-env/tgoskits-async-io-s1/drivers/pci/pcie)
+    Checking rdif-pinctrl v0.2.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-pinctrl)
+    Checking rdif-iommu v0.1.0 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-iommu)
+    Checking rdif-reset v0.2.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-reset)
+    Checking rdif-clk v0.5.7 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-clk)
+    Checking rdif-power v0.9.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-power)
+   Compiling rdrive-macros v0.4.3 (/root/os-env/tgoskits-async-io-s1/drivers/rdrive-macros)
+   Compiling serde v1.0.229
+   Compiling prettyplease v0.3.0
+   Compiling syn v1.0.109
+   Compiling darling_core v0.23.0
+    Checking rdrive v0.25.0 (/root/os-env/tgoskits-async-io-s1/drivers/rdrive)
+    Checking rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-block)
+    Checking rdif-intc v0.16.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-intc)
+   Compiling serde_derive v1.0.229
+   Compiling rust_decimal v1.43.0
+   Compiling heck v0.5.0
+   Compiling strum_macros v0.27.2
+   Compiling darling_macro v0.23.0
+    Checking rdif-serial v0.10.1 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-serial)
+    Checking sbi-spec v0.0.9
+    Checking arrayvec v0.7.8
+    Checking const-str v1.1.0
+   Compiling ax-plat-macros v0.3.10 (/root/os-env/tgoskits-async-io-s1/platforms/ax-plat-macros)
+   Compiling strsim v0.10.0
+   Compiling anyhow v1.0.104
+   Compiling ax-alloc v0.9.2 (/root/os-env/tgoskits-async-io-s1/memory/ax-alloc)
+   Compiling darling_core v0.13.4
+    Checking ax-plat v0.15.0 (/root/os-env/tgoskits-async-io-s1/platforms/ax-plat)
+    Checking sbi-rt v0.0.4
+    Checking some-serial v0.7.8 (/root/os-env/tgoskits-async-io-s1/drivers/serial/some-serial)
+   Compiling someboot v0.7.2 (/root/os-env/tgoskits-async-io-s1/platforms/someboot)
+   Compiling ax-config v0.1.0 (/root/os-env/tgoskits-async-io-s1/components/ax-config)
+   Compiling darling v0.23.0
+    Checking strum v0.27.2
+    Checking buddy-slab-allocator v0.6.1 (/root/os-env/tgoskits-async-io-s1/memory/buddy-slab-allocator)
+    Checking ranges-ext v0.6.4 (/root/os-env/tgoskits-async-io-s1/memory/ranges-ext)
+    Checking equivalent v1.0.2
+    Checking foldhash v0.2.0
+    Checking allocator-api2 v0.2.21
+    Checking utf8-width v0.1.9
+    Checking byte-unit v5.2.6
+    Checking kernutil v0.3.1 (/root/os-env/tgoskits-async-io-s1/components/kernutil)
+    Checking hashbrown v0.16.1
+   Compiling somehal-macros v0.1.7 (/root/os-env/tgoskits-async-io-s1/platforms/somehal-macros)
+   Compiling darling_macro v0.13.4
+   Compiling libc v0.2.190
+   Compiling ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s1/drivers/ax-driver)
+   Compiling somehal v0.11.3 (/root/os-env/tgoskits-async-io-s1/platforms/somehal)
+   Compiling darling v0.13.4
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s1/components/axklib)
+    Checking nvme-driver v0.8.2 (/root/os-env/tgoskits-async-io-s1/drivers/blk/nvme-driver)
+    Checking ax-riscv-plic v0.4.9 (/root/os-env/tgoskits-async-io-s1/drivers/intc/riscv_plic)
+    Checking riscv_goldfish v0.1.1
+   Compiling axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s1/platforms/axplat-dyn)
+   Compiling glob v0.3.4
+   Compiling clang-sys v1.9.1
+   Compiling inherit-methods-macro v0.1.0
+   Compiling ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axhal)
+    Checking slab v0.4.12
+    Checking linux-raw-sys v0.12.1
+   Compiling scope-local v0.6.5 (/root/os-env/tgoskits-async-io-s1/components/scope-local)
+    Checking axpoll v0.7.0 (/root/os-env/tgoskits-async-io-s1/components/axpoll)
+    Checking axfs-ng-vfs v0.8.1 (/root/os-env/tgoskits-async-io-s1/fs/axfs-ng-vfs)
+    Checking axbacktrace v0.4.12 (/root/os-env/tgoskits-async-io-s1/components/axbacktrace)
+    Checking fdt-parser v0.4.19
+    Checking atomic-waker v1.1.2
+   Compiling regex-syntax v0.8.11
+   Compiling minimal-lexical v0.2.1
+   Compiling libloading v0.8.9
+   Compiling nom v7.1.3
+   Compiling regex-automata v0.4.18
+    Checking ax-io v0.7.2 (/root/os-env/tgoskits-async-io-s1/components/axio)
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s1/fs/ax-block)
+    Checking lru v0.16.4
+    Checking ax-linked-list-r4l v0.5.7 (/root/os-env/tgoskits-async-io-s1/components/linked_list_r4l)
+   Compiling bindgen v0.72.1
+   Compiling either v1.19.0
+   Compiling itertools v0.13.0
+    Checking ax-sched v0.5.11 (/root/os-env/tgoskits-async-io-s1/components/axsched)
+    Checking ax-fs-ng v0.11.2 (/root/os-env/tgoskits-async-io-s1/fs/ax-fs-ng)
+   Compiling regex v1.13.1
+   Compiling cexpr v0.6.0
+    Checking axfs-ramfs v0.1.0 (/root/os-env/tgoskits-async-io-s1/fs/axfs-backends/ramfs)
+   Compiling ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axruntime)
+    Checking chrono v0.4.45
+    Checking ax-memory-set v0.8.0 (/root/os-env/tgoskits-async-io-s1/memory/memory_set)
+    Checking starry-fatfs v0.4.1-preview.2
+    Checking axpanic v0.1.1 (/root/os-env/tgoskits-async-io-s1/components/axpanic)
+    Checking bitmaps v3.2.1
+   Compiling ax-ctor-bare-macros v0.4.10 (/root/os-env/tgoskits-async-io-s1/components/ctor_bare/ctor_bare_macros)
+   Compiling rustc-hash v2.1.3
+   Compiling shlex v1.3.0
+    Checking ax-ctor-bare v0.4.10 (/root/os-env/tgoskits-async-io-s1/components/ctor_bare/ctor_bare)
+    Checking axfs-backends v0.1.0 (/root/os-env/tgoskits-async-io-s1/fs/axfs-backends)
+    Checking ax-log v0.6.1 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axlog)
+    Checking ax-mm v0.8.4 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axmm)
+    Checking ax-task v0.8.4 (/root/os-env/tgoskits-async-io-s1/components/ax-task)
+    Checking ax-ipi v0.6.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axipi)
+    Checking axpoll-set v0.1.1 (/root/os-env/tgoskits-async-io-s1/components/axpoll-set)
+    Checking rdif-cpufreq v0.1.0 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-cpufreq)
+   Compiling indoc v2.0.8
+   Compiling syscalls v0.8.1
+    Checking ax-cpumask v0.4.1 (/root/os-env/tgoskits-async-io-s1/components/cpumask)
+   Compiling ax-posix-api v0.6.8 (/root/os-env/tgoskits-async-io-s1/os/arceos/api/arceos_posix_api)
+    Checking ax-api v0.8.6 (/root/os-env/tgoskits-async-io-s1/os/arceos/api/arceos_api)
+    Checking flatten_objects v0.2.4
+    Checking ax-std v0.7.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/ulib/axstd)
+    Checking arceos-s1-io-baseline v0.1.0 (/root/os-env/tgoskits-async-io-s1/apps/arceos/s1-io-baseline)
+error: unused import: `ax_alloc::AllocatorOps`
+ --> apps/arceos/s1-io-baseline/src/main.rs:5:5
+  |
+5 | use ax_alloc::AllocatorOps;
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `-D unused-imports` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: using `chunks_exact_mut` with a constant chunk size
+   --> apps/arceos/s1-io-baseline/src/main.rs:171:33
+    |
+171 |     for (index, word) in buffer.chunks_exact_mut(8).enumerate() {
+    |                                 ^^^^^^^^^^^^^^^^^^^ help: consider using `as_chunks_mut` instead: `as_chunks_mut::<8>().0.iter_mut()`
+    |
+    = help: for further information visit https://clippy.rust-lang.org/main/index.html#chunks_exact_to_as_chunks
+    = note: `-D clippy::chunks-exact-to-as-chunks` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::chunks_exact_to_as_chunks)]`
+
+error: using `chunks_exact` with a constant chunk size
+   --> apps/arceos/s1-io-baseline/src/main.rs:178:33
+    |
+178 |     for (index, word) in buffer.chunks_exact(8).enumerate() {
+    |                                 ^^^^^^^^^^^^^^^ help: consider using `as_chunks` instead: `as_chunks::<8>().0.iter()`
+    |
+    = help: for further information visit https://clippy.rust-lang.org/main/index.html#chunks_exact_to_as_chunks
+
+error: could not compile `arceos-s1-io-baseline` (bin "arceos-s1-io-baseline") due to 3 previous errors
+clippy finished at: 2026-12-08 21:07:11 +0800
+clippy elapsed: 1m 4s
+Error: clippy failed for arceos-s1-io-baseline (base, target: riscv64gc-unknown-linux-musl): aborting (fail-fast, 1 check(s) remaining)
+
+Stack backtrace:
+   0: <anyhow::Error>::msg::<alloc::string::String>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.104/src/backtrace.rs:10:14
+   1: axbuild::checks::clippy::runner::run_clippy_checks::<axbuild::checks::clippy::runner::ProcessCargoRunner>
+             at ./scripts/axbuild/src/checks/clippy/runner.rs:52:13
+   2: axbuild::checks::clippy::run_workspace_clippy_command
+             at ./scripts/axbuild/src/checks/clippy/mod.rs:79:9
+   3: axbuild::cli::run_root_cli::{closure#0}
+             at ./scripts/axbuild/src/cli/mod.rs:121:35
+   4: axbuild::cli::run::{closure#0}
+             at ./scripts/axbuild/src/cli/mod.rs:99:23
+   5: tg_xtask::main::{closure#0}
+             at ./xtask/src/main.rs:7:20
+   6: <core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>> as core::future::future::Future>::poll
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/future/future.rs:133:9
+   7: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:71
+   8: tokio::task::coop::with_budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:167:5
+   9: tokio::task::coop::budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:133:5
+  10: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:31
+  11: <tokio::runtime::context::blocking::BlockingRegionGuard>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/blocking.rs:66:14
+  12: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:92:22
+  13: tokio::runtime::context::runtime::enter_runtime::<<tokio::runtime::scheduler::multi_thread::MultiThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}, core::result::Result<(), anyhow::Error>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/runtime.rs:65:16
+  14: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:91:9
+  15: <tokio::runtime::runtime::Runtime>::block_on_inner::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:376:50
+  16: <tokio::runtime::runtime::Runtime>::block_on::<tg_xtask::main::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:341:18
+  17: tg_xtask::main
+             at ./xtask/src/main.rs:8:7
+  18: <fn() -> core::result::Result<(), anyhow::Error> as core::ops::function::FnOnce<()>>::call_once
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+  19: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), anyhow::Error>, core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+  20: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>::{closure#0}
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:206:18
+  21: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/core/src/ops/function.rs:287:21
+  22: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  23: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  24: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  25: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:175:24
+  26: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  27: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  28: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  29: std::rt::lang_start_internal
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:171:5
+  30: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:205:5
+  31: main
+  32: <unknown>
+  33: __libc_start_main
+  34: _start

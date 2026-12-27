@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "init",
+    "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s1"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env",
+  "started_utc": "2026-12-10T01:16:16.101389+00:00",
+  "elapsed_seconds": 0.07090889999972205,
+  "exit_code": 0,
+  "log_sha256": "4e1b336ef18fcb8f15980a8c79a228732e3e35df89a3c0452bf18e47d6315cff"
+}

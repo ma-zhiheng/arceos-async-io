@@ -1,0 +1,58 @@
+{
+  "s4": {
+    "numeric_exports": {
+      "observations.csv": true,
+      "raw-cases.json": true,
+      "summary.json": true,
+      "summary.csv": true,
+      "comparisons.json": true
+    },
+    "byte_identical": {
+      "observations.csv": true,
+      "raw-cases.json": true,
+      "summary.json": true,
+      "summary.csv": true,
+      "comparisons.json": true
+    },
+    "figures": [
+      "window-throughput.png",
+      "window-throughput.svg",
+      "window-tail-latency.png",
+      "window-tail-latency.svg",
+      "window-memory.png",
+      "window-memory.svg",
+      "compute-progress.png",
+      "compute-progress.svg"
+    ]
+  },
+  "s5": {
+    "numeric_exports": {
+      "raw-runs.json": true,
+      "phases.csv": true,
+      "epochs.csv": true,
+      "sequences.csv": true,
+      "summary.json": true,
+      "summary.csv": true,
+      "paired.csv": true,
+      "paired-summary.json": true
+    },
+    "byte_identical": {
+      "raw-runs.json": true,
+      "phases.csv": true,
+      "epochs.csv": true,
+      "sequences.csv": true,
+      "summary.json": true,
+      "summary.csv": true,
+      "paired.csv": true,
+      "paired-summary.json": true
+    },
+    "figures": [
+      "policy-comparison.png",
+      "policy-comparison.svg",
+      "feedback-timeseries.png",
+      "feedback-timeseries.svg",
+      "monitoring-cost.png",
+      "monitoring-cost.svg"
+    ]
+  }
+}

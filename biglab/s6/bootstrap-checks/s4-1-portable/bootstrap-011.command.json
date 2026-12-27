@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:fs/ax-block/Cargo.toml"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:17:35.911223+00:00",
+  "elapsed_seconds": 0.04140789999974004,
+  "exit_code": 0,
+  "log_sha256": "080e88178b75fd2c93ac937504e005548dfb4fd70a80cab917e1840a963a9ffa"
+}

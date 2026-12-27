@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "bundle",
+    "unbundle",
+    "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\s6\\s3-checkpoint.bundle"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:13:00.492536+00:00",
+  "elapsed_seconds": 1.406979500000034,
+  "exit_code": 0,
+  "log_sha256": "0a462154e3e877ad0d1ec228ef970e19a60286cdc11e10538ad981ee0ffb75e3"
+}

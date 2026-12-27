@@ -1,0 +1,23 @@
+	Command being timed: "git add -- scripts/test/std_crates.csv memory/dma-api/Cargo.toml memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/tests/std.rs memory/dma-api/tests/test.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.toml apps/arceos/s4-window-bench/Cargo.toml apps/arceos/s4-window-bench/src/bounded.rs apps/arceos/s4-window-bench/src/main.rs apps/arceos/s4-window-bench/src/progress.rs components/s4-bench-metrics/Cargo.toml components/s4-bench-metrics/src/lib.rs Cargo.lock"
+	User time (seconds): 0.01
+	System time (seconds): 0.00
+	Percent of CPU this job got: 84%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1001
+	Voluntary context switches: 12
+	Involuntary context switches: 1
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

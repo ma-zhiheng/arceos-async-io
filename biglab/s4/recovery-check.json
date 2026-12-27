@@ -1,0 +1,113 @@
+{
+  "status": "partial_evidence_verified_not_S4_acceptance",
+  "checked_utc": "2026-12-09T09:51:16.374372+00:00",
+  "evidence": "biglab\\results\\s4\\20261209T083105.687684Z",
+  "verified": [
+    {
+      "boot": "phase-0-rep-1-backend-0",
+      "cases": 1,
+      "requests": 128,
+      "image_bytes": 16777216,
+      "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    {
+      "boot": "phase-0-rep-1-backend-1",
+      "cases": 1,
+      "requests": 128,
+      "image_bytes": 16777216,
+      "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    },
+    {
+      "boot": "phase-1-rep-1-backend-0",
+      "cases": 1,
+      "requests": 1024,
+      "image_bytes": 16777216,
+      "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    {
+      "boot": "phase-1-rep-1-backend-1",
+      "cases": 20,
+      "requests": 20480,
+      "image_bytes": 16777216,
+      "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    },
+    {
+      "boot": "phase-1-rep-2-backend-1",
+      "cases": 20,
+      "requests": 20480,
+      "image_bytes": 16777216,
+      "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    },
+    {
+      "boot": "phase-1-rep-2-backend-0",
+      "cases": 1,
+      "requests": 1024,
+      "image_bytes": 16777216,
+      "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    {
+      "boot": "phase-1-rep-3-backend-0",
+      "cases": 1,
+      "requests": 1024,
+      "image_bytes": 16777216,
+      "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    {
+      "boot": "phase-1-rep-3-backend-1",
+      "cases": 20,
+      "requests": 20480,
+      "image_bytes": 16777216,
+      "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    },
+    {
+      "boot": "phase-2-rep-1-backend-0",
+      "cases": 1,
+      "requests": 10240,
+      "image_bytes": 16777216,
+      "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    {
+      "boot": "phase-2-rep-1-backend-1",
+      "cases": 17,
+      "requests": 174080,
+      "image_bytes": 16777216,
+      "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    },
+    {
+      "boot": "phase-2-rep-2-backend-1",
+      "cases": 17,
+      "requests": 174080,
+      "image_bytes": 16777216,
+      "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    },
+    {
+      "boot": "phase-2-rep-2-backend-0",
+      "cases": 1,
+      "requests": 10240,
+      "image_bytes": 16777216,
+      "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    {
+      "boot": "phase-2-rep-3-backend-0",
+      "cases": 1,
+      "requests": 10240,
+      "image_bytes": 16777216,
+      "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+    },
+    {
+      "boot": "phase-2-rep-3-backend-1",
+      "cases": 17,
+      "requests": 174080,
+      "image_bytes": 16777216,
+      "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    }
+  ],
+  "pending": [
+    "phase-2-rep-4-backend-1",
+    "phase-2-rep-4-backend-0",
+    "phase-2-rep-5-backend-0",
+    "phase-2-rep-5-backend-1"
+  ],
+  "frozen_inputs": 42,
+  "actual_acceptance": false
+}

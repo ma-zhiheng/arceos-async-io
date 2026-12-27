@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "dpkg-query",
+    "-W",
+    "-f=${Status}",
+    "libclang-dev"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T021638.516224Z/libclang-dev-status.resources.txt",
+    "--",
+    "dpkg-query",
+    "-W",
+    "-f=${Status}",
+    "libclang-dev"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-09T02:16:43.372680+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06137356700003238,
+  "cumulative_child_max_rss_kib": 19200,
+  "log_sha256": "c30fa76196bbdd6ec8c51db046fc2a8d20331bc0983cdce281b2244ca84de5cb"
+}

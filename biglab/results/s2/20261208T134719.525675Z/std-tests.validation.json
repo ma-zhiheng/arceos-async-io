@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "required_tests": [
+    "async_group_drains_ordered_results_across_out_of_order_failure_and_notifications",
+    "async_batch_admission_is_atomic_cancellation_safe_and_wakes_for_enough_space"
+  ]
+}

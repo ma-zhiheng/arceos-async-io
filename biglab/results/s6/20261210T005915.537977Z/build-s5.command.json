@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s5-feedback-bench",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/build-s5.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "arceos",
+    "build",
+    "--package",
+    "arceos-s5-feedback-bench",
+    "--target",
+    "riscv64gc-unknown-none-elf",
+    "--smp",
+    "1",
+    "--config",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z",
+  "started_utc": "2026-12-10T01:16:36.926563+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 10.36066859199991,
+  "cumulative_child_max_rss_kib": 1943592,
+  "log_sha256": "3fb7cd50175b9d89526407e9a2845f98dddfc5ab8cffeb878d45963c428368b2"
+}

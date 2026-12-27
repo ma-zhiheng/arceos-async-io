@@ -1,0 +1,2 @@
+S1 NOT ACCEPTED: missing tools: rustup, cargo, mkfs.fat, time; Debian packages: git build-essential pkg-config cmake ninja-build dosfstools qemu-system-misc time; Rust requires rustup
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T124252.910399Z

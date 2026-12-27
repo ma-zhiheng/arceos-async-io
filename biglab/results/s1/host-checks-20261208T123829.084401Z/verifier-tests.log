@@ -1,0 +1,8 @@
+test_complete_evidence_is_required_and_failures_are_not_hidden_by_marker (test_s1_evidence.EvidenceContractTests.test_complete_evidence_is_required_and_failures_are_not_hidden_by_marker) ... ok
+test_configuration_is_valid_toml_and_actual_guest_budget_is_checked (test_s1_evidence.EvidenceContractTests.test_configuration_is_valid_toml_and_actual_guest_budget_is_checked) ... ok
+test_host_readback_detects_corruption_and_page_reordering (test_s1_evidence.EvidenceContractTests.test_host_readback_detects_corruption_and_page_reordering) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.118s
+
+OK

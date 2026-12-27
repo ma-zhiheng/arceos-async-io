@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "stage": "S6-independent-review",
+  "commands_verified": 36,
+  "clippy_checks": 19,
+  "regression_test_executions": 3194,
+  "reconstructed_files": 37,
+  "stress_requests": 13568,
+  "native_boots": 3,
+  "s5_phases": 35,
+  "input_manifest_sha256": "1e45c4cddce371fc2387f2946a184b77de7da89b16ef49d2c2cb7870731df493",
+  "acceptance_sha256": "c991888c5e5a9b5163592722b7bbc21d9af188509ba0da5b97732f683f139edb",
+  "note": "Fresh correctness checks; not a replacement or extra repetition for the frozen S4/S5 performance study."
+}

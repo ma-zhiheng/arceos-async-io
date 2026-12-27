@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s3.py", line 148, in deterministic_tests
+    text = execute('std-tests-red', ['cargo', 'xtask', 'test', '--since', PROTOCOL['commit']],
+                   output, source, env, acceptable_codes=(0, 1, 101))
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s1.py", line 91, in execute
+    time.sleep(0.05)
+    ~~~~~~~~~~^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s3.py", line 315, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s3.py", line 305, in main
+    run_linux(output)
+    ~~~~~~~~~^^^^^^^^
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s3.py", line 199, in run_linux
+    deterministic_tests(source, output, env)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s3.py", line 156, in deterministic_tests
+    commit_source(source, output, env, 'restore', 'test: restore shared byte quota')
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s3.py", line 84, in commit_source
+    names = [*source_files(), 'Cargo.lock']
+              ~~~~~~~~~~~~^^
+  File "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s3.py", line 66, in source_files
+    for path in (BUNDLE / 's3/overlay').rglob('*'):
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/glob.py", line 478, in select_recursive
+    yield from select_recursive_step(stack, match_pos)
+  File "/usr/lib/python3.13/glob.py", line 486, in select_recursive_step
+    entries = list(scandir_it)
+KeyboardInterrupt
+ffaa95:fs/ax-block/src/block/runtime/lifecycle/device.rs
+[base-file-16] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/mod.rs
+[base-file-17] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/submission.rs
+[base-file-18] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
+[base-file-19] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:components/axklib/src/dma.rs
+[base-file-20] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/Cargo.toml
+[base-file-21] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/main.rs
+[base-file-22] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/progress.rs
+[base-file-23] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/stress.rs
+[baseline-lock] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.lock
+[installed-inputs-head] git rev-parse HEAD
+[format] cargo fmt --package ax-block --package dma-api --package axklib --package arceos-s3-bounded-io
+[formatted-head] git rev-parse HEAD
+[clippy-block] cargo xtask clippy --package ax-block
+[clippy-dma] cargo xtask clippy --package dma-api
+[clippy-allocator] cargo xtask clippy --package axklib
+[clippy-app] cargo xtask clippy --package arceos-s3-bounded-io
+[implementation-stage] git add -- memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.lock
+[implementation-staged] git diff --cached --name-only
+[implementation-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'feat(ax-block): add authorized asynchronous batches'
+[implementation-head] git rev-parse HEAD
+[sensitivity-stage] git add -- memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs Cargo.lock
+[sensitivity-staged] git diff --cached --name-only
+[sensitivity-commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'test: bypass shared byte quota for sensitivity check'
+[sensitivity-head] git rev-parse HEAD
+[std-tests-red] cargo xtask test --since ba171450980e05fbec4dd646a2319eabc2ffaa95
+[std-tests-red] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T021638.516224Z/std-tests-red.log

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.lock"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T024633.244270Z/baseline-lock.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.lock"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:47:42.976065+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06439915800001472,
+  "cumulative_child_max_rss_kib": 41276,
+  "log_sha256": "17e64032af6d0b249b5a2070432d4d38974905517ce3a0422c65c811149d444f"
+}

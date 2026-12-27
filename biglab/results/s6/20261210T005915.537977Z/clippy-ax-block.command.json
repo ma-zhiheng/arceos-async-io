@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "ax-block"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "ax-block"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z",
+  "started_utc": "2026-12-10T00:59:44.024916+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 233.75218532999997,
+  "cumulative_child_max_rss_kib": 1943592,
+  "log_sha256": "e4fed438f8eaca24b865c71b6c0526e9726e016bd80020b7cf1c986fe25ab7ac"
+}

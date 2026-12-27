@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "apt-get",
+    "install",
+    "-y",
+    "cmake",
+    "dosfstools",
+    "time"
+  ],
+  "executed_argv": [
+    "apt-get",
+    "install",
+    "-y",
+    "cmake",
+    "dosfstools",
+    "time"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-08T12:48:21.899486+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 7.597157376000002,
+  "cumulative_child_max_rss_kib": 131848,
+  "log_sha256": "b9fca65beed4bcedd2f7670368e207f9f4861700bcb37393d99931133e31715c"
+}

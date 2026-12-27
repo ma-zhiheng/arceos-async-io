@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "-machine",
+    "virt",
+    "-cpu",
+    "rv64",
+    "-m",
+    "256M",
+    "-smp",
+    "1",
+    "-nographic",
+    "-drive",
+    "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-3-backend-1/images-data/s1-root-fat32.img",
+    "-device",
+    "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+    "-drive",
+    "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-3-backend-1/images-data/s1-data.img",
+    "-device",
+    "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+    "-append",
+    "root=/dev/nvme0n1",
+    "-kernel",
+    "/root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+    "-initrd",
+    "/root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio"
+  ],
+  "executable": "/usr/bin/qemu-system-riscv64",
+  "pid": 6129,
+  "kernel_path": "/root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+  "kernel_sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb",
+  "started_monotonic": 466.359245155,
+  "max_rss_kib": 102236,
+  "boot_artifacts": {
+    "-kernel": {
+      "path": "/root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+      "sha256": "98124466054cc8edfca5244a1af5110e1740a9e7ae581252a92315b22243e8cb"
+    },
+    "-initrd": {
+      "path": "/root/os-env/tgoskits-s4-target-1/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio",
+      "sha256": "62ec65ded7209c9f6f6aaae7c9eb4323472e041559b9c0467d0e1942ca99fd37"
+    }
+  },
+  "user_seconds": 49.05,
+  "system_seconds": 10.25,
+  "observed_elapsed_seconds": 54.85644462800002,
+  "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+}

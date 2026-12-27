@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "stage": "S4",
+  "checked_utc": "2026-12-09T10:12:11.422342+00:00",
+  "evidence": "results/s4/20261209T083105.687684Z",
+  "independent_review_sha256": "017deda7b5bb678cd8093c8d8c9b8c2a9f0f92ee9db6fb8869e30d40537e7455",
+  "confirmed_configurations": 18,
+  "confirmation_repetitions": 5,
+  "confirmation_requests": 921600,
+  "exported_case_rows": 155,
+  "exported_summary_rows": 18,
+  "exact_tested_sources": [
+    {
+      "backend": 0,
+      "exact_tested_files": 7
+    },
+    {
+      "backend": 1,
+      "exact_tested_files": 35
+    }
+  ],
+  "artifact_hashes_verified": 13,
+  "local_links_verified": 33,
+  "figures_visually_checked": [
+    "window-throughput.png",
+    "window-tail-latency.png",
+    "window-memory.png",
+    "compute-progress.png"
+  ],
+  "report_sha256": "fc210bc8f38447960cf2a655bc1f35b133f7c0d04a393f76bc65614687502ab8",
+  "analysis_manifest_sha256": "2779ec80f24a91604b78e69cc425bc44b9bcd95a64bb1a023a959afab6d6d059",
+  "note": "Collection, independent raw evidence reconstruction, exact tested source adoption, figure inspection and report delivery completed; no S5 implementation."
+}

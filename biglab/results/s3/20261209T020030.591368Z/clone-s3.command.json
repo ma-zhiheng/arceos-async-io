@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "git",
+    "clone",
+    "--no-checkout",
+    "/root/os-env/tgoskits-async-io-s1",
+    "/root/os-env/tgoskits-async-io-s3"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020030.591368Z/clone-s3.resources.txt",
+    "--",
+    "git",
+    "clone",
+    "--no-checkout",
+    "/root/os-env/tgoskits-async-io-s1",
+    "/root/os-env/tgoskits-async-io-s3"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-09T02:00:43.349261+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.4690461910000003,
+  "cumulative_child_max_rss_kib": 47872,
+  "log_sha256": "c0a9901dfaf7d9552c197699a5d62da5f78384cbd2ee44bcd3a1a7f6eded45fb"
+}

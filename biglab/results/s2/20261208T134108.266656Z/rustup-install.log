@@ -1,0 +1,11 @@
+info: syncing channel updates for nightly-2026-11-13-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-13 for version 1.102.0-nightly (8eb778d04 2026-11-12)
+info: component clippy is up to date
+info: component llvm-tools is up to date
+info: component rust-src is up to date
+info: component rust-std for target riscv64gc-unknown-none-elf is up to date
+info: component rustfmt is up to date
+
+  nightly-2026-11-13-x86_64-unknown-linux-gnu unchanged - rustc 1.102.0-nightly (8eb778d04 2026-11-12)
+
+info: checking for self-update (current version: 1.29.3)

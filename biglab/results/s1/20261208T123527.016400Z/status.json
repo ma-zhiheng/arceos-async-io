@@ -1,0 +1,6 @@
+{
+  "status": "blocked_or_failed",
+  "error": "wsl-probe failed (exit 4294967295); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T123527.016400Z\\wsl-probe.log",
+  "actual_acceptance": false,
+  "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T123527.016400Z"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "detected",
+  "mutation": "return after two group members",
+  "expected_failed_test": "async_group_drains_ordered_results_across_out_of_order_failure_and_notifications",
+  "log": "std-tests-red.log"
+}

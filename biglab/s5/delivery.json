@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "stage": "S5",
+  "checked_utc": "2026-12-09T15:19:50.489421+00:00",
+  "evidence": "results/s5/20261209T144009.589404Z",
+  "independent_review_sha256": "429bf06a60466622618b4c43c0b348e725df7a914122e1eb276b94cedc8053d1",
+  "training_boots": 3,
+  "evaluation_boots": 5,
+  "evaluation_modes": [
+    1,
+    2,
+    4,
+    8,
+    10,
+    11
+  ],
+  "evaluation_requests": 495360,
+  "source_files": 37,
+  "raw_patch_sha256": "2654911fcf5c82c89c7bba9b8706fb0704ba1bc8824cebec5250b84b9c53251f",
+  "exported_phase_rows": 215,
+  "exported_sequence_rows": 43,
+  "exported_summary_rows": 6,
+  "artifact_hashes_verified": 14,
+  "local_links_verified": 31,
+  "report_sha256": "f08d25e3bfbd33f10e0039815f1b35b454de211b420476431799f6d7e3d7f287",
+  "analysis_manifest_sha256": "699364542e4bbd700c3a0270de393e2bf975ce684b4744f22ef9558122667538",
+  "preserved_S4": true,
+  "note": "Native collection, independent replay/reconstruction, exact tested source delivery, analysis and report completed; no S6 implementation."
+}

@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--binary",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95",
+    "--",
+    "Cargo.toml",
+    "apps/arceos/s4-window-bench/Cargo.toml",
+    "apps/arceos/s4-window-bench/src/bounded.rs",
+    "apps/arceos/s4-window-bench/src/main.rs",
+    "apps/arceos/s4-window-bench/src/progress.rs",
+    "components/s4-bench-metrics/Cargo.toml",
+    "components/s4-bench-metrics/src/lib.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/patch.resources.txt",
+    "--",
+    "git",
+    "diff",
+    "--binary",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95",
+    "--",
+    "Cargo.toml",
+    "apps/arceos/s4-window-bench/Cargo.toml",
+    "apps/arceos/s4-window-bench/src/bounded.rs",
+    "apps/arceos/s4-window-bench/src/main.rs",
+    "apps/arceos/s4-window-bench/src/progress.rs",
+    "components/s4-bench-metrics/Cargo.toml",
+    "components/s4-bench-metrics/src/lib.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4-g0",
+  "started_utc": "2026-12-09T08:33:00.732281+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06157497199998829,
+  "cumulative_child_max_rss_kib": 307044,
+  "log_sha256": "68dc06b3939ec9bb3645b069dc336cf10dbcf49f750bcfdcb4d811095c8bddde"
+}

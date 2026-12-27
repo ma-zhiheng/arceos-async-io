@@ -1,0 +1,59 @@
+[sysroot] rustc --print sysroot
+[rustc-version] rustc -Vv
+[qemu-version] /usr/bin/qemu-system-riscv64 --version
+[head-0] git rev-parse HEAD
+[status-0] git status --porcelain
+[core-diff-0] git diff ba171450980e05fbec4dd646a2319eabc2ffaa95 -- fs/ax-block memory/dma-api components/axklib components/ax-task os/arceos
+[head-1] git rev-parse HEAD
+[status-1] git status --porcelain
+[core-diff-1] git diff cc6684d51981156eaf64756b3c78a1c821905d38 -- fs/ax-block memory/dma-api components/axklib components/ax-task os/arceos
+[resume] verified phase-0-rep-1-backend-0
+[resume] verified phase-0-rep-1-backend-1
+[resume] verified phase-1-rep-1-backend-0
+[resume] verified phase-1-rep-1-backend-1
+[resume] verified phase-1-rep-2-backend-1
+[resume] verified phase-1-rep-2-backend-0
+[resume] verified phase-1-rep-3-backend-0
+[resume] verified phase-1-rep-3-backend-1
+[resume] verified phase-2-rep-1-backend-0
+[resume] verified phase-2-rep-1-backend-1
+[resume] verified phase-2-rep-2-backend-1
+[resume] verified phase-2-rep-2-backend-0
+[resume] verified phase-2-rep-3-backend-0
+[resume] verified phase-2-rep-3-backend-1
+[images-data-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/images-data/s1-root-fat32.img'
+[run] cargo xtask arceos qemu --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-1/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/qemu.toml'
+[run] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[run] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[run] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[run] running for 120 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[run] running for 150 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[run] running for 180 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[run] running for 210 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[run] running for 240 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-1/run.log
+[S4] accepted phase=2 repetition=4 backend=1 cases=17
+[images-data-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-0/images-data/s1-root-fat32.img'
+[run] cargo xtask arceos qemu --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-0/qemu.toml'
+[run] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-4-backend-0/run.log
+[S4] accepted phase=2 repetition=4 backend=0 cases=1
+[images-data-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-0/images-data/s1-root-fat32.img'
+[run] cargo xtask arceos qemu --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-0/qemu.toml'
+[run] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-0/run.log
+[S4] accepted phase=2 repetition=5 backend=0 cases=1
+[images-data-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/images-data/s1-root-fat32.img'
+[run] cargo xtask arceos qemu --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-1/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/qemu.toml'
+[run] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 120 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 150 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 180 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 210 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 240 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 270 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 300 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 330 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 360 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[run] running for 390 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-5-backend-1/run.log
+[S4] accepted phase=2 repetition=5 backend=1 cases=17
+Resume evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4-resume/20261209T095355.443666Z

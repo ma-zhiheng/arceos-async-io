@@ -1,0 +1,11 @@
+{
+  "captured_utc": "2026-12-08T13:05:17.060651+00:00",
+  "note": "Captured while this run was active; inputs had not changed since launch.",
+  "files": {
+    "scripts\\s1.py": "baf46585a0a0cd907e705786b0d95f5f39310131c09af85116ddb392c747d7ce",
+    "scripts\\s1_evidence.py": "3bb9e850ac68a64b8a15fd16305af55004f26cd4d381d509afbaa54a22a460f3",
+    "s1\\protocol.json": "8dc5737bf552d6af926cccb6defa1515db615a603e7f4fa5b54c93e1f2d3daba",
+    "s1\\app\\Cargo.toml": "386b965a8a6edd7a127ecc9d10b18b4a010be96d766e5ebbf7e794d7745c3572",
+    "s1\\app\\src\\main.rs": "63053743a5d8e9b5e464e85f31d50b486e8ca03b0922a7e2881b78d723b78777"
+  }
+}

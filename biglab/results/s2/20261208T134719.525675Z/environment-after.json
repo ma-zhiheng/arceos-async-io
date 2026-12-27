@@ -1,0 +1,23 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "logical_cpus": 16,
+  "user_home": "/root",
+  "tools": {
+    "git": "/usr/bin/git",
+    "python3": "/usr/bin/python3",
+    "rustup": "/root/.cargo/bin/rustup",
+    "cargo": "/root/.cargo/bin/cargo",
+    "rustc": "/root/.cargo/bin/rustc",
+    "qemu-system-riscv64": "/root/os-env/qemu-7.0.0/build/qemu-system-riscv64",
+    "mkfs.fat": "/usr/sbin/mkfs.fat",
+    "time": "/usr/bin/time",
+    "cc": "/usr/bin/cc",
+    "make": "/usr/bin/make",
+    "cmake": "/usr/bin/cmake",
+    "ninja": "/usr/bin/ninja",
+    "pkg-config": "/usr/bin/pkg-config"
+  },
+  "uid": 0,
+  "meminfo": "MemTotal:       16224432 kB\nMemFree:         1088556 kB\nMemAvailable:   15409984 kB\nBuffers:          157540 kB\nCached:         13862252 kB\nSwapCached:            0 kB\nActive:          4838492 kB\nInactive:        9236208 kB\nActive(anon):       2964 kB\nInactive(anon):    55536 kB\nActive(file):    4835528 kB\nInactive(file):  9180672 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:       4194304 kB\nSwapFree:        4193524 kB\nDirty:             53780 kB\nWriteback:             0 kB\nAnonPages:         54992 kB\nMapped:            65592 kB\nShmem:              3536 kB\nKReclaimable:     553400 kB\nSlab:             699324 kB\nSReclaimable:     553400 kB\nSUnreclaim:       145924 kB\nKernelStack:        4432 kB\nPageTables:         2172 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    12306520 kB\nCommitted_AS:     345560 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      104092 kB\nVmallocChunk:          0 kB\nPercpu:             6528 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:       72704 kB\nDirectMap2M:     7112704 kB\nDirectMap1G:    17825792 kB\n",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2"
+}

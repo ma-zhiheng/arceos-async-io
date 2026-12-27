@@ -1,0 +1,179 @@
+{
+  "status": "passed",
+  "runs": [
+    {
+      "config": {
+        "device": "nvme",
+        "role": "isolated-data",
+        "block_size": "512",
+        "disk_bytes": "134217728",
+        "io_bytes": "65536",
+        "active_bytes": "16777216",
+        "start_lba": "128",
+        "window": "2",
+        "mode": "original-sync"
+      },
+      "runtime": {
+        "reads": 256,
+        "writes": 256,
+        "read_sectors": 32768,
+        "write_sectors": 32768,
+        "submitted": 513,
+        "completed": 513,
+        "failed": 0,
+        "inflight": 0
+      },
+      "memory": {
+        "sampled_heap_max": 17297408,
+        "sampled_used_pages_max": 4223,
+        "heap_after": 17297408,
+        "used_pages_after": 4223
+      },
+      "data": {
+        "verified_bytes": "16777216",
+        "errors": "0"
+      },
+      "phases": {
+        "write": {
+          "calls": 256,
+          "bytes": 16777216,
+          "io_sum_ns": 649453700,
+          "wall_ns": 678472300,
+          "p50_ns": 1903900,
+          "p99_ns": 8983300,
+          "validated_wall_mib_s": 23.58239238359473
+        },
+        "read": {
+          "calls": 256,
+          "bytes": 16777216,
+          "io_sum_ns": 771455000,
+          "wall_ns": 820278100,
+          "p50_ns": 2036800,
+          "p99_ns": 12187800,
+          "validated_wall_mib_s": 19.505579875898185
+        }
+      },
+      "raised_nvme_irqs": 558,
+      "readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "4c576048a200318b4a7f37a4cd8c6de5b3082de128c6919d8ed7d4b362fd5665"
+      }
+    },
+    {
+      "config": {
+        "device": "nvme",
+        "role": "isolated-data",
+        "block_size": "512",
+        "disk_bytes": "134217728",
+        "io_bytes": "65536",
+        "active_bytes": "16777216",
+        "start_lba": "128",
+        "window": "2",
+        "mode": "original-sync"
+      },
+      "runtime": {
+        "reads": 256,
+        "writes": 256,
+        "read_sectors": 32768,
+        "write_sectors": 32768,
+        "submitted": 513,
+        "completed": 513,
+        "failed": 0,
+        "inflight": 0
+      },
+      "memory": {
+        "sampled_heap_max": 17297408,
+        "sampled_used_pages_max": 4223,
+        "heap_after": 17297408,
+        "used_pages_after": 4223
+      },
+      "data": {
+        "verified_bytes": "16777216",
+        "errors": "0"
+      },
+      "phases": {
+        "write": {
+          "calls": 256,
+          "bytes": 16777216,
+          "io_sum_ns": 706099200,
+          "wall_ns": 749876100,
+          "p50_ns": 1978700,
+          "p99_ns": 10618700,
+          "validated_wall_mib_s": 21.33685818230505
+        },
+        "read": {
+          "calls": 256,
+          "bytes": 16777216,
+          "io_sum_ns": 674910100,
+          "wall_ns": 719856800,
+          "p50_ns": 1926100,
+          "p99_ns": 9428100,
+          "validated_wall_mib_s": 22.22664285452329
+        }
+      },
+      "raised_nvme_irqs": 558,
+      "readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "4c576048a200318b4a7f37a4cd8c6de5b3082de128c6919d8ed7d4b362fd5665"
+      }
+    },
+    {
+      "config": {
+        "device": "nvme",
+        "role": "isolated-data",
+        "block_size": "512",
+        "disk_bytes": "134217728",
+        "io_bytes": "65536",
+        "active_bytes": "16777216",
+        "start_lba": "128",
+        "window": "2",
+        "mode": "original-sync"
+      },
+      "runtime": {
+        "reads": 256,
+        "writes": 256,
+        "read_sectors": 32768,
+        "write_sectors": 32768,
+        "submitted": 513,
+        "completed": 513,
+        "failed": 0,
+        "inflight": 0
+      },
+      "memory": {
+        "sampled_heap_max": 17297408,
+        "sampled_used_pages_max": 4223,
+        "heap_after": 17297408,
+        "used_pages_after": 4223
+      },
+      "data": {
+        "verified_bytes": "16777216",
+        "errors": "0"
+      },
+      "phases": {
+        "write": {
+          "calls": 256,
+          "bytes": 16777216,
+          "io_sum_ns": 721797100,
+          "wall_ns": 743507600,
+          "p50_ns": 1908900,
+          "p99_ns": 23004900,
+          "validated_wall_mib_s": 21.51961862931865
+        },
+        "read": {
+          "calls": 256,
+          "bytes": 16777216,
+          "io_sum_ns": 622418200,
+          "wall_ns": 667666900,
+          "p50_ns": 1889300,
+          "p99_ns": 10632300,
+          "validated_wall_mib_s": 23.96404554426766
+        }
+      },
+      "raised_nvme_irqs": 558,
+      "readback": {
+        "verified_bytes": 16777216,
+        "extent_sha256": "4c576048a200318b4a7f37a4cd8c6de5b3082de128c6919d8ed7d4b362fd5665"
+      }
+    }
+  ]
+}

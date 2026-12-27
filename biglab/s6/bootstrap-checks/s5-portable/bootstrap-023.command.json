@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:memory/dma-api/src/op/mod.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:16:37.441881+00:00",
+  "elapsed_seconds": 0.05994650000002366,
+  "exit_code": 0,
+  "log_sha256": "1db1af87958d5de3e570b264b5264afeb7475fdd150841c8f8d049887e77a5a5"
+}

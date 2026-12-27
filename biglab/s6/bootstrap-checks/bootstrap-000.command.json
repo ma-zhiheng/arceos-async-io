@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "init",
+    "C:\\Users\\user\\AppData\\Local\\Temp\\s6-checkpoint-judlpirn\\source"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-checkpoint-judlpirn",
+  "started_utc": "2026-12-10T01:11:59.216698+00:00",
+  "elapsed_seconds": 0.10363120000010895,
+  "exit_code": 0,
+  "log_sha256": "95c510fd354cdce07c393d1ed3bb7d2ccb53e30e4e4139585dd9b1d5430098cf"
+}

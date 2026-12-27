@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s4-window-bench"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-1/clippy-app.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "arceos-s4-window-bench"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T08:31:58.807180+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.436093978999992,
+  "cumulative_child_max_rss_kib": 179088,
+  "log_sha256": "ec1eed83571019935aa14667bd17d66617ca71c912e25cbcd510b7ec63347b05"
+}

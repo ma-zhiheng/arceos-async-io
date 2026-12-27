@@ -1,0 +1,7 @@
+features = []
+log = "Warn"
+max_cpu_num = 1
+target = "riscv64gc-unknown-none-elf"
+[runtime]
+task_stack_size = 0x40000
+scheduler_tick_ms = 5

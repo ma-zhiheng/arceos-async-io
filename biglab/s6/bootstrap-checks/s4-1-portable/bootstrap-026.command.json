@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s3-async-batch/Cargo.toml"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:17:36.829960+00:00",
+  "elapsed_seconds": 0.03865519999999378,
+  "exit_code": 0,
+  "log_sha256": "4f341c0b89705cca4d4f128e32e1d4cbbfcf65a426133389f61db5dcd0cc0c31"
+}

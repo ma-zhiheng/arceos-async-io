@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/main.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/base-file-25.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/main.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T03:00:45.067847+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.05981926700000173,
+  "cumulative_child_max_rss_kib": 41076,
+  "log_sha256": "eb0f10d54bf3df738770e695b66a2df92e4fb4ffa0057027e422f5744c0aa0d5"
+}

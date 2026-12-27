@@ -1,0 +1,371 @@
+{
+  "stages": {
+    "s1": "results/s1/20261208T131130.998777Z",
+    "s2": "results/s2/20261208T134719.525675Z",
+    "s3": "results/s3/20261209T030010.888082Z",
+    "s4": "results/s4/20261209T083105.687684Z",
+    "s5": "results/s5/20261209T144009.589404Z"
+  },
+  "native": "results/s6/20261210T005915.537977Z",
+  "failed_or_blocked_attempts": [
+    {
+      "path": "results/s1/20261208T123527.016400Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "wsl-probe failed (exit 4294967295); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T123527.016400Z\\wsl-probe.log",
+        "actual_acceptance": false,
+        "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T123527.016400Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T124248.189479Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T124248.189479Z\\wsl-run.log",
+        "actual_acceptance": false,
+        "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T124248.189479Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T124252.910399Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "missing tools: rustup, cargo, mkfs.fat, time; Debian packages: git build-essential pkg-config cmake ninja-build dosfstools qemu-system-misc time; Rust requires rustup",
+        "actual_acceptance": false,
+        "output": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T124252.910399Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T124639.727516Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T124639.727516Z\\wsl-run.log",
+        "actual_acceptance": false,
+        "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T124639.727516Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T124643.998691Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "apt-update failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T124643.998691Z/apt-update.log",
+        "actual_acceptance": false,
+        "output": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T124643.998691Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T124812.448662Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T124812.448662Z\\wsl-run.log",
+        "actual_acceptance": false,
+        "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T124812.448662Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T124816.024308Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "rustup-toolchains failed (exit 124); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T124816.024308Z/rustup-toolchains.log",
+        "actual_acceptance": false,
+        "output": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T124816.024308Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T125219.227997Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T125219.227997Z\\wsl-run.log",
+        "actual_acceptance": false,
+        "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T125219.227997Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T125223.018560Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "clippy failed (exit 101); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/clippy.log",
+        "actual_acceptance": false,
+        "output": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T125949.637058Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T125949.637058Z\\wsl-run.log",
+        "actual_acceptance": false,
+        "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T125949.637058Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T130355.355128Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T130355.355128Z\\wsl-run.log",
+        "actual_acceptance": false,
+        "output": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s1\\20261208T130355.355128Z"
+      }
+    },
+    {
+      "path": "results/s1/20261208T130359.510367Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "error": "clippy failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z/clippy.log",
+        "actual_acceptance": false,
+        "output": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z"
+      }
+    },
+    {
+      "path": "results/s1/host-checks-20261208T123829.084401Z/status.json",
+      "value": {
+        "status": "host_checks_passed",
+        "qemu_acceptance": false,
+        "note": "Synthetic verifier tests and Python syntax checks only."
+      }
+    },
+    {
+      "path": "results/s2/20261208T134102.322922Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s2\\20261208T134102.322922Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s2/20261208T134108.266656Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "clippy-block failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134108.266656Z/clippy-block.log"
+      }
+    },
+    {
+      "path": "results/s2/20261208T134421.788916Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s2\\20261208T134421.788916Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s2/20261208T134425.964613Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "clippy-app failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134425.964613Z/clippy-app.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020024.261071Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T020024.261071Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020030.591368Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "clippy-block failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020030.591368Z/clippy-block.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020249.043594Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T020249.043594Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020251.034116Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "clippy-dma failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020251.034116Z/clippy-dma.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020450.297847Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T020450.297847Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020454.275913Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "clippy-app failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020454.275913Z/clippy-app.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020744.177901Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T020744.177901Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T020749.703301Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "affected DMA package did not pass the project runner"
+      }
+    },
+    {
+      "path": "results/s3/20261209T021637.398355Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 2); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T021637.398355Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T022624.429270Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T022624.429270Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T022636.915954Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "source file differs from both base and owned state; preserved: /root/os-env/tgoskits-async-io-s3/fs/ax-block/src/async_budget.rs"
+      }
+    },
+    {
+      "path": "results/s3/20261209T022826.901651Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T022826.901651Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T022833.311491Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "std-tests failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T022833.311491Z/std-tests.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T023324.630134Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s3\\20261209T023324.630134Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s3/20261209T023325.674757Z/status.json",
+      "value": {
+        "status": "blocked_or_failed",
+        "actual_acceptance": false,
+        "error": "an original locked package entry changed"
+      }
+    },
+    {
+      "path": "results/s4/20261209T075432.110851Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s4\\20261209T075432.110851Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s4/20261209T075439.263450Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "clippy-app failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075439.263450Z/backend-1/clippy-app.log"
+      }
+    },
+    {
+      "path": "results/s4/20261209T075804.668095Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s4\\20261209T075804.668095Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s4/20261209T075808.424418Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "run failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/phase-0-rep-1-backend-1/run.log"
+      }
+    },
+    {
+      "path": "results/s4/20261209T080456.705664Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s4\\20261209T080456.705664Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s4/20261209T080503.175609Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "run failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T080503.175609Z/phase-1-rep-2-backend-1/run.log"
+      }
+    },
+    {
+      "path": "results/s4/20261209T082847.669606Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s4\\20261209T082847.669606Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s4/20261209T082854.817286Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "clippy-app failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T082854.817286Z/backend-0/clippy-app.log"
+      }
+    },
+    {
+      "path": "results/s6/20261210T003845.379482Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "wsl-run failed (exit 1); see C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s6\\20261210T003845.379482Z\\wsl-run.log"
+      }
+    },
+    {
+      "path": "results/s6/20261210T003852.916195Z/status.json",
+      "value": {
+        "status": "failed_or_blocked",
+        "actual_acceptance": false,
+        "error": "S6 inputs changed; evidence preserved; restart required"
+      }
+    }
+  ],
+  "expected_failures": [
+    "S2 async endpoint host mutation",
+    "S3 quota host mutation",
+    "S4 histogram host mutation",
+    "S4 native retirement mutation",
+    "S5 pressure controller host mutation",
+    "S5 native shrink mutation"
+  ],
+  "interruption": "results/s4/20261209T083105.687684Z-interrupted",
+  "recovery": "results/s4-resume/20261209T095355.443666Z",
+  "note": "Failure records are retained; they do not count as passing boots or performance repetitions."
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Debian",
+    "--exec",
+    "uname",
+    "-a"
+  ],
+  "cwd": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887",
+  "started_utc": "2026-12-08T12:35:27.019137+00:00",
+  "exit_code": 4294967295,
+  "elapsed_seconds": 0.10794189999978698,
+  "log_sha256": "2c599972c0a3a20dfc59e6350cc61e3ead3af1f773b02caed6140bbb88bc0312"
+}

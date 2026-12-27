@@ -1,0 +1,6 @@
+{
+  "status": "detected",
+  "mutation": "bypass shared byte quota",
+  "expected_failed_test": "quota_retains_results_and_quarantine_until_last_resource_owner",
+  "log": "std-tests-red.log"
+}

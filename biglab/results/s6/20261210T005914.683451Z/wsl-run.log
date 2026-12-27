@@ -1,0 +1,75 @@
+[pkgconfig-libudev] pkg-config --modversion libudev
+[libclang-dev-status] dpkg-query -W '-f=${Status}' libclang-dev
+[sysroot] rustc --print sysroot
+[rustc-version] rustc -Vv
+[qemu-version] /usr/bin/qemu-system-riscv64 --version
+[trace-events] /usr/bin/qemu-system-riscv64 -trace help
+[clone-init] git init /root/os-env/tgoskits-s6-source-20261210T005915.537977Z
+[clone-unbundle] git bundle unbundle '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/s6/upstream.bundle'
+[checkout] git -c core.autocrlf=false checkout --detach ba171450980e05fbec4dd646a2319eabc2ffaa95
+[base-status] git status --porcelain
+[base-tree] git rev-parse 'HEAD^{tree}'
+[patch-check] git -c core.autocrlf=false -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol apply --check --whitespace=error '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/patches/s5-feedback.patch'
+[patch-apply] git -c core.autocrlf=false -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol apply '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/patches/s5-feedback.patch'
+[stage] git add -- scripts/test/std_crates.csv memory/dma-api/Cargo.toml memory/dma-api/src/array.rs memory/dma-api/src/common.rs memory/dma-api/src/lib.rs memory/dma-api/src/owned.rs memory/dma-api/tests/std.rs memory/dma-api/tests/test.rs memory/dma-api/src/op/mod.rs fs/ax-block/Cargo.toml fs/ax-block/src/async_budget.rs fs/ax-block/src/async_io.rs fs/ax-block/src/lib.rs fs/ax-block/src/block/cache/mod.rs fs/ax-block/src/block/cache/registry.rs fs/ax-block/src/block/runtime/channel.rs fs/ax-block/src/block/runtime/completion.rs fs/ax-block/src/block/runtime/dma.rs fs/ax-block/src/block/runtime/waiters.rs fs/ax-block/src/block/runtime/lifecycle/device.rs fs/ax-block/src/block/runtime/lifecycle/mod.rs fs/ax-block/src/block/runtime/lifecycle/submission.rs fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs components/axklib/src/dma.rs apps/arceos/s3-async-batch/Cargo.toml apps/arceos/s3-async-batch/src/main.rs apps/arceos/s3-async-batch/src/progress.rs apps/arceos/s3-async-batch/src/stress.rs components/s4-bench-metrics/Cargo.toml components/s4-bench-metrics/src/lib.rs Cargo.toml apps/arceos/s5-feedback-bench/Cargo.toml apps/arceos/s5-feedback-bench/src/main.rs apps/arceos/s5-feedback-bench/src/progress.rs apps/arceos/s5-feedback-bench/src/workload.rs components/s5-window-control/Cargo.toml components/s5-window-control/src/lib.rs Cargo.lock
+[commit] git -c 'user.name=OS Lab Local' -c user.email=os-lab@localhost commit -m 'S6: reconstruct delivered S5 patch'
+[bundle-ref] git update-ref refs/heads/s6-upstream ba171450980e05fbec4dd646a2319eabc2ffaa95
+[bundle] git bundle create '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/upstream.bundle' refs/heads/s6-upstream
+[bundle-verify] git bundle verify '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/upstream.bundle'
+[format] cargo fmt --package ax-block --package dma-api --package axklib --package arceos-s3-bounded-io --package s4-bench-metrics --package s5-window-control --package arceos-s5-feedback-bench --check
+[clippy-ax-block] cargo xtask clippy --package ax-block
+[clippy-ax-block] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.log
+[clippy-ax-block] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.log
+[clippy-ax-block] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.log
+[clippy-ax-block] running for 120 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.log
+[clippy-ax-block] running for 150 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.log
+[clippy-ax-block] running for 180 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.log
+[clippy-ax-block] running for 210 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-ax-block.log
+[clippy-dma-api] cargo xtask clippy --package dma-api
+[clippy-axklib] cargo xtask clippy --package axklib
+[clippy-arceos-s3-bounded-io] cargo xtask clippy --package arceos-s3-bounded-io
+[clippy-arceos-s3-bounded-io] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/clippy-arceos-s3-bounded-io.log
+[clippy-s4-bench-metrics] cargo xtask clippy --package s4-bench-metrics
+[clippy-s5-window-control] cargo xtask clippy --package s5-window-control
+[clippy-arceos-s5-feedback-bench] cargo xtask clippy --package arceos-s5-feedback-bench
+[tests] cargo xtask test --since ba171450980e05fbec4dd646a2319eabc2ffaa95
+[tests] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 120 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 150 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 180 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 210 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 240 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 270 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 300 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 330 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 360 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 390 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 420 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 450 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 480 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 511 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 541 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[tests] running for 571 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/tests.log
+[build-s3] cargo xtask arceos build --package arceos-s3-bounded-io --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s3-bounded-io.toml'
+[build-s3] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/build-s3.log
+[build-s3] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/build-s3.log
+[build-s3] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/build-s3.log
+[images-data-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s3-regression/images-data/s1-root-fat32.img'
+[run] cargo xtask arceos qemu --package arceos-s3-bounded-io --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s3-bounded-io.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s3-regression/qemu.toml'
+[build-s5] cargo xtask arceos build --package arceos-s5-feedback-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml'
+[images-data-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-diagnostic/images-data/s1-root-fat32.img'
+[run] cargo xtask arceos qemu --package arceos-s5-feedback-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-diagnostic/qemu.toml'
+[run] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-diagnostic/run.log
+[S5] accepted stage=0 rep=1 negative=False
+[images-data-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-frozen-smoke/images-data/s1-root-fat32.img'
+[run] cargo xtask arceos qemu --package arceos-s5-feedback-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-frozen-smoke/qemu.toml'
+[run] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-frozen-smoke/run.log
+[run] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-frozen-smoke/run.log
+[run] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-frozen-smoke/run.log
+[run] running for 120 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-frozen-smoke/run.log
+[run] running for 150 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s5-frozen-smoke/run.log
+[S5] accepted stage=2 rep=1 negative=False
+[final-status] git status --porcelain
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z

@@ -1,0 +1,31 @@
+[pkgconfig-libudev] pkg-config --modversion libudev
+[libclang-dev-status] dpkg-query -W '-f=${Status}' libclang-dev
+[qemu-version] /usr/bin/qemu-system-riscv64 --version
+[qemu-trace-events] /usr/bin/qemu-system-riscv64 -trace help
+[rustup-install] rustup toolchain install nightly-2026-11-13 --profile minimal --component rust-src,llvm-tools,rustfmt,clippy --target riscv64gc-unknown-none-elf
+[rustc-version] rustc -Vv
+[cargo-version] cargo -V
+[cross-compiler-version] riscv64-linux-musl-cc --version
+[rust-sysroot] rustc --print sysroot
+[source-head] git rev-parse --verify HEAD
+[source-status] git status --porcelain
+[component-diff-before] git diff --exit-code HEAD -- fs drivers components memory os
+[baseline-lock] git show HEAD:Cargo.lock
+[format] cargo fmt --package arceos-s1-io-baseline
+[clippy] cargo xtask clippy --package arceos-s1-io-baseline
+[hello] cargo xtask arceos qemu --package arceos-helloworld --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/qemu-hello.toml'
+[hello] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/hello.log
+[hello] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/hello.log
+[baseline-build] cargo xtask arceos build --package arceos-s1-io-baseline --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml'
+[images-1-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/images-1/s1-root-fat32.img'
+[run-1] cargo xtask arceos qemu --package arceos-s1-io-baseline --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/qemu-1.toml'
+[run-1] accepted, data and IRQ evidence verified
+[images-2-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/images-2/s1-root-fat32.img'
+[run-2] cargo xtask arceos qemu --package arceos-s1-io-baseline --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/qemu-2.toml'
+[run-2] accepted, data and IRQ evidence verified
+[images-3-mkfs] mkfs.fat -F 32 -i 53310001 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/images-3/s1-root-fat32.img'
+[run-3] cargo xtask arceos qemu --package arceos-s1-io-baseline --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/qemu-3.toml'
+[run-3] accepted, data and IRQ evidence verified
+[component-diff-after] git diff --exit-code HEAD -- fs drivers components memory os
+[disk-usage] du -sk /root/os-env/tgoskits-async-io-s1 /root/os-env/tgoskits-s1-target
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z

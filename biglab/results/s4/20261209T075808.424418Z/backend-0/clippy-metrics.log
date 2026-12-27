@@ -1,0 +1,21 @@
+   Compiling ax-cpumask v0.4.1 (/root/os-env/tgoskits-async-io-s4-g0/components/cpumask)
+   Compiling ax-memory-addr v0.7.1 (/root/os-env/tgoskits-async-io-s4-g0/memory/memory_addr)
+   Compiling axvm-types v0.7.6 (/root/os-env/tgoskits-async-io-s4-g0/virtualization/axvm-types)
+   Compiling ax-config v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/components/ax-config)
+   Compiling axvmconfig v0.8.9 (/root/os-env/tgoskits-async-io-s4-g0/virtualization/axvmconfig)
+   Compiling axbuild v0.9.1 (/root/os-env/tgoskits-async-io-s4-g0/scripts/axbuild)
+   Compiling tg-xtask v0.5.11 (/root/os-env/tgoskits-async-io-s4-g0/xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 56.23s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask clippy --package s4-bench-metrics`
+clippy started at: 2026-12-09 16:01:48 +0800
+running clippy for 1 package(s) with 1 check(s) from /root/os-env/tgoskits-async-io-s4-g0
+[1/1] s4-bench-metrics (base)
+          cd /root/os-env/tgoskits-async-io-s4-g0 && cargo clippy --no-deps -p s4-bench-metrics -- -D warnings
+    Checking s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/components/s4-bench-metrics)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.34s
+ok: s4-bench-metrics (base)
+clippy summary: 1 package(s), 1 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 1, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-09 16:01:49 +0800
+clippy elapsed: 583ms
+all clippy checks passed

@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "test: bypass shared byte quota for sensitivity check"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020749.703301Z/sensitivity-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "test: bypass shared byte quota for sensitivity check"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:08:45.974992+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.1158883179999961,
+  "cumulative_child_max_rss_kib": 236928,
+  "log_sha256": "7122a1a631798874c848381a842f28428edc9df4b43d7ca2b127c161a295c2ee"
+}

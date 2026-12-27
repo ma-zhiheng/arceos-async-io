@@ -1,0 +1,5 @@
+{
+  "returncode": 4294967295,
+  "stdout": "拒绝访问。 \r\n错误代码: Wsl/E_ACCESSDENIED\r\n",
+  "stderr": ""
+}

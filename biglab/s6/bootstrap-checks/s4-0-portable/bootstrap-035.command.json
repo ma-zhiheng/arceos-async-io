@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "checkout",
+    "--detach",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4-g0",
+  "started_utc": "2026-12-10T01:17:13.829518+00:00",
+  "elapsed_seconds": 8.817118299999947,
+  "exit_code": 0,
+  "log_sha256": "08ffdac81b8000710367d49948a8e342ec3b296baea97de1bdb2fc214136b495"
+}

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "C:\\Users\\user\\miniconda3\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "biglab/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "executed_argv": [
+    "C:\\Users\\user\\miniconda3\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "biglab/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887",
+  "started_utc": "2026-12-10T01:02:41.407887+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.7766751999997723,
+  "log_sha256": "5be11f99c6d98c5095e5962cea4d921bf1a93789c0bfc817294627b2b6ddd1c5"
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "clone",
+    "--shared",
+    "--no-checkout",
+    "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s3",
+    "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s5"
+  ],
+  "executed_argv": [
+    "git",
+    "clone",
+    "--shared",
+    "--no-checkout",
+    "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s3",
+    "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-h2z8djc2\\os-env\\tgoskits-async-io-s5"
+  ],
+  "cwd": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887",
+  "started_utc": "2026-12-10T01:13:13.679295+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.5131024000002071,
+  "log_sha256": "2def1c209ae6282fbdeaf9f3ecdd568daa612ebcd9cc025f335b9e85ee8d00a8"
+}

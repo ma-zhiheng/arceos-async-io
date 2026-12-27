@@ -1,0 +1,32 @@
+S2 NOT ACCEPTED: clippy-app failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134425.964613Z/clippy-app.log
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134425.964613Z
+-none-elf
+[rust-sysroot] rustc --print sysroot
+[qemu-version] /usr/bin/qemu-system-riscv64 --version
+[rustc-version] rustc -Vv
+[qemu-trace-events] /usr/bin/qemu-system-riscv64 -trace help
+[source-head] git rev-parse HEAD
+[source-status] git status --porcelain
+[base-file-0] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/Cargo.toml
+[base-file-1] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_io.rs
+[base-file-2] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/lib.rs
+[base-file-3] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/cache/mod.rs
+[base-file-4] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/cache/registry.rs
+[base-file-5] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/channel.rs
+[base-file-6] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/completion.rs
+[base-file-7] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/dma.rs
+[base-file-8] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/waiters.rs
+[base-file-9] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/device.rs
+[base-file-10] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/mod.rs
+[base-file-11] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/submission.rs
+[base-file-12] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
+[base-file-13] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s2-async-batch/Cargo.toml
+[base-file-14] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s2-async-batch/src/main.rs
+[base-file-15] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s2-async-batch/src/progress.rs
+[baseline-lock] git show ba171450980e05fbec4dd646a2319eabc2ffaa95:Cargo.lock
+[installed-inputs-head] git rev-parse HEAD
+[format] cargo fmt --package ax-block --package arceos-s2-async-batch
+[formatted-head] git rev-parse HEAD
+[clippy-block] cargo xtask clippy --package ax-block
+[clippy-block] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134425.964613Z/clippy-block.log
+[clippy-app] cargo xtask clippy --package arceos-s2-async-batch

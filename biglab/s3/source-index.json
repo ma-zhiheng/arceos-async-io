@@ -1,0 +1,333 @@
+{
+  "base_commit": "ba171450980e05fbec4dd646a2319eabc2ffaa95",
+  "evidence": "20261209T030010.888082Z",
+  "files": [
+    {
+      "upstream_path": "scripts/test/std_crates.csv",
+      "course_path": "overlay/scripts/test/std_crates.csv",
+      "sha256": "41d4824652a1a2b87cb0a3f30474ca9afa7c0adff1499d1f82d5a573b79b8081",
+      "symbols": []
+    },
+    {
+      "upstream_path": "memory/dma-api/Cargo.toml",
+      "course_path": "overlay/memory/dma-api/Cargo.toml",
+      "sha256": "42fe2168295b2ba68fa66648bbc66b69d01c72649a3081241fd647b759c52f80",
+      "symbols": []
+    },
+    {
+      "upstream_path": "memory/dma-api/src/array.rs",
+      "course_path": "overlay/memory/dma-api/src/array.rs",
+      "sha256": "19fc8d31b78550d0d7056a6dcc32dfa5bf51173d5f707d9ffb169c9a9a887810",
+      "symbols": [
+        {
+          "symbol": "fn try_release",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "upstream_path": "memory/dma-api/src/common.rs",
+      "course_path": "overlay/memory/dma-api/src/common.rs",
+      "sha256": "18da71c6d92bb495ee0c6c77c5a953de54b304bb5a3324a6af2f4ceccf6ce937",
+      "symbols": [
+        {
+          "symbol": "fn try_release",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "upstream_path": "memory/dma-api/src/lib.rs",
+      "course_path": "overlay/memory/dma-api/src/lib.rs",
+      "sha256": "0f7fb7ffc1290bff1ab5ffdd177405fba397d72aaf116437fbdfe5fbf20c19db",
+      "symbols": [
+        {
+          "symbol": "fn contiguous_allocation_bytes",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "upstream_path": "memory/dma-api/src/owned.rs",
+      "course_path": "overlay/memory/dma-api/src/owned.rs",
+      "sha256": "0d4c097cda90d1efdb39d6eb561f5a0d46e394f2b99444132f77d73d24f72f92",
+      "symbols": [
+        {
+          "symbol": "impl Drop for InFlightDma",
+          "line": 273
+        },
+        {
+          "symbol": "fn retained_dma_follows",
+          "line": 447
+        }
+      ]
+    },
+    {
+      "upstream_path": "memory/dma-api/tests/std.rs",
+      "course_path": "overlay/memory/dma-api/tests/std.rs",
+      "sha256": "f2fed6e76085f53ec14de4d8bd1d76490e08e29556377e4ff1a4398ce79d73df",
+      "symbols": [
+        {
+          "symbol": "fn flush",
+          "line": 269
+        },
+        {
+          "symbol": "fn flush",
+          "line": 277
+        }
+      ]
+    },
+    {
+      "upstream_path": "memory/dma-api/tests/test.rs",
+      "course_path": "overlay/memory/dma-api/tests/test.rs",
+      "sha256": "f167524875d41aae5e8be6fdb73f5534432108e05b12650dd704e20df1aaf63f",
+      "symbols": []
+    },
+    {
+      "upstream_path": "memory/dma-api/src/op/mod.rs",
+      "course_path": "overlay/memory/dma-api/src/op/mod.rs",
+      "sha256": "1db1af87958d5de3e570b264b5264afeb7475fdd150841c8f8d049887e77a5a5",
+      "symbols": [
+        {
+          "symbol": "fn flush",
+          "line": 177
+        },
+        {
+          "symbol": "fn flush",
+          "line": 187
+        },
+        {
+          "symbol": "fn contiguous_allocation_bytes",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/Cargo.toml",
+      "course_path": "overlay/fs/ax-block/Cargo.toml",
+      "sha256": "080e88178b75fd2c93ac937504e005548dfb4fd70a80cab917e1840a963a9ffa",
+      "symbols": []
+    },
+    {
+      "upstream_path": "fs/ax-block/src/async_budget.rs",
+      "course_path": "overlay/fs/ax-block/src/async_budget.rs",
+      "sha256": "a67209c2f767f1f295106a20a1d643cfcb666f7e06dd85d53a7e05d6f996f7cb",
+      "symbols": [
+        {
+          "symbol": "fn reserve",
+          "line": 191
+        },
+        {
+          "symbol": "fn set_window",
+          "line": 183
+        },
+        {
+          "symbol": "fn quarantine_outstanding",
+          "line": 153
+        },
+        {
+          "symbol": "impl Drop for BatchLease",
+          "line": 318
+        },
+        {
+          "symbol": "fn quota_fifo_cancel",
+          "line": 392
+        },
+        {
+          "symbol": "fn quota_retains_results",
+          "line": 484
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/src/async_io.rs",
+      "course_path": "overlay/fs/ax-block/src/async_io.rs",
+      "sha256": "6abe0fe072337f6879891d951de89895f591a1ed2cca8cd88527b5d9d85bffb7",
+      "symbols": [
+        {
+          "symbol": "fn open_async_volume_with_quota",
+          "line": 75
+        },
+        {
+          "symbol": "fn submit_batch",
+          "line": 151
+        },
+        {
+          "symbol": "fn flush",
+          "line": 208
+        },
+        {
+          "symbol": "fn set_window",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/src/lib.rs",
+      "course_path": "overlay/fs/ax-block/src/lib.rs",
+      "sha256": "347fe37093a9908ba6f0cceac10cba0286f56f7f397ca3500a7b63215861d54b",
+      "symbols": []
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/cache/mod.rs",
+      "course_path": "overlay/fs/ax-block/src/block/cache/mod.rs",
+      "sha256": "c0b42ed5512e1394b82f2c3dc5ae1e576129eec6e39d2e3cd57df2bf0778d61e",
+      "symbols": []
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/cache/registry.rs",
+      "course_path": "overlay/fs/ax-block/src/block/cache/registry.rs",
+      "sha256": "ed785d0f332aaa1c40edfed11e9c6fa6a19d10690139237b2c377d0ab26583b1",
+      "symbols": [
+        {
+          "symbol": "fn flush",
+          "line": 308
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/channel.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/channel.rs",
+      "sha256": "b204305918323ac87e9fb513bb8d055c8b83d40b481c48acfdb9ae96c82a4ea2",
+      "symbols": []
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/completion.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/completion.rs",
+      "sha256": "5abe8b899695d41e2c906b8822c089486134e7443b7672c48103d482456009d0",
+      "symbols": [
+        {
+          "symbol": "fn retain_resources",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/dma.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/dma.rs",
+      "sha256": "a97e95dc998fc373d98d11196523d1d0de47edaf7a24a2e1da645b63ed350a8a",
+      "symbols": []
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/waiters.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/waiters.rs",
+      "sha256": "c8a7643a929ede2784f07d1324dbca16ffa7b12f00f43f6f73b8dbeb7c3e90d7",
+      "symbols": []
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/lifecycle/device.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/lifecycle/device.rs",
+      "sha256": "9c3d1c9dc54a075f34d61fcea03eb96c8321a25649a2c453e1aa2df0bd2f8f6c",
+      "symbols": [
+        {
+          "symbol": "fn reserve",
+          "line": 395
+        },
+        {
+          "symbol": "fn notify_all_barrier_waiters",
+          "line": 726
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/lifecycle/mod.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/lifecycle/mod.rs",
+      "sha256": "9208e43f195f8467ff53cf6321d5e46dc4a70263dabbb6977301ed4c1849f496",
+      "symbols": [
+        {
+          "symbol": "fn submit_batch",
+          "line": 1441
+        },
+        {
+          "symbol": "fn flush",
+          "line": 1616
+        },
+        {
+          "symbol": "fn attach_async_budget",
+          "line": 1003
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/lifecycle/submission.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/lifecycle/submission.rs",
+      "sha256": "35e7e7b112485ae10b215b2ce9ef530216f9510acb194c060df70c1984b3ae23",
+      "symbols": [
+        {
+          "symbol": "fn submit_batch",
+          "line": 163
+        },
+        {
+          "symbol": "fn submit_batch",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "upstream_path": "fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs",
+      "course_path": "overlay/fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs",
+      "sha256": "aeebc94ca46eca39b79f2c626a5c56d4c44976b1fbdfc7d02e0d540c206d3be4",
+      "symbols": [
+        {
+          "symbol": "fn flush",
+          "line": 175
+        },
+        {
+          "symbol": "fn flush",
+          "line": 341
+        },
+        {
+          "symbol": "fn flush",
+          "line": 357
+        },
+        {
+          "symbol": "fn flush",
+          "line": 600
+        }
+      ]
+    },
+    {
+      "upstream_path": "components/axklib/src/dma.rs",
+      "course_path": "overlay/components/axklib/src/dma.rs",
+      "sha256": "f4ade100659fc99989985cfcac7689208f2451af6afe9c41a737205ae60787da",
+      "symbols": [
+        {
+          "symbol": "fn flush",
+          "line": 303
+        },
+        {
+          "symbol": "fn flush",
+          "line": 313
+        },
+        {
+          "symbol": "fn contiguous_allocation_bytes",
+          "line": 214
+        }
+      ]
+    },
+    {
+      "upstream_path": "apps/arceos/s3-async-batch/Cargo.toml",
+      "course_path": "app/Cargo.toml",
+      "sha256": "4f341c0b89705cca4d4f128e32e1d4cbbfcf65a426133389f61db5dcd0cc0c31",
+      "symbols": []
+    },
+    {
+      "upstream_path": "apps/arceos/s3-async-batch/src/main.rs",
+      "course_path": "app/src/main.rs",
+      "sha256": "bcb6117e82ae47529b985422aed2153d94e7c2ea043b9b9150969c6005cb0b8c",
+      "symbols": []
+    },
+    {
+      "upstream_path": "apps/arceos/s3-async-batch/src/progress.rs",
+      "course_path": "app/src/progress.rs",
+      "sha256": "e4229c3231261d0bfc909add91b0204dab85e9ca1b62999345a10b6ec0f78b7f",
+      "symbols": []
+    },
+    {
+      "upstream_path": "apps/arceos/s3-async-batch/src/stress.rs",
+      "course_path": "app/src/stress.rs",
+      "sha256": "72a5f6536ac486fdbf65a2d35f762b677c6094b2dedab7f559495e4fe267fdc8",
+      "symbols": []
+    }
+  ]
+}

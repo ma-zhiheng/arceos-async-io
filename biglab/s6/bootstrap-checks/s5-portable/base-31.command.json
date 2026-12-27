@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s5-feedback-bench/Cargo.toml"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s5-feedback-bench/Cargo.toml"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:17:06.415818+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.060304699999960576,
+  "log_sha256": "5518a7027f31a9d92eaa19ccac5fcd727497dbf0035e94b10713cbe6473454eb"
+}

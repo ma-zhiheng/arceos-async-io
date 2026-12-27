@@ -1,0 +1,55 @@
+{
+  "stage": "S5",
+  "review_sha256": "429bf06a60466622618b4c43c0b348e725df7a914122e1eb276b94cedc8053d1",
+  "analyzer_sha256": "3525d1e8be1c1a1c14f8e2f7762d9717c3241e4b166064aceabba395589dd2a4",
+  "source_evidence": "C:\\Users\\user\\Desktop\\\u64cd\u4f5c\u7cfb\u7edf\\labs-2023010887\\biglab\\results\\s5\\20261209T144009.589404Z",
+  "figures": [
+    "policy-comparison.png",
+    "policy-comparison.svg",
+    "feedback-timeseries.png",
+    "feedback-timeseries.svg",
+    "monitoring-cost.png",
+    "monitoring-cost.svg"
+  ],
+  "frozen": {
+    "schema": 1,
+    "period_ns": 500000000,
+    "min_samples": 125,
+    "latency_goal_ns": 17301502,
+    "peer_gap_goal_ns": 8935600,
+    "minimum_gain_permille": 100,
+    "selected_fixed_window": 8,
+    "training_seed": 5995784577277370369,
+    "evaluation_seed": 5995784577277370370,
+    "formula": "W2 burst: target=2*median(P99); peer=2*median(max gap); samples=clamp(rate*period/4,32,128); gain=clamp(2*MAD/rate,0.10,0.50)",
+    "training_fixed_work_ns": {
+      "1": 28664758800,
+      "2": 18672414200,
+      "4": 15809285000,
+      "8": 13290620900
+    }
+  },
+  "training_boots": 3,
+  "evaluation_boots": 5,
+  "evaluation_sequences": 30,
+  "evaluation_requests": 495360,
+  "statistical_unit": "independent boot; median, inclusive IQR, min/max and MAD over five repetitions",
+  "timeline": "sum of measured phase work time; setup and deferred printing excluded; example repetition fixed to 1",
+  "overhead": "paired monitor/fixed comparison plus timed entered sampler body; per-request checks and extra histogram recording excluded from body timer; fixed path reserves the same experimental storage",
+  "outputs_sha256": {
+    "raw-runs.json": "5f290eb11b3c2d88aa16d1b54f00114d8ac93d37c3eaf1fd06949703b32275dd",
+    "phases.csv": "c1660887a53a22c55092f435f730b15bdda3a748da0570b2f24a1f1c1afb855e",
+    "epochs.csv": "76b5e4e3d45eda7aaeba8bf1dd843bb14f8a2b6cc4ea13aee34ba527fbaff7d7",
+    "sequences.csv": "3bfdfc584589c08fd6a5098b1d54b9dfec99b8ef54d00a65d691ad55de589484",
+    "summary.json": "bee1647d4c4d7a4e33cd99c16e0e0471232ce96c5b8b2c9c51d26ac81c41da99",
+    "summary.csv": "2cde4564bad9d03ec20a84b35e9043673ee4ab19ed90bddf1d3e34678d3294e6",
+    "paired.csv": "5a1c283f6cf988a67480ab3395daf78ea42dd2f53c9041f5b503e464088e87ef",
+    "paired-summary.json": "2a8ebb9efa05eb6f84c7a5f6f6b5430922998f52eb484c20feeb97fa07bb561d",
+    "policy-comparison.png": "2e6bd5a87e016fb3e65c1feb68bd10c22b51bfd1f3e9bb04cad59e2f19444b48",
+    "policy-comparison.svg": "7bb2f53aa1e70d4069256dd18dc77a85f05b6f3a166292c64b7a4cc782a421f3",
+    "feedback-timeseries.png": "62418aab27b5cb75e85aeccb22a897824289fd97bccedef087adac83c19ca9fd",
+    "feedback-timeseries.svg": "f562cc0d3b1cc044bc4693cf475650ce6a6e7ebc6014e7baa92c1f0d2a7bdda2",
+    "monitoring-cost.png": "fb5f4dd488aaf0e0eedc959cf2297f96a741f63e219260249f20074276abda13",
+    "monitoring-cost.svg": "1fe4d0b5b2e2ef3e6baa11b79ed0faf6fdccb27689eb21f02f2666c8a0dfa55d"
+  }
+}

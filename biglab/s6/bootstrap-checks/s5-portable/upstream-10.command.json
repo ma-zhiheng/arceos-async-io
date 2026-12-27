@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_budget.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_budget.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:16:55.319132+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.05742430000009335,
+  "log_sha256": "2d7fb9286fadc36d94af665ee74c0e806b438ecf9d1fefb4c7e1ad0b3a54e148"
+}

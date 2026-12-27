@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/channel.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-1/upstream-15.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/channel.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T08:31:34.645552+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.08296840400001315,
+  "cumulative_child_max_rss_kib": 32136,
+  "log_sha256": "577008f065c367da0d606055047085eddabd1ba97d86ce1305e9294a96ac2260"
+}

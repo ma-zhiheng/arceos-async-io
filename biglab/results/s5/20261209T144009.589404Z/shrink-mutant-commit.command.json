@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "experiment: S5 bounded feedback control"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/shrink-mutant-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "experiment: S5 bounded feedback control"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:55:13.960728+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05890162100001817,
+  "cumulative_child_max_rss_kib": 1942548,
+  "log_sha256": "5e6e91f7543c803d16e599b30779c93a51622349748ea24b95572cea2d31fdf3"
+}

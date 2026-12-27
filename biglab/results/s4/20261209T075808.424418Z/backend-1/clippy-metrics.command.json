@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "s4-bench-metrics"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-1/clippy-metrics.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "s4-bench-metrics"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T07:59:01.673528+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.327547417000005,
+  "cumulative_child_max_rss_kib": 113668,
+  "log_sha256": "24cc905a1d56a598f3beab16385375a8e37e9ffc3e2a8d90c8cbac65442c17c3"
+}

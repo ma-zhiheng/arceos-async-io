@@ -1,0 +1,851 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 4d1e52e..aecc37e 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -20,6 +20,7 @@ members = [
+     "components/axtest/axtest",
+     "components/axtest/axtest_macros",
+     "components/cpu-local",
++    "components/s4-bench-metrics",
+     "components/ax-cgroup",
+     "components/ax-config",
+     "components/ax-lazyinit",
+@@ -144,6 +145,7 @@ exclude = [
+ ]
+ 
+ [workspace.dependencies]
++s4-bench-metrics = { path = "components/s4-bench-metrics", version = "0.1.0" }
+ acpi = "=7.0.0-pre2"
+ cc = "1"
+ ax-sched = { path = "components/axsched", version = "0.5.11" }
+diff --git a/apps/arceos/s4-window-bench/Cargo.toml b/apps/arceos/s4-window-bench/Cargo.toml
+new file mode 100644
+index 0000000..b646038
+--- /dev/null
++++ b/apps/arceos/s4-window-bench/Cargo.toml
+@@ -0,0 +1,22 @@
++[package]
++name = "arceos-s4-window-bench"
++version = "0.1.0"
++edition.workspace = true
++publish = false
++
++[features]
++default = ["arceos"]
++arceos = ["ax-std/arceos", "ax-std/fatfs", "ax-std/nvme"]
++
++[dependencies]
++ax-std = { workspace = true, features = ["default"] }
++ax-block = { workspace = true, features = ["cache"] }
++ax-alloc.workspace = true
++atomic-waker.workspace = true
++s4-bench-metrics.workspace = true
++
++[package.metadata.docs.rs]
++targets = ["riscv64gc-unknown-linux-musl"]
++
++[lints.rust]
++unexpected_cfgs = { level = "warn", check-cfg = ['cfg(axtest)', 'cfg(feature, values("bounded"))'] }
+diff --git a/apps/arceos/s4-window-bench/src/bounded.rs b/apps/arceos/s4-window-bench/src/bounded.rs
+new file mode 100644
+index 0000000..af62659
+--- /dev/null
++++ b/apps/arceos/s4-window-bench/src/bounded.rs
+@@ -0,0 +1,233 @@
++//! Identical admission and DMA path with blocking or asynchronous completion.
++
++use std::{
++    cell::{Cell, RefCell},
++    future::poll_fn,
++    rc::Rc,
++    sync::{Arc, atomic::Ordering},
++    task::Poll,
++    time::Instant,
++};
++
++use atomic_waker::AtomicWaker;
++use ax_block::{
++    DeviceRef, VolumeAccess, VolumeDescriptor,
++    async_io::{AsyncVolume, BatchIo, QuotaConfig},
++};
++use ax_std::os::arceos::task::{
++    executor::LocalExecutor, sync::WaitQueue, thread::current::current_thread_handle,
++};
++
++use super::{
++    Config, Measurements, message, nanos,
++    progress::{Compute, Progress, observe},
++    report_stats, validate_counts, verify,
++};
++
++struct Done {
++    remaining: Cell<usize>,
++    finished: AtomicWaker,
++}
++impl Done {
++    fn finish(&self) {
++        self.remaining.set(self.remaining.get() - 1);
++        self.finished.wake();
++    }
++    async fn wait(&self) {
++        poll_fn(|context| {
++            self.finished.register(context.waker());
++            if self.remaining.get() == 0 {
++                Poll::Ready(())
++            } else {
++                Poll::Pending
++            }
++        })
++        .await;
++    }
++}
++
++pub(super) fn measure(
++    device: &Arc<DeviceRef>,
++    descriptor: &VolumeDescriptor,
++    config: Config,
++) -> Result<String, String> {
++    let volume = device
++        .open_async_volume_with_quota(
++            descriptor,
++            VolumeAccess::ReadOnly,
++            QuotaConfig {
++                dma_bytes: config.quota,
++                requests: 64,
++                waiters: 64,
++            },
++        )
++        .map_err(message)?;
++    volume.set_window(config.window).map_err(message)?;
++    let owner = current_thread_handle().map_err(message)?;
++    let executor = LocalExecutor::new(owner.wake_handle()).map_err(message)?;
++    let wait = WaitQueue::new();
++    let progress = Arc::new(Progress::default());
++    let stats = Rc::new(RefCell::new(Measurements::default()));
++    let target = if config.compute {
++        config.requests * 4
++    } else {
++        0
++    };
++    let asynchronous_peer = config.compute && !config.blocking;
++    let done = Rc::new(Done {
++        remaining: Cell::new(config.window + usize::from(asynchronous_peer)),
++        finished: AtomicWaker::new(),
++    });
++    let io_finish = Rc::new(Cell::new(0u64));
++    let lanes_left = Rc::new(Cell::new(config.window));
++    for lane in 0..config.window {
++        let volume = volume.clone();
++        let stats = stats.clone();
++        let progress = progress.clone();
++        let done = done.clone();
++        let io_finish = io_finish.clone();
++        let lanes_left = lanes_left.clone();
++        let buffer = vec![0u8; config.bytes];
++        executor.spawn(async move {
++            let result = observe(
++                run_lane(&volume, config, lane, buffer, &stats, &progress),
++                &progress,
++            )
++            .await;
++            if let Err(error) = result {
++                stats.borrow_mut().error = Some(error);
++            }
++            lanes_left.set(lanes_left.get() - 1);
++            if lanes_left.get() == 0 {
++                io_finish.set(nanos(
++                    progress.epoch.get().expect("published epoch").elapsed(),
++                ));
++            }
++            done.finish();
++        });
++    }
++    if asynchronous_peer {
++        let done = done.clone();
++        let compute = Compute::new(progress.clone(), target);
++        executor.spawn(async move {
++            compute.await;
++            done.finish();
++        });
++    }
++    let thread = if config.compute && config.blocking {
++        let compute = Compute::new(progress.clone(), target);
++        let thread = std::thread::Builder::new()
++            .name("s4-compute".into())
++            .spawn(move || compute.run_thread())
++            .map_err(message)?;
++        while !progress.ready.load(Ordering::Acquire) {
++            std::thread::yield_now();
++        }
++        Some(thread)
++    } else {
++        None
++    };
++    let before = device.io_stats();
++    progress
++        .epoch
++        .set(Instant::now())
++        .map_err(|_| "duplicate epoch")?;
++    executor.run(done.wait(), |condition| {
++        wait.wait_until(|| condition.should_abort());
++    });
++    if let Some(thread) = thread {
++        thread.join().map_err(|_| "compute thread panicked")?;
++    }
++    let wall = nanos(progress.epoch.get().expect("published epoch").elapsed());
++    drop(executor);
++    let stats = stats.borrow();
++    if let Some(error) = &stats.error {
++        return Err(error.clone());
++    }
++    let accounting = validate_counts(config, before, device.io_stats())?;
++    let quota = volume.quota_snapshot();
++    if quota.dma_bytes != 0
++        || quota.requests != 0
++        || quota.batches != 0
++        || quota.waiters != 0
++        || quota.quarantined_bytes != 0
++    {
++        return Err(format!("resources retained after measured case: {quota:?}"));
++    }
++    if progress.chunks.load(Ordering::Relaxed) != target {
++        return Err("compute work mismatch".into());
++    }
++    Ok(format!(
++        "\"wall_ns\":{wall},\"io_finish_ns\":{},\"dma_peak\":{},\"requests_peak\":{},\"\
++         waiters_peak\":{},\"quota_end\":0,\"polls\":{},\"wakes\":{},\"sync_waits\":{},\"\
++         peer_target\":{target},\"peer_chunks\":{},\"peer_during_io\":{},\"peer_checksum\":{},\"\
++         peer_max_gap_ns\":{},\"app_threads\":{},{accounting},{}",
++        io_finish.get(),
++        quota.peak_dma_bytes,
++        quota.peak_requests,
++        quota.peak_waiters,
++        progress.polls.load(Ordering::Relaxed),
++        progress.wakes.load(Ordering::Relaxed),
++        if config.blocking { config.requests } else { 0 },
++        progress.chunks.load(Ordering::Relaxed),
++        progress.during_io.load(Ordering::Relaxed),
++        progress.checksum.load(Ordering::Relaxed),
++        progress.max_gap.load(Ordering::Relaxed),
++        if config.compute && config.blocking {
++            2
++        } else {
++            1
++        },
++        report_stats(&stats)
++    ))
++}
++
++async fn run_lane(
++    volume: &AsyncVolume,
++    config: Config,
++    lane: usize,
++    mut buffer: Vec<u8>,
++    stats: &RefCell<Measurements>,
++    progress: &Progress,
++) -> Result<(), String> {
++    for index in (lane..config.requests).step_by(config.window) {
++        let lba = config.lba(index);
++        progress.outstanding.fetch_add(1, Ordering::Relaxed);
++        let t0 = Instant::now();
++        let group = volume
++            .submit_batch(&[BatchIo::Read {
++                lba,
++                block_count: (config.bytes / 512) as u32,
++            }])
++            .await
++            .map_err(message)?;
++        let t1 = Instant::now();
++        let results = if config.blocking {
++            group.recv()
++        } else {
++            group.recv_async().await
++        }
++        .map_err(message)?;
++        let t2 = Instant::now();
++        progress.outstanding.fetch_sub(1, Ordering::Relaxed);
++        if results.len() != 1 {
++            return Err("single-request completion group length mismatch".into());
++        }
++        for result in results {
++            result.result.map_err(message)?;
++            let completed = result.data.ok_or("read returned no DMA")?;
++            if completed.len().get() != config.bytes {
++                return Err("DMA length mismatch".into());
++            }
++            completed.copy_to_slice_cpu(&mut buffer);
++            let mut stats = stats.borrow_mut();
++            stats.sample();
++        }
++        verify(&buffer, lba)?;
++        let mut stats = stats.borrow_mut();
++        stats.e2e.record(nanos(t2.duration_since(t0)));
++        stats.admission.record(nanos(t1.duration_since(t0)));
++        stats.completion.record(nanos(t2.duration_since(t1)));
++    }
++    Ok(())
++}
+diff --git a/apps/arceos/s4-window-bench/src/main.rs b/apps/arceos/s4-window-bench/src/main.rs
+new file mode 100644
+index 0000000..f05a7bd
+--- /dev/null
++++ b/apps/arceos/s4-window-bench/src/main.rs
+@@ -0,0 +1,281 @@
++//! Matched-work, read-only window measurements on the S4 isolated NVMe disk.
++
++#[cfg(feature = "bounded")]
++mod bounded;
++#[cfg(feature = "bounded")]
++mod progress;
++
++use std::fmt::Write;
++#[cfg(not(feature = "bounded"))]
++use std::time::Instant;
++
++use ax_block::{BlockDevice, BlockRegion, VolumeAccess, block::runtime::BlockRuntime};
++#[cfg(feature = "arceos")]
++use ax_std as _;
++use s4_bench_metrics::Histogram;
++
++const DISK_BYTES: u64 = 128 * 1024 * 1024;
++const ACTIVE_BYTES: usize = 16 * 1024 * 1024;
++const START_LBA: u64 = 128;
++const SEED: u64 = 0x5334_494f_5f32_3032;
++const HEADER: &[u8] = b"ARCEOS_S4_DATA_DISK_V1\n";
++
++#[derive(Clone, Copy)]
++struct Config {
++    id: usize,
++    bytes: usize,
++    window: usize,
++    blocking: bool,
++    compute: bool,
++    quota: usize,
++    requests: usize,
++}
++
++impl Config {
++    fn new(id: usize, requests: usize) -> Self {
++        let scenario = id / 5;
++        let variant = id % 5;
++        Self {
++            id,
++            bytes: if scenario == 0 { 65_536 } else { 4096 },
++            window: [1, 1, 2, 4, 8][variant],
++            blocking: variant == 0,
++            compute: scenario == 2,
++            quota: if scenario == 3 { 8192 } else { 1_048_576 },
++            requests,
++        }
++    }
++
++    fn lba(self, index: usize) -> u64 {
++        let slots = ACTIVE_BYTES / self.bytes;
++        let slot = if self.id / 5 == 0 {
++            index % slots
++        } else {
++            let mut mixed = (index as u64).wrapping_add(SEED);
++            mixed = (mixed ^ (mixed >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
++            mixed = (mixed ^ (mixed >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
++            ((mixed ^ (mixed >> 31)) % slots as u64) as usize
++        };
++        START_LBA + (slot * self.bytes / 512) as u64
++    }
++}
++
++#[derive(Default)]
++struct Measurements {
++    e2e: Histogram,
++    admission: Histogram,
++    completion: Histogram,
++    heap: usize,
++    pages: usize,
++    #[cfg(feature = "bounded")]
++    error: Option<String>,
++}
++
++impl Measurements {
++    fn sample(&mut self) {
++        self.heap = self.heap.max(ax_alloc::global_allocator().used_bytes());
++        self.pages = self.pages.max(ax_alloc::global_allocator().used_pages());
++    }
++}
++
++fn main() {
++    if let Err(error) = run() {
++        panic!("S4_FAIL {error}");
++    }
++    println!("S4_PASS");
++}
++
++fn run() -> Result<(), String> {
++    let devices = BlockRuntime::installed_devices().ok_or("block runtime missing")?;
++    if devices.len() != 2 {
++        return Err("two isolated disks required".into());
++    }
++    let mut candidates = devices.iter().filter(|d| {
++        let g = d.device_info();
++        g.num_blocks.checked_mul(g.logical_block_size as u64) == Some(DISK_BYTES)
++    });
++    let device = candidates.next().ok_or("data disk missing")?;
++    if candidates.next().is_some() || device.device_info().logical_block_size != 512 {
++        return Err("ambiguous geometry".into());
++    }
++    let whole = device
++        .describe_volume(BlockRegion::from_num_blocks(
++            device.device_info().num_blocks,
++        ))
++        .map_err(message)?;
++    let mut identity = device
++        .open_volume(&whole, VolumeAccess::ReadOnly)
++        .map_err(message)?;
++    let mut header = [0u8; 512];
++    identity.read_block(0, &mut header).map_err(message)?;
++    if !header.starts_with(HEADER) {
++        return Err("S4 identity mismatch".into());
++    }
++    let fields = std::str::from_utf8(&header[HEADER.len()..HEADER.len() + 3]).map_err(message)?;
++    let phase = fields.as_bytes()[0] - b'0';
++    let repetition = fields.as_bytes()[1] - b'0';
++    let backend = fields.as_bytes()[2] - b'0';
++    if phase > 2 || !(1..=5).contains(&repetition) || backend != u8::from(cfg!(feature = "bounded"))
++    {
++        return Err("invalid phase, repetition or backend".into());
++    }
++    drop(identity);
++    let (warm, measured) = [(32, 128), (256, 1024), (1024, 10_240)][phase as usize];
++    let ids: Vec<usize> = if !cfg!(feature = "bounded") {
++        vec![0]
++    } else if phase == 0 {
++        vec![6]
++    } else if phase == 1 {
++        (0..20).collect()
++    } else {
++        [vec![0, 1], (5..20).collect()].concat()
++    };
++    println!(
++        "S4_CONFIG phase={phase} repetition={repetition} backend={backend} axtest={} warm={warm} \
++         measured={measured}",
++        u8::from(cfg!(axtest))
++    );
++    for position in 0..20 {
++        let id = (position * 7 + usize::from(repetition) * 3) % 20;
++        if !ids.contains(&id) {
++            continue;
++        }
++        for (count, report) in [(warm, false), (measured, true)] {
++            let config = Config::new(id, count);
++            #[cfg(feature = "bounded")]
++            let result = bounded::measure(device, &whole, config)?;
++            #[cfg(not(feature = "bounded"))]
++            let result = measure_original(device, &whole, config)?;
++            if report {
++                println!(
++                    "S4_CASE {{\"phase\":{phase},\"repetition\":{repetition},\"backend\":\
++                     {backend},\"case\":{id},\"requests\":{count},\"bytes\":{},\"window\":{},\"\
++                     quota_limit\":{},\"blocking\":{},\"compute\":{},{} }}",
++                    config.bytes,
++                    config.window,
++                    config.quota,
++                    config.blocking,
++                    config.compute,
++                    result
++                );
++            }
++        }
++    }
++    Ok(())
++}
++
++#[cfg(not(feature = "bounded"))]
++fn measure_original(
++    device: &std::sync::Arc<ax_block::DeviceRef>,
++    whole: &ax_block::VolumeDescriptor,
++    config: Config,
++) -> Result<String, String> {
++    let mut volume = device
++        .open_volume(whole, VolumeAccess::ReadOnly)
++        .map_err(message)?;
++    let mut buffer = vec![0u8; config.bytes];
++    let mut stats = Measurements::default();
++    let before = device.io_stats();
++    let started = Instant::now();
++    for index in 0..config.requests {
++        let lba = config.lba(index);
++        let t0 = Instant::now();
++        volume.read_block(lba, &mut buffer).map_err(message)?;
++        stats.e2e.record(nanos(t0.elapsed()));
++        verify(&buffer, lba)?;
++        stats.sample();
++    }
++    let wall = nanos(started.elapsed());
++    let after = device.io_stats();
++    let accounting = validate_counts(config, before, after)?;
++    Ok(format!(
++        "\"wall_ns\":{wall},\"io_finish_ns\":{wall},\"dma_peak\":null,\"requests_peak\":null,\"\
++         waiters_peak\":null,\"quota_end\":null,\"polls\":null,\"wakes\":null,\"sync_waits\":{},\"\
++         peer_target\":0,\"peer_chunks\":0,\"peer_during_io\":0,\"peer_checksum\":0,\"\
++         peer_max_gap_ns\":0,\"app_threads\":1,{accounting},{}",
++        config.requests,
++        report_stats(&stats)
++    ))
++}
++
++fn validate_counts(
++    config: Config,
++    before: ax_block::BlockIoStats,
++    after: ax_block::BlockIoStats,
++) -> Result<String, String> {
++    if after.reads - before.reads != config.requests as u64
++        || after.sectors_read - before.sectors_read != (config.requests * config.bytes / 512) as u64
++        || after.writes != before.writes
++        || after.failed_requests != before.failed_requests
++        || after.inflight != 0
++    {
++        return Err(format!(
++            "device counter mismatch for case {}: {before:?} -> {after:?}",
++            config.id
++        ));
++    }
++    Ok(format!(
++        "\"device_reads\":{},\"device_read_sectors\":{},\"device_writes\":{},\"device_failures\":\
++         {},\"device_inflight_end\":{}",
++        after.reads - before.reads,
++        after.sectors_read - before.sectors_read,
++        after.writes - before.writes,
++        after.failed_requests - before.failed_requests,
++        after.inflight
++    ))
++}
++
++fn report_stats(stats: &Measurements) -> String {
++    format!(
++        "\"e2e\":{},\"admission\":{},\"completion\":{},\"sampled_heap\":{},\"sampled_pages\":{},\"\
++         errors\":0,\"failed\":0,\"inflight_end\":0",
++        histogram_json(&stats.e2e),
++        histogram_json(&stats.admission),
++        histogram_json(&stats.completion),
++        stats.heap,
++        stats.pages
++    )
++}
++
++fn histogram_json(histogram: &Histogram) -> String {
++    let (count, sum, max) = histogram.totals();
++    let quantile = |percent| {
++        histogram
++            .percentile(percent)
++            .map_or_else(|| "null".to_string(), |value| value.to_string())
++    };
++    let mut result = format!(
++        "{{\"count\":{count},\"sum\":{sum},\"max\":{max},\"p50\":{},\"p95\":{},\"p99\":{},\"bins\"\
++         :[",
++        quantile(50),
++        quantile(95),
++        quantile(99)
++    );
++    for (position, (index, samples)) in histogram.occupied().enumerate() {
++        if position != 0 {
++            result.push(',');
++        }
++        write!(result, "[{index},{samples}]").expect("String formatting cannot fail");
++    }
++    result.push_str("]}");
++    result
++}
++
++fn verify(buffer: &[u8], lba: u64) -> Result<(), String> {
++    for (index, word) in buffer.as_chunks::<8>().0.iter().enumerate() {
++        if *word != (SEED ^ (lba * 64 + index as u64)).to_le_bytes() {
++            return Err(format!("data mismatch at LBA {lba}, word {index}"));
++        }
++    }
++    Ok(())
++}
++
++fn nanos(duration: std::time::Duration) -> u64 {
++    duration
++        .as_nanos()
++        .try_into()
++        .expect("bounded benchmark duration")
++}
++fn message(error: impl core::fmt::Display) -> String {
++    error.to_string()
++}
+diff --git a/apps/arceos/s4-window-bench/src/progress.rs b/apps/arceos/s4-window-bench/src/progress.rs
+new file mode 100644
+index 0000000..9a2dc09
+--- /dev/null
++++ b/apps/arceos/s4-window-bench/src/progress.rs
+@@ -0,0 +1,132 @@
++//! Fixed compute work and bounded observation, separate from I/O task polling.
++
++use core::{
++    future::{Future, poll_fn},
++    pin::{Pin, pin},
++    task::{Context, Poll},
++};
++use std::{
++    sync::{
++        Arc, OnceLock,
++        atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering},
++    },
++    task::{Wake, Waker},
++    time::Instant,
++};
++
++/// These atomics are independent diagnostic counters, not resource authority.
++#[derive(Default)]
++pub(super) struct Progress {
++    pub epoch: OnceLock<Instant>,
++    pub ready: AtomicBool,
++    pub outstanding: AtomicUsize,
++    pub polls: AtomicUsize,
++    pub wakes: AtomicUsize,
++    pub chunks: AtomicUsize,
++    pub during_io: AtomicUsize,
++    pub checksum: AtomicU64,
++    pub max_gap: AtomicU64,
++}
++
++struct IoWake {
++    delegate: Waker,
++    progress: Arc<Progress>,
++}
++impl Wake for IoWake {
++    fn wake(self: Arc<Self>) {
++        self.wake_by_ref();
++    }
++    fn wake_by_ref(self: &Arc<Self>) {
++        self.progress.wakes.fetch_add(1, Ordering::Relaxed);
++        self.delegate.wake_by_ref();
++    }
++}
++
++pub(super) async fn observe<F: Future>(future: F, progress: &Arc<Progress>) -> F::Output {
++    let mut future = pin!(future);
++    let mut proxy = None;
++    poll_fn(|context| {
++        let waker = proxy.get_or_insert_with(|| {
++            Waker::from(Arc::new(IoWake {
++                delegate: context.waker().clone(),
++                progress: progress.clone(),
++            }))
++        });
++        progress.polls.fetch_add(1, Ordering::Relaxed);
++        future.as_mut().poll(&mut Context::from_waker(waker))
++    })
++    .await
++}
++
++pub(super) struct Compute {
++    progress: Arc<Progress>,
++    target: usize,
++    done: usize,
++    checksum: u64,
++    last: u64,
++}
++
++impl Compute {
++    pub fn new(progress: Arc<Progress>, target: usize) -> Self {
++        Self {
++            progress,
++            target,
++            done: 0,
++            checksum: 0,
++            last: 0,
++        }
++    }
++
++    fn chunk(&mut self) {
++        for word in 0..1024u64 {
++            self.checksum = std::hint::black_box(
++                self.checksum
++                    .rotate_left(7)
++                    .wrapping_add(word ^ 0x5334_434f_4d50_5554),
++            );
++        }
++        let now = super::nanos(
++            self.progress
++                .epoch
++                .get()
++                .expect("epoch published before compute")
++                .elapsed(),
++        );
++        self.progress
++            .max_gap
++            .fetch_max(now - self.last, Ordering::Relaxed);
++        self.last = now;
++        self.done += 1;
++        self.progress.chunks.store(self.done, Ordering::Relaxed);
++        if self.progress.outstanding.load(Ordering::Relaxed) != 0 {
++            self.progress.during_io.fetch_add(1, Ordering::Relaxed);
++        }
++        self.progress
++            .checksum
++            .store(self.checksum, Ordering::Relaxed);
++    }
++
++    pub fn run_thread(mut self) {
++        // Readiness publishes no payload; OnceLock publishes the start instant.
++        self.progress.ready.store(true, Ordering::Release);
++        while self.progress.epoch.get().is_none() {
++            std::thread::yield_now();
++        }
++        while self.done < self.target {
++            self.chunk();
++            std::thread::yield_now();
++        }
++    }
++}
++
++impl Future for Compute {
++    type Output = ();
++    fn poll(mut self: Pin<&mut Self>, context: &mut Context<'_>) -> Poll<()> {
++        if self.done == self.target {
++            return Poll::Ready(());
++        }
++        self.chunk();
++        context.waker().wake_by_ref();
++        Poll::Pending
++    }
++}
+diff --git a/components/s4-bench-metrics/Cargo.toml b/components/s4-bench-metrics/Cargo.toml
+new file mode 100644
+index 0000000..2df593f
+--- /dev/null
++++ b/components/s4-bench-metrics/Cargo.toml
+@@ -0,0 +1,7 @@
++[package]
++name = "s4-bench-metrics"
++version = "0.1.0"
++edition.workspace = true
++publish = false
++
++[dependencies]
+diff --git a/components/s4-bench-metrics/src/lib.rs b/components/s4-bench-metrics/src/lib.rs
+new file mode 100644
+index 0000000..c0a73ac
+--- /dev/null
++++ b/components/s4-bench-metrics/src/lib.rs
+@@ -0,0 +1,120 @@
++//! Fixed-storage nanosecond histograms shared by both S4 benchmark backends.
++#![no_std]
++
++/// One zero bin and 32 subdivisions of each of the 64 binary exponents.
++pub const BINS: usize = 2049;
++
++/// Bounded histogram; reported quantiles are inclusive bin upper bounds.
++pub struct Histogram {
++    bins: [u64; BINS],
++    count: u64,
++    sum: u128,
++    max: u64,
++}
++
++impl Default for Histogram {
++    fn default() -> Self {
++        Self {
++            bins: [0; BINS],
++            count: 0,
++            sum: 0,
++            max: 0,
++        }
++    }
++}
++
++impl Histogram {
++    /// Records one nanosecond duration without allocation.
++    pub fn record(&mut self, value: u64) {
++        let index = if value == 0 {
++            0
++        } else {
++            let exponent = 63 - value.leading_zeros() as usize;
++            let base = 1u64 << exponent;
++            let part = if exponent >= 5 {
++                ((value - base) >> (exponent - 5)) as usize
++            } else {
++                ((value - base) << (5 - exponent)) as usize
++            };
++            1 + exponent * 32 + part
++        };
++        self.bins[index] += 1;
++        self.count += 1;
++        self.sum += u128::from(value);
++        self.max = self.max.max(value);
++    }
++
++    /// Returns sample count, exact sum in nanoseconds and exact maximum.
++    pub fn totals(&self) -> (u64, u128, u64) {
++        (self.count, self.sum, self.max)
++    }
++
++    /// Returns occupied bin indices and counts in increasing order.
++    pub fn occupied(&self) -> impl Iterator<Item = (usize, u64)> + '_ {
++        self.bins
++            .iter()
++            .copied()
++            .enumerate()
++            .filter(|(_, count)| *count != 0)
++    }
++
++    /// Inclusive integer upper bound of a valid bin; zero has its own bin.
++    pub fn upper(index: usize) -> u64 {
++        assert!(index < BINS);
++        if index == 0 {
++            return 0;
++        }
++        let exponent = (index - 1) / 32;
++        let part = (index - 1) % 32;
++        let base = 1u128 << exponent;
++        let end = base + (base * (part + 1) as u128).div_ceil(32) - 1;
++        end.min(u128::from(u64::MAX)) as u64
++    }
++
++    /// Nearest-rank quantile, bounded above by the containing bin edge.
++    pub fn percentile(&self, percent: u64) -> Option<u64> {
++        assert!((1..=100).contains(&percent));
++        if self.count == 0 {
++            return None;
++        }
++        let target = (self.count * percent).div_ceil(100);
++        let mut seen = 0;
++        for (index, count) in self.occupied() {
++            seen += count;
++            if seen >= target {
++                return Some(Self::upper(index));
++            }
++        }
++        unreachable!("the histogram count equals the sum of its bins")
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::Histogram;
++
++    #[test]
++    fn quantiles_preserve_rank_and_boundaries_without_storing_samples() {
++        let mut histogram = Histogram::default();
++        assert_eq!(histogram.percentile(99), None);
++        for value in 1..=10_000 {
++            histogram.record(value);
++        }
++        assert_eq!(histogram.totals(), (10_000, 50_005_000, 10_000));
++        for percent in [1, 50, 95, 99, 100] {
++            let rank = percent * 100;
++            let observed = histogram.percentile(percent).unwrap();
++            assert!(observed >= rank && observed <= rank + rank / 32 + 1);
++        }
++        let mut edges = Histogram::default();
++        edges.record(0);
++        for exponent in 0..64 {
++            edges.record(1u64 << exponent);
++        }
++        edges.record(u64::MAX);
++        assert_eq!(edges.totals().0, 66);
++        assert_eq!(edges.percentile(1), Some(0));
++        assert_eq!(edges.percentile(100), Some(u64::MAX));
++        assert_eq!(edges.occupied().map(|(_, n)| n).sum::<u64>(), 66);
++    }
++}

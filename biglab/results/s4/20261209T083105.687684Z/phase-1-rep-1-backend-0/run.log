@@ -1,0 +1,158 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s
+     Running `/root/os-env/tgoskits-s4-target-0/debug/tg-xtask arceos qemu --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/build.toml' --qemu-config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-1-backend-0/qemu.toml'`
+[2026-12-09T08:33:42Z INFO  axbuild::context] Workspace root: /root/os-env/tgoskits-async-io-s4-g0
+[2026-12-09T08:33:42Z INFO  axbuild::context] Cargo target directory: /root/os-env/tgoskits-s4-target-0
+[2026-12-09T08:33:42Z INFO  ostool::run::qemu] Using QEMU config file: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-1-backend-0/qemu.toml
+[axbuild] qemu build+run package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/build.toml ...
+[axbuild] cargo build package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/build.toml ...
+sh -c /root/os-env/tgoskits-s4-target-0/axbuild/std/prebuild/prebuild-riscv64gc-unknown-linux-musl-d6742d881955d32d.sh
+AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar
+AX_LOG=warn
+AX_NOHZ_FULL=
+AX_SCHEDULER_TICK_MS=5
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_TASK_STACK_SIZE=262144
+BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc
+CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+SMP=1
+cargo build --config /root/os-env/tgoskits-s4-target-0/axbuild/std/config/2ec92540a94e68fa/config-riscv64gc-unknown-linux-musl-dynamic.toml -p arceos-s4-window-bench --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z unstable-options --target-dir /root/os-env/tgoskits-s4-target-0 -Z json-target-spec --release --message-format json-render-diagnostics
+    Finished `release` profile [optimized] target(s) in 0.42s
+[axbuild] cargo build package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/build.toml ... done (1.09s)
+[axbuild] AXBT map: /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.axbt
+[axbuild] cargo build elf=/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench
+[axbuild] cargo build artifact_dir=/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release
+Stripping ELF file...
+  original elf: /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench
+  stripped elf: /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf
+/root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-objcopy --binary-architecture=riscv64 /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf
+host initramfs: /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio
+host initramfs: /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.symbols_kernel.axks.cpio
+[axbuild] qemu run package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json ...
+qemu-system-riscv64 -machine virt -cpu rv64 -m 256M -smp 1 -nographic -drive id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-1-backend-0/images-data/s1-root-fat32.img -device nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3 -drive id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-1-rep-1-backend-0/images-data/s1-data.img -device nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3 -append root=/dev/nvme0n1 -kernel /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf -initrd /root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio
+
+OpenSBI v1.6
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 325 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 69 KB
+Firmware Heap Offset        : 0x48000
+Firmware Heap Size          : 37 KB (total), 2 KB (reserved), 13 KB (used), 21 KB (free)
+Firmware Scratch Size       : 4096 B (total), 440 B (used), 3656 B (free)
+Runtime SBI Version         : 2.0
+Standard SBI Extensions     : ipi,pmu,srst,hsm,rfnc,time,base,legacy,dbcn
+Experimental SBI Extensions : sse,fwft,dbtr
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03            : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04            : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x000000008fe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+RISC-V64 SBI kernel entry.
+Boot entropy source: FDT /chosen/rng-seed
+root=/dev/nvme0n1
+VM Load @PA:0x80200000
+VM Load Offset: 0x0
+Memory Map:
+  Rsv    0x00000080000000 - 0x00000080060000 (384 KiB)
+  Free   0x00000080060000 - 0x00000080200000 (1.63 MiB)
+  KImg   0x00000080200000 - 0x000000804bf000 (2.75 MiB)
+  Free   0x000000804bf000 - 0x00000088200000 (125.25 MiB)
+  Rsv    0x00000088200000 - 0x00000088408000 (2.03 MiB)
+  Free   0x00000088408000 - 0x00000090000000 (123.97 MiB)
+Initialize RAM allocator: 0x804bf000..0x88200000
+Reserving CPU-local areas
+CPU-local area stride: 0x41000 bytes
+Total CPU-local allocation: 0x41000 bytes (1 CPUs)
+Flushed RAM used range to memory map: 0x804bf000..0x804c1000, current: 0x804c1000
+Flushed RAM used range to memory map: 0x804c1000..0x80502000, current: 0x80502000
+CPU-local areas allocated at 0x804c1000 - 0x80502000
+Mapping early memory regions...
+Ram                 : [0x0000000080000000, 0x0000000090000000) -> [0x0000000080000000, 0x0000000090000000) (256 MiB)
+Boot page table at physical address: 0x80502000
+MMU Entry point at physical address: 0x802e3580
+Enabling MMU...
+MMU enabled, jumping to 0x802e3580, sp=0x80502000
+Trap vector at 0x80327000
+Memory Map:
+  Rsv    0x00000080000000 - 0x00000080060000 (384 KiB)
+  Free   0x00000080060000 - 0x00000080200000 (1.63 MiB)
+  KImg   0x00000080200000 - 0x000000804bf000 (2.75 MiB)
+  Rsv    0x000000804bf000 - 0x000000804c1000 (8 KiB)
+  PerCPU 0x000000804c1000 - 0x00000080502000 (260 KiB)
+  Boot   0x00000080502000 - 0x00000080584000 (520 KiB)
+  Free   0x00000080584000 - 0x00000088200000 (124.48 MiB)
+  Rsv    0x00000088200000 - 0x00000088408000 (2.03 MiB)
+  Free   0x00000088408000 - 0x00000090000000 (123.97 MiB)
+Jumping to main entry point at 0x802d0d08 with SP 0x0000000080502000
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = riscv64
+platform = riscv-virtio,qemu
+target = riscv64gc-unknown-none-elf
+build_mode = 
+log_level = warn
+backtrace = true
+smp = 1
+
+S4_SCHEMA version=2 retirement=1
+S4_CONFIG phase=1 repetition=1 backend=0 axtest=0 warm=256 measured=1024
+S4_CASE {"phase":1,"repetition":1,"backend":0,"case":0,"requests":1024,"bytes":65536,"window":1,"quota_limit":null,"blocking":true,"compute":false,"wall_ns":4590206100,"io_finish_ns":4590206100,"retirement_ns":null,"retirement_yields":null,"dma_peak":null,"requests_peak":null,"waiters_peak":null,"quota_end":null,"polls":null,"wakes":null,"sync_waits":1024,"peer_target":0,"peer_chunks":0,"peer_during_io":0,"peer_checksum":0,"peer_max_gap_ns":0,"app_threads":1,"device_reads":1024,"device_read_sectors":131072,"device_writes":0,"device_failures":0,"device_inflight_end":0,"e2e":{"count":1024,"sum":4381840800,"max":53867100,"p50":3670015,"p95":7471103,"p99":13631487,"bins":[[677,1],[678,6],[679,6],[680,10],[681,12],[682,20],[683,31],[684,38],[685,34],[686,40],[687,27],[688,35],[689,30],[690,21],[691,33],[692,37],[693,32],[694,39],[695,38],[696,24],[697,29],[698,29],[699,26],[700,23],[701,20],[702,27],[703,21],[704,17],[705,31],[706,33],[707,18],[708,24],[709,23],[710,16],[711,18],[712,15],[713,11],[714,3],[715,11],[716,8],[717,7],[718,9],[719,4],[720,5],[721,6],[722,3],[723,5],[724,5],[725,3],[726,3],[727,3],[728,2],[729,4],[730,2],[731,1],[732,2],[734,5],[735,1],[737,1],[738,1],[739,2],[741,2],[742,3],[743,1],[744,2],[745,1],[746,2],[747,2],[748,2],[751,1],[754,1],[755,4],[756,2],[757,1],[758,1],[762,2],[773,1],[777,1],[785,1],[793,1],[799,1],[820,1]]},"admission":{"count":0,"sum":0,"max":0,"p50":null,"p95":null,"p99":null,"bins":[]},"completion":{"count":0,"sum":0,"max":0,"p50":null,"p95":null,"p99":null,"bins":[]},"sampled_heap":17289216,"sampled_pages":4221,"errors":0,"failed":0,"inflight_end":0 }
+S4_PASS
+[axbuild] qemu run package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json ... done (7.21s)
+[axbuild] qemu build+run package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/backend-0/build.toml ... done (8.91s)

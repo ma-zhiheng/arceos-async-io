@@ -1,0 +1,6 @@
+{
+  "status": "blocked_or_failed",
+  "error": "clippy failed (exit 101); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/clippy.log",
+  "actual_acceptance": false,
+  "output": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z"
+}

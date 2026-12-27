@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s5-feedback-bench/src/workload.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s5-feedback-bench/src/workload.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:17:07.695419+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.1105638999997609,
+  "log_sha256": "09f077f3a3e7613b59f25dea64521411745b5be228d1b5a520b28ba87176bc9b"
+}

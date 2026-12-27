@@ -1,0 +1,3382 @@
+diff --git a/apps/arceos/s3-async-batch/Cargo.toml b/apps/arceos/s3-async-batch/Cargo.toml
+new file mode 100644
+index 0000000..32be117
+--- /dev/null
++++ b/apps/arceos/s3-async-batch/Cargo.toml
+@@ -0,0 +1,20 @@
++[package]
++name = "arceos-s3-bounded-io"
++version = "0.1.0"
++edition.workspace = true
++publish = false
++
++[features]
++default = ["arceos"]
++arceos = ["ax-std/arceos", "ax-std/fatfs", "ax-std/nvme"]
++
++[dependencies]
++ax-std = { workspace = true, features = ["default"] }
++ax-block = { workspace = true, features = ["cache", "async-io"] }
++atomic-waker.workspace = true
++
++[package.metadata.docs.rs]
++targets = ["riscv64gc-unknown-linux-musl"]
++
++[lints.rust]
++unexpected_cfgs = { level = "warn", check-cfg = ['cfg(axtest)'] }
+diff --git a/apps/arceos/s3-async-batch/src/main.rs b/apps/arceos/s3-async-batch/src/main.rs
+new file mode 100644
+index 0000000..0fec8a4
+--- /dev/null
++++ b/apps/arceos/s3-async-batch/src/main.rs
+@@ -0,0 +1,359 @@
++//! S2 normal-application integration through capability-scoped async batches.
++
++mod progress;
++mod stress;
++
++use core::sync::atomic::Ordering;
++use std::{sync::Arc, time::Instant};
++
++use ax_block::{
++    BlockDevice, BlockError, BlockRegion, VolumeAccess,
++    async_io::{AsyncVolume, BatchIo, CompletedRequest},
++    block::runtime::{BlockRuntime, block_batch_stats},
++};
++#[cfg(feature = "arceos")]
++use ax_std as _;
++use ax_std::os::arceos::task::{
++    executor::{LocalExecutor, block_on},
++    sync::WaitQueue,
++    thread::current::current_thread_handle,
++};
++use progress::{Compute, Progress, finish_compute, observe};
++
++const HEADER: &[u8] = b"ARCEOS_S2_DATA_DISK_V1\n";
++const DISK_BYTES: u64 = 128 * 1024 * 1024;
++const IO_BYTES: usize = 64 * 1024;
++const ACTIVE_BYTES: usize = 16 * 1024 * 1024;
++const START_LBA: u64 = 128;
++const SEED: u64 = 0x5332_494f_5f32_3032;
++const BATCH: usize = 4;
++const ORDER: [usize; BATCH] = [3, 0, 2, 1];
++
++fn main() {
++    if let Err(error) = run() {
++        panic!("S2_FAIL {error}");
++    }
++    println!("S2_PASS");
++    if let Err(error) = stress::run() {
++        panic!("S3_FAIL {error}");
++    }
++    println!("S3_PASS");
++}
++
++fn run() -> Result<(), String> {
++    let devices = BlockRuntime::installed_devices().ok_or("block runtime is not installed")?;
++    if devices.len() != 2 {
++        return Err("two isolated NVMe devices are required".into());
++    }
++    let mut candidates = devices.iter().filter(|device| {
++        let info = device.device_info();
++        info.num_blocks.checked_mul(info.logical_block_size as u64) == Some(DISK_BYTES)
++    });
++    let device = candidates.next().ok_or("128 MiB data device is absent")?;
++    if candidates.next().is_some() {
++        return Err("data device is not unique".into());
++    }
++    let info = device.device_info();
++    if info.logical_block_size != 512 || info.read_only {
++        return Err("unexpected data geometry".into());
++    }
++    let whole = device
++        .describe_volume(BlockRegion::from_num_blocks(info.num_blocks))
++        .map_err(message)?;
++    let descriptor = whole
++        .subregion(BlockRegion {
++            start_lba: START_LBA,
++            end_lba: START_LBA + (ACTIVE_BYTES / 512) as u64,
++        })
++        .map_err(message)?;
++    let mut identity = device
++        .open_volume(&whole, VolumeAccess::ReadOnly)
++        .map_err(message)?;
++    let mut header = [0u8; 512];
++    identity.read_block(0, &mut header).map_err(message)?;
++    if !header.starts_with(HEADER) {
++        return Err("data identity mismatch before any writes".into());
++    }
++    if !matches!(
++        device.open_async_volume(&descriptor, VolumeAccess::ReadWrite),
++        Err(BlockError::ResourceBusy)
++    ) {
++        return Err("buffered owner was not excluded".into());
++    }
++    drop(identity);
++
++    let readonly = device
++        .open_async_volume(&descriptor, VolumeAccess::ReadOnly)
++        .map_err(message)?;
++    let before_rejection = device.io_stats();
++    let protected = [0u8; 512];
++    let result = block_on(readonly.submit_batch(&[BatchIo::Write {
++        lba: START_LBA,
++        data: &protected,
++    }]));
++    if !matches!(result, Err(BlockError::Unsupported)) {
++        return Err("read-only authority was bypassed".into());
++    }
++    drop(readonly);
++    let volume = device
++        .open_async_volume(&descriptor, VolumeAccess::ReadWrite)
++        .map_err(message)?;
++    if !matches!(
++        device.open_volume(&whole, VolumeAccess::ReadOnly),
++        Err(BlockError::ResourceBusy)
++    ) {
++        return Err("asynchronous owner did not exclude cached consumers".into());
++    }
++    let invalid = [
++        vec![],
++        vec![BatchIo::Read {
++            lba: 0,
++            block_count: 1,
++        }],
++        vec![BatchIo::Read {
++            lba: u64::MAX,
++            block_count: 2,
++        }],
++        vec![BatchIo::Read {
++            lba: START_LBA,
++            block_count: 0,
++        }],
++        vec![BatchIo::Write {
++            lba: START_LBA,
++            data: &[0u8; 513],
++        }],
++        vec![
++            BatchIo::Read {
++                lba: START_LBA,
++                block_count: 1
++            };
++            33
++        ],
++        vec![
++            BatchIo::Read {
++                lba: START_LBA,
++                block_count: 1,
++            },
++            BatchIo::Read {
++                lba: descriptor.region().end_lba,
++                block_count: 1,
++            },
++        ],
++    ];
++    for plan in &invalid {
++        if !matches!(
++            block_on(volume.submit_batch(plan)),
++            Err(BlockError::InvalidRequest)
++        ) {
++            return Err("invalid plan was not rejected before submission".into());
++        }
++    }
++    let after_rejection = device.io_stats();
++    if before_rejection.reads != after_rejection.reads
++        || before_rejection.writes != after_rejection.writes
++        || after_rejection.inflight != 0
++    {
++        return Err("rejected operations reached the device".into());
++    }
++    println!(
++        "S2_AUTH readonly=1 invalid_plans={} cached_owner=1 direct_owner=1 rejected_device_io=0",
++        invalid.len()
++    );
++    println!(
++        "S2_CONFIG device={} role=isolated-data block_size=512 disk_bytes={} io_bytes={} \
++         active_bytes={} start_lba={} batch={} mode=async-batch axtest={}",
++        device.name(),
++        DISK_BYTES,
++        IO_BYTES,
++        ACTIVE_BYTES,
++        START_LBA,
++        BATCH,
++        u8::from(cfg!(axtest))
++    );
++
++    let progress = Arc::new(Progress::default());
++    let owner = current_thread_handle().map_err(message)?;
++    let executor = LocalExecutor::new(owner.wake_handle()).map_err(message)?;
++    let owner_id = executor.owner_thread().as_u64();
++    executor.spawn(Compute(progress.clone()));
++    let wait = WaitQueue::new();
++    let before = device.io_stats();
++    let batch_before = block_batch_stats();
++    let result = executor.run(
++        async {
++            let result = exercise(&volume, &progress).await;
++            finish_compute(&progress).await;
++            result
++        },
++        |condition| {
++            wait.wait_until(|| condition.should_abort());
++        },
++    );
++    result?;
++    let after = device.io_stats();
++    let batch_after = block_batch_stats();
++    let reads = after.reads - before.reads;
++    let writes = after.writes - before.writes;
++    let read_sectors = after.sectors_read - before.sectors_read;
++    let write_sectors = after.sectors_written - before.sectors_written;
++    let submitted = batch_after.submitted_requests - batch_before.submitted_requests;
++    let completed = batch_after.completed_requests - batch_before.completed_requests;
++    let calls = ACTIVE_BYTES / IO_BYTES;
++    if reads != calls as u64
++        || writes != calls as u64
++        || read_sectors != (ACTIVE_BYTES / 512) as u64
++        || write_sectors != (ACTIVE_BYTES / 512) as u64
++        || submitted != completed
++        || completed < 2 * calls as u64
++        || after.failed_requests != before.failed_requests
++        || batch_after.failed_requests != batch_before.failed_requests
++        || after.inflight != 0
++    {
++        return Err("runtime accounting does not cover complete successful I/O".into());
++    }
++    let compute_owner = progress.compute_owner.load(Ordering::Relaxed);
++    let pending = progress.pending.load(Ordering::Relaxed);
++    let pending_chunks = progress.chunks_while_pending.load(Ordering::Relaxed);
++    let wakes = progress.wakes.load(Ordering::Relaxed);
++    if compute_owner != owner_id
++        || pending == 0
++        || pending_chunks == 0
++        || wakes == 0
++        || !progress.compute_done.load(Ordering::Acquire)
++    {
++        return Err("same-executor progress during actual I/O Pending was not demonstrated".into());
++    }
++    println!(
++        "S2_PROGRESS executor_owner={} compute_owner={} io_owner={} polls={} pending={} wakes={} \
++         compute_chunks={} pending_chunks={} checksum={} compute_done=1",
++        owner_id,
++        compute_owner,
++        owner.wake_handle().thread_id().as_u64(),
++        progress.polls.load(Ordering::Relaxed),
++        pending,
++        wakes,
++        progress.chunks.load(Ordering::Relaxed),
++        pending_chunks,
++        progress.checksum.load(Ordering::Relaxed)
++    );
++    println!(
++        "S2_RUNTIME reads={} writes={} read_sectors={} write_sectors={} submitted={} completed={} \
++         failed=0 inflight=0",
++        reads, writes, read_sectors, write_sectors, submitted, completed
++    );
++    println!(
++        "S2_DATA verified_bytes={} ordered_results={} errors=0",
++        ACTIVE_BYTES,
++        2 * calls
++    );
++    Ok(())
++}
++
++async fn exercise(volume: &AsyncVolume, progress: &Arc<Progress>) -> Result<(), String> {
++    let batches = ACTIVE_BYTES / IO_BYTES / BATCH;
++    let mut buffers: Vec<Vec<u8>> = (0..BATCH).map(|_| vec![0u8; IO_BYTES]).collect();
++    let mut verification = vec![0u8; IO_BYTES];
++    let write_started = Instant::now();
++    for batch in 0..batches {
++        for (index, buffer) in buffers.iter_mut().enumerate() {
++            fill_pattern(buffer, lba(batch, index) * 512);
++        }
++        let plan: Vec<_> = buffers
++            .iter()
++            .enumerate()
++            .map(|(index, buffer)| BatchIo::Write {
++                lba: lba(batch, index),
++                data: buffer,
++            })
++            .collect();
++        let group = observe(volume.submit_batch(&plan), progress)
++            .await
++            .map_err(message)?;
++        if group.len() != BATCH {
++            return Err("software batch membership changed".into());
++        }
++        let results = observe(group.recv_async(), progress)
++            .await
++            .map_err(message)?;
++        verify_results(results, batch, &mut verification)?;
++    }
++    observe(volume.flush(), progress).await.map_err(message)?;
++    println!(
++        "S2_IO phase=write batches={} calls={} bytes={} wall_ns={}",
++        batches,
++        batches * BATCH,
++        ACTIVE_BYTES,
++        write_started.elapsed().as_nanos()
++    );
++    let read_started = Instant::now();
++    for batch in 0..batches {
++        let plan: Vec<_> = (0..BATCH)
++            .map(|index| BatchIo::Read {
++                lba: lba(batch, index),
++                block_count: (IO_BYTES / 512) as u32,
++            })
++            .collect();
++        let group = observe(volume.submit_batch(&plan), progress)
++            .await
++            .map_err(message)?;
++        if group.len() != BATCH {
++            return Err("software batch membership changed".into());
++        }
++        let results = observe(group.recv_async(), progress)
++            .await
++            .map_err(message)?;
++        verify_results(results, batch, &mut verification)?;
++    }
++    println!(
++        "S2_IO phase=read batches={} calls={} bytes={} wall_ns={}",
++        batches,
++        batches * BATCH,
++        ACTIVE_BYTES,
++        read_started.elapsed().as_nanos()
++    );
++    Ok(())
++}
++
++fn lba(batch: usize, index: usize) -> u64 {
++    START_LBA + ((batch * BATCH + ORDER[index]) * IO_BYTES / 512) as u64
++}
++
++fn verify_results(
++    results: Vec<CompletedRequest>,
++    batch: usize,
++    actual: &mut [u8],
++) -> Result<(), String> {
++    if results.len() != BATCH {
++        return Err("completion count differs from plan".into());
++    }
++    for (index, result) in results.into_iter().enumerate() {
++        result.result.map_err(message)?;
++        let buffer = result
++            .data
++            .ok_or("completed data request lost its DMA buffer")?;
++        if buffer.len().get() != IO_BYTES {
++            return Err("completed length differs from plan".into());
++        }
++        buffer.copy_to_slice_cpu(actual);
++        let offset = lba(batch, index) * 512;
++        for (word, bytes) in actual.as_chunks::<8>().0.iter().enumerate() {
++            if *bytes != (SEED ^ (offset / 8 + word as u64)).to_le_bytes() {
++                return Err(format!(
++                    "completion index/LBA/content mismatch at {}",
++                    offset + word as u64 * 8
++                ));
++            }
++        }
++    }
++    Ok(())
++}
++
++fn fill_pattern(buffer: &mut [u8], offset: u64) {
++    for (index, word) in buffer.as_chunks_mut::<8>().0.iter_mut().enumerate() {
++        word.copy_from_slice(&(SEED ^ (offset / 8 + index as u64)).to_le_bytes());
++    }
++}
++
++fn message(error: impl core::fmt::Display) -> String {
++    error.to_string()
++}
+diff --git a/apps/arceos/s3-async-batch/src/progress.rs b/apps/arceos/s3-async-batch/src/progress.rs
+new file mode 100644
+index 0000000..c0a327b
+--- /dev/null
++++ b/apps/arceos/s3-async-batch/src/progress.rs
+@@ -0,0 +1,122 @@
++//! Observe two independently scheduled coroutines on one LocalExecutor.
++
++use core::{
++    future::{Future, poll_fn},
++    pin::{Pin, pin},
++    task::{Context, Poll},
++};
++use std::{
++    sync::{
++        Arc,
++        atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering},
++    },
++    task::{Wake, Waker},
++};
++
++use atomic_waker::AtomicWaker;
++use ax_std::os::arceos::task::thread::current::current_thread_handle;
++
++#[derive(Default)]
++pub struct Progress {
++    pub polls: AtomicUsize,
++    pub pending: AtomicUsize,
++    pub wakes: AtomicUsize,
++    pub io_pending: AtomicBool,
++    pub io_done: AtomicBool,
++    pub compute_done: AtomicBool,
++    pub chunks: AtomicUsize,
++    pub chunks_while_pending: AtomicUsize,
++    pub checksum: AtomicU64,
++    pub compute_owner: AtomicU64,
++    finished: AtomicWaker,
++}
++
++struct IoWake {
++    delegate: Waker,
++    progress: Arc<Progress>,
++}
++
++impl Wake for IoWake {
++    fn wake(self: Arc<Self>) {
++        self.wake_by_ref();
++    }
++
++    fn wake_by_ref(self: &Arc<Self>) {
++        self.progress.wakes.fetch_add(1, Ordering::Relaxed);
++        self.delegate.wake_by_ref();
++    }
++}
++
++pub async fn observe<F: Future>(future: F, progress: &Arc<Progress>) -> F::Output {
++    let mut future = pin!(future);
++    let mut waker = None;
++    poll_fn(|context| {
++        let observed_waker = waker.get_or_insert_with(|| {
++            Waker::from(Arc::new(IoWake {
++                delegate: context.waker().clone(),
++                progress: progress.clone(),
++            }))
++        });
++        progress.polls.fetch_add(1, Ordering::Relaxed);
++        let result = future
++            .as_mut()
++            .poll(&mut Context::from_waker(observed_waker));
++        // The flag describes the observed interval until the next I/O poll;
++        // the compute task counts actual processed chunks inside that interval.
++        progress
++            .io_pending
++            .store(result.is_pending(), Ordering::Release);
++        if result.is_pending() {
++            progress.pending.fetch_add(1, Ordering::Relaxed);
++        }
++        result
++    })
++    .await
++}
++
++pub struct Compute(pub Arc<Progress>);
++
++impl Future for Compute {
++    type Output = ();
++
++    fn poll(self: Pin<&mut Self>, context: &mut Context<'_>) -> Poll<()> {
++        let owner = current_thread_handle()
++            .expect("compute coroutine has a scheduler owner")
++            .wake_handle()
++            .thread_id()
++            .as_u64();
++        self.0.compute_owner.store(owner, Ordering::Relaxed);
++        if self.0.io_done.load(Ordering::Acquire) {
++            self.0.compute_done.store(true, Ordering::Release);
++            self.0.finished.wake();
++            return Poll::Ready(());
++        }
++        let mut checksum = self.0.checksum.load(Ordering::Relaxed);
++        for word in 0..1024u64 {
++            checksum = checksum
++                .rotate_left(7)
++                .wrapping_add(word ^ 0x5332_434f_4d50_5554);
++        }
++        self.0.checksum.store(checksum, Ordering::Relaxed);
++        self.0.chunks.fetch_add(1, Ordering::Relaxed);
++        if self.0.io_pending.load(Ordering::Acquire) {
++            self.0.chunks_while_pending.fetch_add(1, Ordering::Relaxed);
++        }
++        // One bounded compute chunk per poll; this yields to the peer coroutine.
++        context.waker().wake_by_ref();
++        Poll::Pending
++    }
++}
++
++pub async fn finish_compute(progress: &Progress) {
++    progress.io_done.store(true, Ordering::Release);
++    poll_fn(|context| {
++        progress.finished.register(context.waker());
++        if progress.compute_done.load(Ordering::Acquire) {
++            Poll::Ready(())
++        } else {
++            Poll::Pending
++        }
++    })
++    .await;
++}
+diff --git a/apps/arceos/s3-async-batch/src/stress.rs b/apps/arceos/s3-async-batch/src/stress.rs
+new file mode 100644
+index 0000000..68526b2
+--- /dev/null
++++ b/apps/arceos/s3-async-batch/src/stress.rs
+@@ -0,0 +1,458 @@
++//! S3 real-runtime bounded admission, delayed results, and multi-producer I/O.
++use core::{
++    future::{Future, poll_fn},
++    pin::Pin,
++    task::{Context, Poll, Waker},
++};
++use std::{
++    sync::{
++        Arc,
++        atomic::{AtomicUsize, Ordering},
++    },
++    task::Wake,
++};
++
++use ax_block::{
++    BlockError, BlockRegion, DeviceRef, VolumeAccess,
++    async_io::{AsyncVolume, BatchIo, QuotaConfig},
++    block::runtime::{BlockRuntime, release_block_irqs_for_passthrough},
++};
++use ax_std::os::arceos::task::{
++    executor::{LocalExecutor, block_on},
++    sync::WaitQueue,
++    thread::current::current_thread_handle,
++};
++
++const START: u64 = 128 + 16 * 1024 * 1024 / 512;
++const BYTES: usize = 4096;
++const QUOTA: usize = 8 * BYTES;
++const REQUESTS: usize = 16;
++const SEED: u64 = 0x5333_444d_415f_494f;
++type Job = Pin<Box<dyn Future<Output = Result<(), String>>>>;
++
++pub fn run() -> Result<(), String> {
++    let device = BlockRuntime::installed_devices()
++        .ok_or("no runtime")?
++        .iter()
++        .find(|device| device.device_info().num_blocks * 512 == 128 * 1024 * 1024)
++        .ok_or("no data disk")?;
++    let descriptor = device
++        .describe_volume(BlockRegion {
++            start_lba: START,
++            end_lba: START + 8192,
++        })
++        .map_err(msg)?;
++    let owner = current_thread_handle().map_err(msg)?;
++    let executor = LocalExecutor::new(owner.wake_handle()).map_err(msg)?;
++    let wait = WaitQueue::new();
++    let cases = [(4, 1, 96), (4, 2, 96), (4, 4, 96), (4, 8, 96), (8, 4, 32)];
++    let mut total = 0;
++    for (phase, (producers, window, iterations)) in cases.into_iter().enumerate() {
++        let volume = device
++            .open_async_volume_with_quota(
++                &descriptor,
++                VolumeAccess::ReadWrite,
++                QuotaConfig {
++                    dma_bytes: QUOTA,
++                    requests: REQUESTS,
++                    waiters: 64,
++                },
++            )
++            .map_err(msg)?;
++        volume.set_window(window).map_err(msg)?;
++        let mut endpoints = vec![volume.clone()];
++        for _ in 1..producers {
++            endpoints.push(volume.producer(window).map_err(msg)?);
++        }
++        let counts: Arc<Vec<AtomicUsize>> =
++            Arc::new((0..producers).map(|_| AtomicUsize::new(0)).collect());
++        let before = device.io_stats();
++        let mut jobs: Vec<Option<Job>> = Vec::new();
++        for (producer, endpoint) in endpoints.into_iter().enumerate() {
++            for lane in 0..window {
++                let endpoint = endpoint.clone();
++                let counts = counts.clone();
++                jobs.push(Some(Box::pin(async move {
++                    lane_io(endpoint, phase, producer, lane, iterations, counts).await
++                })));
++            }
++        }
++        executor.run(join(&mut jobs), |condition| {
++            wait.wait_until(|| condition.should_abort());
++        })?;
++        block_on(volume.flush()).map_err(msg)?;
++        let after = device.io_stats();
++        let expected_calls = (producers * window * iterations) as u64;
++        if after.reads - before.reads != expected_calls
++            || after.writes - before.writes != expected_calls
++            || after.sectors_read - before.sectors_read != expected_calls * 8
++            || after.sectors_written - before.sectors_written != expected_calls * 8
++            || after.failed_requests != before.failed_requests
++            || after.inflight != 0
++        {
++            return Err("native counters do not cover the stress workload".into());
++        }
++        let usage = volume.quota_snapshot();
++        if usage.dma_bytes != 0
++            || usage.requests != 0
++            || usage.batches != 0
++            || usage.waiters != 0
++            || usage.quarantined_bytes != 0
++            || usage.peak_dma_bytes > QUOTA
++            || usage.peak_requests > REQUESTS
++        {
++            return Err("quota did not recover to baseline".into());
++        }
++        let per_producer = window * iterations * 2;
++        for count in counts.iter() {
++            if count.load(Ordering::Relaxed) != per_producer {
++                return Err("producer starved or lost work".into());
++            }
++        }
++        let completed = producers * per_producer;
++        total += completed;
++        println!(
++            "S3_STRESS phase={} producers={} window={} iterations={} requests={} per_producer={} \
++             quota={} peak_bytes={} peak_requests={} peak_waiters={} final_bytes=0 \
++             final_requests=0 final_batches=0 final_waiters=0 quarantined=0 errors=0 reads={} \
++             writes={} failed=0 inflight=0",
++            phase,
++            producers,
++            window,
++            iterations,
++            completed,
++            per_producer,
++            QUOTA,
++            usage.peak_dma_bytes,
++            usage.peak_requests,
++            usage.peak_waiters,
++            after.reads - before.reads,
++            after.writes - before.writes
++        );
++    }
++    if total < 10000 {
++        return Err("insufficient pressure requests".into());
++    }
++    let before = device.io_stats();
++    executor.run(probes(device, &descriptor), |condition| {
++        wait.wait_until(|| condition.should_abort());
++    })?;
++    let after = device.io_stats();
++    if after.failed_requests != before.failed_requests || after.inflight != 0 {
++        return Err("probe I/O failed or remained inflight".into());
++    }
++    println!(
++        "S3_TOTAL requests={} data_errors=0 unexpected_timeouts=0 axtest={}",
++        total,
++        u8::from(cfg!(axtest))
++    );
++    // This final task-context operation uses the native IRQ/controller shutdown,
++    // after data verification. It is intentionally outside the local executor.
++    shutdown_probe(device, &descriptor)?;
++    Ok(())
++}
++
++async fn join(jobs: &mut [Option<Job>]) -> Result<(), String> {
++    let mut cursor = 0;
++    poll_fn(|context| {
++        let mut remaining = 0;
++        for delta in 0..jobs.len() {
++            let index = (cursor + delta) % jobs.len();
++            if let Some(job) = &mut jobs[index] {
++                match job.as_mut().poll(context) {
++                    Poll::Ready(result) => {
++                        result?;
++                        jobs[index] = None;
++                    }
++                    Poll::Pending => remaining += 1,
++                }
++            }
++        }
++        cursor = (cursor + 1) % jobs.len();
++        if remaining == 0 {
++            Poll::Ready(Ok::<(), String>(()))
++        } else {
++            Poll::Pending
++        }
++    })
++    .await
++}
++
++async fn lane_io(
++    volume: AsyncVolume,
++    phase: usize,
++    producer: usize,
++    lane: usize,
++    iterations: usize,
++    counts: Arc<Vec<AtomicUsize>>,
++) -> Result<(), String> {
++    let global_lane = producer * 8 + lane;
++    let base_lba = START + (phase * 64 + (global_lane * 13) % 64) as u64 * 16;
++    let mut random = SEED ^ ((phase as u64) << 32) ^ global_lane as u64;
++    let mut expected = vec![0u8; BYTES];
++    let mut actual = vec![0u8; BYTES];
++    for iteration in 0..iterations {
++        random ^= random << 13;
++        random ^= random >> 7;
++        random ^= random << 17;
++        let lba = base_lba + (random & 1) * 8;
++        let tag = SEED
++            ^ ((phase as u64) << 56)
++            ^ ((global_lane as u64) << 40)
++            ^ ((iteration as u64) << 16);
++        for (word, bytes) in expected.as_chunks_mut::<8>().0.iter_mut().enumerate() {
++            bytes.copy_from_slice(&(tag ^ word as u64).to_le_bytes());
++        }
++        let write = volume
++            .submit_batch(&[BatchIo::Write {
++                lba,
++                data: &expected,
++            }])
++            .await
++            .map_err(msg)?;
++        let written = write.recv_async().await.map_err(msg)?;
++        for result in &written {
++            result.result.map_err(msg)?;
++        }
++        drop(written);
++        counts[producer].fetch_add(1, Ordering::Relaxed);
++        let read = volume
++            .submit_batch(&[BatchIo::Read {
++                lba,
++                block_count: 8,
++            }])
++            .await
++            .map_err(msg)?;
++        let read = read.recv_async().await.map_err(msg)?;
++        if read.len() != 1 {
++            return Err("read membership changed".into());
++        }
++        read[0].result.map_err(msg)?;
++        read[0]
++            .data
++            .as_ref()
++            .ok_or("missing read backing")?
++            .copy_to_slice_cpu(&mut actual);
++        if actual != expected {
++            return Err(format!(
++                "data mismatch phase={phase} producer={producer} lane={lane}"
++            ));
++        }
++        drop(read);
++        counts[producer].fetch_add(1, Ordering::Relaxed);
++        let snapshot = volume.quota_snapshot();
++        if snapshot.dma_bytes > QUOTA || snapshot.requests > REQUESTS {
++            return Err("live quota limit exceeded".into());
++        }
++    }
++    Ok(())
++}
++
++async fn probes(
++    device: &Arc<DeviceRef>,
++    descriptor: &ax_block::VolumeDescriptor,
++) -> Result<(), String> {
++    let volume = device
++        .open_async_volume_with_quota(
++            descriptor,
++            VolumeAccess::ReadWrite,
++            QuotaConfig {
++                dma_bytes: BYTES,
++                requests: 2,
++                waiters: 2,
++            },
++        )
++        .map_err(msg)?;
++    let plan = [BatchIo::Read {
++        lba: START,
++        block_count: 1,
++    }];
++    let delayed = volume.submit_batch(&plan).await.map_err(msg)?;
++    // The native flush barrier confirms data retirement without receiving the
++    // group's result: completed-but-unconsumed backing must remain charged.
++    volume.flush().await.map_err(msg)?;
++    if volume.quota_snapshot().dma_bytes != BYTES {
++        return Err("completed but unreceived backing was released from quota".into());
++    }
++    let mut results = delayed.recv_async().await.map_err(msg)?;
++    results[0].result.map_err(msg)?;
++    let cpu = results[0]
++        .data
++        .take()
++        .ok_or("missing delayed backing")?
++        .into_cpu_buffer();
++    drop(results);
++    if volume.quota_snapshot().dma_bytes != BYTES {
++        return Err("512B allocation was not charged as a page".into());
++    }
++    {
++        let mut blocked = Box::pin(volume.submit_batch(&plan));
++        poll_fn(|context| {
++            if blocked.as_mut().poll(context).is_ready() {
++                return Poll::Ready(Err("unconsumed result did not backpressure".into()));
++            }
++            Poll::Ready(Ok::<(), String>(()))
++        })
++        .await?;
++        if volume.quota_snapshot().waiters != 1 {
++            return Err("quota waiter was not registered".into());
++        }
++    }
++    if volume.quota_snapshot().waiters != 0 {
++        return Err("pre-admission cancellation leaked a waiter".into());
++    }
++    drop(cpu);
++    if volume.quota_snapshot().dma_bytes != 0 {
++        return Err("CPU buffer release did not return quota".into());
++    }
++    // Dropping an accepted receiver leaves retirement to the runtime. Flush
++    // cannot complete until the native data barrier has retired that request.
++    let canceled = volume.submit_batch(&plan).await.map_err(msg)?;
++    drop(canceled);
++    volume.flush().await.map_err(msg)?;
++    if volume.quota_snapshot().dma_bytes != 0 {
++        return Err("accepted cancellation did not retire".into());
++    }
++    let held = volume
++        .submit_batch(&plan)
++        .await
++        .map_err(msg)?
++        .recv_async()
++        .await
++        .map_err(msg)?;
++    held[0].result.map_err(msg)?;
++    let mut closing = Box::pin(volume.submit_batch(&plan));
++    poll_fn(|context| {
++        if closing.as_mut().poll(context).is_ready() {
++            return Poll::Ready(Err("close probe did not wait".into()));
++        }
++        volume.close();
++        match closing.as_mut().poll(context) {
++            Poll::Ready(Err(BlockError::Io)) => Poll::Ready(Ok::<(), String>(())),
++            _ => Poll::Ready(Err("closed quota waiter did not terminate".into())),
++        }
++    })
++    .await?;
++    drop(closing);
++    drop(held);
++    let usage = volume.quota_snapshot();
++    if usage.dma_bytes != 0 || usage.requests != 0 || usage.waiters != 0 {
++        return Err("closed endpoint leaked resources".into());
++    }
++    drop(volume);
++    let rounded = device
++        .open_async_volume_with_quota(
++            descriptor,
++            VolumeAccess::ReadWrite,
++            QuotaConfig {
++                dma_bytes: 16384,
++                requests: 2,
++                waiters: 2,
++            },
++        )
++        .map_err(msg)?;
++    let non_power = rounded
++        .submit_batch(&[BatchIo::Read {
++            lba: START,
++            block_count: 24,
++        }])
++        .await
++        .map_err(msg)?
++        .recv_async()
++        .await
++        .map_err(msg)?;
++    non_power[0].result.map_err(msg)?;
++    if rounded.quota_snapshot().dma_bytes != 16384 {
++        return Err("Buddy order rounding was undercharged".into());
++    }
++    drop(non_power);
++    if rounded.quota_snapshot().dma_bytes != 0 {
++        return Err("rounded reservation was not released".into());
++    }
++    println!(
++        "S3_LIFECYCLE rounded_512_to=4096 delayed_result=1 cpu_escape_retained=1 \
++         nonpow2_12288_to=16384 canceled_waiter=1 canceled_accepted=1 close_wakes=1 final_bytes=0 \
++         final_requests=0 final_waiters=0"
++    );
++    Ok(())
++}
++
++#[derive(Default)]
++struct WakeCount(AtomicUsize);
++impl Wake for WakeCount {
++    fn wake(self: Arc<Self>) {
++        self.wake_by_ref();
++    }
++    fn wake_by_ref(self: &Arc<Self>) {
++        self.0.fetch_add(1, Ordering::Relaxed);
++    }
++}
++fn shutdown_probe(
++    device: &Arc<DeviceRef>,
++    descriptor: &ax_block::VolumeDescriptor,
++) -> Result<(), String> {
++    let volume = device
++        .open_async_volume_with_quota(
++            descriptor,
++            VolumeAccess::ReadWrite,
++            QuotaConfig {
++                dma_bytes: BYTES,
++                requests: 2,
++                waiters: 2,
++            },
++        )
++        .map_err(msg)?;
++    let plan = [BatchIo::Read {
++        lba: START,
++        block_count: 1,
++    }];
++    let accepted = block_on(volume.submit_batch(&plan)).map_err(msg)?;
++    let probe = Arc::new(WakeCount::default());
++    let waker = Waker::from(probe.clone());
++    let mut waiting = Box::pin(volume.submit_batch(&plan));
++    if waiting
++        .as_mut()
++        .poll(&mut Context::from_waker(&waker))
++        .is_ready()
++    {
++        return Err("shutdown quota probe did not wait".into());
++    }
++    let released = release_block_irqs_for_passthrough().map_err(msg)?;
++    if released == 0 || probe.0.load(Ordering::Relaxed) == 0 {
++        return Err("native shutdown did not release IRQs and wake quota waiter".into());
++    }
++    if !matches!(
++        waiting.as_mut().poll(&mut Context::from_waker(&waker)),
++        Poll::Ready(Err(BlockError::Io))
++    ) {
++        return Err("device shutdown did not terminate quota admission".into());
++    }
++    drop(waiting);
++    let terminal = block_on(accepted.recv_async()).map_err(msg)?;
++    if terminal.len() != 1 {
++        return Err("shutdown lost accepted completion".into());
++    }
++    let successful = usize::from(terminal[0].result.is_ok());
++    drop(terminal);
++    let usage = volume.quota_snapshot();
++    if !usage.closed
++        || usage.dma_bytes != 0
++        || usage.requests != 0
++        || usage.waiters != 0
++        || usage.quarantined_bytes != 0
++    {
++        return Err("confirmed shutdown failed to recover quota".into());
++    }
++    println!(
++        "S3_SHUTDOWN irqs_released={} waiter_wakes={} accepted_terminal=1 successful={} closed=1 \
++         final_bytes=0 final_requests=0 final_waiters=0 quarantined=0",
++        released,
++        probe.0.load(Ordering::Relaxed),
++        successful
++    );
++    Ok(())
++}
++
++fn msg(error: impl core::fmt::Display) -> String {
++    error.to_string()
++}
+diff --git a/components/axklib/src/dma.rs b/components/axklib/src/dma.rs
+index 817bbe8..9d34dbe 100644
+--- a/components/axklib/src/dma.rs
++++ b/components/axklib/src/dma.rs
+@@ -211,6 +211,20 @@ unsafe fn initialize_coherent_handle(handle: DmaAllocHandle) -> DmaAllocHandle {
+ }
+ 
+ impl DmaOp for KlibDma {
++    fn contiguous_allocation_bytes(
++        &self,
++        _constraints: DmaConstraints,
++        layout: Layout,
++    ) -> Option<usize> {
++        let pages = DmaPages::layout_pages(layout);
++        if pages == 0 {
++            return Some(0);
++        }
++        // The default Buddy allocator rounds page counts to its allocation
++        // order. This also bounds the TLSF page backend conservatively.
++        pages.checked_next_power_of_two()?.checked_mul(PAGE_SIZE_4K)
++    }
++
+     fn page_size(&self) -> usize {
+         PAGE_SIZE_4K
+     }
+@@ -339,6 +353,26 @@ mod tests {
+     use super::*;
+     use crate::KlibError;
+ 
++    #[test]
++    fn dma_payload_charge_matches_page_rounding_without_charging_address_alignment() {
++        let constraints = DmaConstraints::new(u64::MAX).with_align(65536);
++        for (bytes, charged) in [
++            (512, 4096),
++            (4096, 4096),
++            (4097, 8192),
++            (12288, 16384),
++            (20480, 32768),
++            (65536, 65536),
++        ] {
++            let layout = Layout::from_size_align(bytes, 65536).unwrap();
++            assert_eq!(
++                DMA.contiguous_allocation_bytes(constraints, layout),
++                Some(charged)
++            );
++            assert!(charged / PAGE_SIZE_4K >= DmaPages::layout_pages(layout));
++        }
++    }
++
+     #[test]
+     fn coherent_release_unmaps_alias_before_freeing_original_pages() {
+         let events = Rc::new(RefCell::new(Vec::new()));
+diff --git a/fs/ax-block/Cargo.toml b/fs/ax-block/Cargo.toml
+index c647b9f..cd13241 100644
+--- a/fs/ax-block/Cargo.toml
++++ b/fs/ax-block/Cargo.toml
+@@ -7,6 +7,7 @@ repository = "https://github.com/rcore-os/tgoskits"
+ description = "Portable physical block runtime, coherent cache and volume layout"
+ 
+ [features]
++async-io = []
+ cache = ["dep:bitflags", "dep:hashbrown"]
+ write-zeroes = ["cache"]
+ reclaim = ["cache"]
+diff --git a/fs/ax-block/src/async_budget.rs b/fs/ax-block/src/async_budget.rs
+new file mode 100644
+index 0000000..d650b15
+--- /dev/null
++++ b/fs/ax-block/src/async_budget.rs
+@@ -0,0 +1,549 @@
++//! Bounded FIFO admission before allocating payload DMA or request metadata.
++//!
++//! One IRQ-save lock protects every accounting invariant. No DMA allocation,
++//! runtime/device call, waker drop or wake occurs while that lock is held.
++
++use alloc::sync::Arc;
++use core::{
++    future::poll_fn,
++    sync::atomic::{AtomicBool, Ordering},
++    task::{Poll, Waker},
++};
++
++use crate::{BlockError, BlockResult, os::sync::RawSpinLock};
++
++const MAX_PRODUCERS: usize = 8;
++const MAX_WAITERS: usize = 64;
++
++/// Device-wide limits shared by all clones and producers of one raw endpoint.
++#[derive(Clone, Copy, Debug)]
++pub struct QuotaConfig {
++    /// Page-rounded payload reservations, including unread completed results.
++    pub dma_bytes: usize,
++    /// Logical requests from reservation until final resource release.
++    pub requests: usize,
++    /// Waiting submissions; overflow returns `ResourceBusy` before allocation.
++    pub waiters: usize,
++}
++
++impl Default for QuotaConfig {
++    fn default() -> Self {
++        Self {
++            dma_bytes: 8 * 1024 * 1024,
++            requests: 128,
++            waiters: MAX_WAITERS,
++        }
++    }
++}
++
++/// Authoritative current usage and high-water marks, read under one lock.
++#[derive(Clone, Copy, Debug, Default)]
++pub struct QuotaSnapshot {
++    pub dma_bytes: usize,
++    pub requests: usize,
++    pub batches: usize,
++    pub waiters: usize,
++    pub peak_dma_bytes: usize,
++    pub peak_requests: usize,
++    pub peak_waiters: usize,
++    /// Whole batch reservations retained by unsafe-to-recycle backing.
++    pub quarantined_bytes: usize,
++    pub admitted_batches: u64,
++    pub closed: bool,
++}
++
++pub(crate) struct Budget {
++    config: QuotaConfig,
++    state: RawSpinLock<State>,
++}
++
++struct State {
++    usage: QuotaSnapshot,
++    producers: [ProducerState; MAX_PRODUCERS],
++    waiters: [Option<Waiter>; MAX_WAITERS],
++    next_ticket: u64,
++    unknown_quiescence: bool,
++}
++
++#[derive(Clone, Copy, Default)]
++struct ProducerState {
++    window: usize,
++    batches: usize,
++}
++
++struct Waiter {
++    ticket: u64,
++    waker: Option<Waker>,
++}
++
++/// Clones share one producer identity and cannot multiply its window.
++pub(crate) struct Producer {
++    budget: Arc<Budget>,
++    id: usize,
++}
++
++/// A batch keeps its complete reservation until its final DMA/cell is dropped.
++/// Quarantine deliberately keeps the reservation alive rather than understating
++/// unsafe-to-recycle memory. Metadata and a window slot follow the same lease.
++pub(crate) struct BatchLease {
++    producer: Arc<Producer>,
++    bytes: usize,
++    requests: usize,
++    quarantined: AtomicBool,
++}
++
++struct Registration {
++    budget: Arc<Budget>,
++    slot: Option<usize>,
++}
++
++impl Budget {
++    pub(crate) fn new(config: QuotaConfig) -> BlockResult<Arc<Self>> {
++        if config.dma_bytes == 0
++            || config.dma_bytes > 64 * 1024 * 1024
++            || config.requests == 0
++            || config.requests > 256
++            || config.waiters == 0
++            || config.waiters > MAX_WAITERS
++        {
++            return Err(BlockError::InvalidRequest);
++        }
++        Ok(Arc::new(Self {
++            config,
++            state: RawSpinLock::new(State {
++                usage: QuotaSnapshot::default(),
++                producers: [ProducerState::default(); MAX_PRODUCERS],
++                waiters: core::array::from_fn(|_| None),
++                next_ticket: 0,
++                unknown_quiescence: false,
++            }),
++        }))
++    }
++
++    pub(crate) fn producer(self: &Arc<Self>, window: usize) -> BlockResult<Arc<Producer>> {
++        validate_window(window)?;
++        let id = {
++            let mut state = self.state.lock_irqsave();
++            if state.usage.closed {
++                return Err(BlockError::Io);
++            }
++            let id = state
++                .producers
++                .iter()
++                .position(|p| p.window == 0)
++                .ok_or(BlockError::ResourceBusy)?;
++            state.producers[id].window = window;
++            id
++        };
++        Ok(Arc::new(Producer {
++            budget: self.clone(),
++            id,
++        }))
++    }
++
++    pub(crate) fn snapshot(&self) -> QuotaSnapshot {
++        let state = self.state.lock_irqsave();
++        let mut usage = state.usage;
++        if state.unknown_quiescence {
++            usage.quarantined_bytes = usage.dma_bytes;
++        }
++        usage
++    }
++
++    pub(crate) fn quarantine_outstanding(&self) {
++        {
++            let mut state = self.state.lock_irqsave();
++            state.unknown_quiescence = true;
++            state.usage.closed = true;
++        }
++        self.wake_waiters();
++    }
++
++    pub(crate) fn close(&self) {
++        self.state.lock_irqsave().usage.closed = true;
++        self.wake_waiters();
++    }
++
++    fn wake_waiters(&self) {
++        let wakes: [Option<Waker>; MAX_WAITERS] = {
++            let mut state = self.state.lock_irqsave();
++            core::array::from_fn(|i| state.waiters[i].as_mut().and_then(|w| w.waker.take()))
++        };
++        for wake in wakes.into_iter().flatten() {
++            wake.wake();
++        }
++    }
++}
++
++impl Producer {
++    pub(crate) fn budget(&self) -> &Arc<Budget> {
++        &self.budget
++    }
++
++    pub(crate) fn set_window(&self, window: usize) -> BlockResult<()> {
++        validate_window(window)?;
++        self.budget.state.lock_irqsave().producers[self.id].window = window;
++        // Lowering never revokes active backing. It just prevents new admission.
++        self.budget.wake_waiters();
++        Ok(())
++    }
++
++    pub(crate) async fn reserve(
++        self: &Arc<Self>,
++        bytes: usize,
++        requests: usize,
++    ) -> BlockResult<Arc<BatchLease>> {
++        if requests == 0
++            || bytes > self.budget.config.dma_bytes
++            || requests > self.budget.config.requests
++        {
++            return Err(BlockError::InvalidRequest);
++        }
++        let mut registration = Registration {
++            budget: self.budget.clone(),
++            slot: None,
++        };
++        poll_fn(|context| {
++            // Clone/drop arbitrary executor-owned objects outside the lock.
++            let mut incoming = Some(context.waker().clone());
++            let mut retired = None;
++            let outcome = {
++                let mut state = self.budget.state.lock_irqsave();
++                if state.usage.closed {
++                    Poll::Ready(Err(BlockError::Io))
++                } else {
++                    let first = state.waiters.iter().flatten().map(|w| w.ticket).min();
++                    let at_front = match registration.slot {
++                        Some(slot) => {
++                            Some(state.waiters[slot].as_ref().expect("owned waiter").ticket)
++                                == first
++                        }
++                        None => first.is_none(),
++                    };
++                    let available = state.usage.dma_bytes <= self.budget.config.dma_bytes - bytes
++                        && state.usage.requests <= self.budget.config.requests - requests
++                        && state.producers[self.id].batches < state.producers[self.id].window;
++                    if at_front && available {
++                        if let Some(slot) = registration.slot.take() {
++                            retired = state.waiters[slot].take().and_then(|w| w.waker);
++                            state.usage.waiters -= 1;
++                        }
++                        state.usage.dma_bytes += bytes;
++                        state.usage.requests += requests;
++                        state.usage.batches += 1;
++                        state.producers[self.id].batches += 1;
++                        state.usage.admitted_batches =
++                            state.usage.admitted_batches.saturating_add(1);
++                        state.usage.peak_dma_bytes =
++                            state.usage.peak_dma_bytes.max(state.usage.dma_bytes);
++                        state.usage.peak_requests =
++                            state.usage.peak_requests.max(state.usage.requests);
++                        Poll::Ready(Ok(()))
++                    } else if let Some(slot) = registration.slot {
++                        retired = state.waiters[slot]
++                            .as_mut()
++                            .expect("owned waiter")
++                            .waker
++                            .replace(incoming.take().expect("new waker"));
++                        Poll::Pending
++                    } else if state.usage.waiters == self.budget.config.waiters {
++                        Poll::Ready(Err(BlockError::ResourceBusy))
++                    } else if let Some(next) = state.next_ticket.checked_add(1) {
++                        let slot = state
++                            .waiters
++                            .iter()
++                            .position(Option::is_none)
++                            .expect("bounded waiter table");
++                        state.waiters[slot] = Some(Waiter {
++                            ticket: state.next_ticket,
++                            waker: incoming.take(),
++                        });
++                        state.next_ticket = next;
++                        registration.slot = Some(slot);
++                        state.usage.waiters += 1;
++                        state.usage.peak_waiters =
++                            state.usage.peak_waiters.max(state.usage.waiters);
++                        Poll::Pending
++                    } else {
++                        Poll::Ready(Err(BlockError::InvalidState))
++                    }
++                }
++            };
++            drop(retired);
++            drop(incoming);
++            match outcome {
++                Poll::Ready(Ok(())) => {
++                    self.budget.wake_waiters();
++                    Poll::Ready(Ok(Arc::new(BatchLease {
++                        producer: self.clone(),
++                        bytes,
++                        requests,
++                        quarantined: AtomicBool::new(false),
++                    })))
++                }
++                Poll::Ready(Err(error)) => Poll::Ready(Err(error)),
++                Poll::Pending => Poll::Pending,
++            }
++        })
++        .await
++    }
++}
++
++impl Drop for Registration {
++    fn drop(&mut self) {
++        if let Some(slot) = self.slot.take() {
++            let retired = {
++                let mut state = self.budget.state.lock_irqsave();
++                let retired = state.waiters[slot].take();
++                state.usage.waiters -= 1;
++                retired
++            };
++            drop(retired);
++            self.budget.wake_waiters();
++        }
++    }
++}
++
++impl Drop for Producer {
++    fn drop(&mut self) {
++        let mut state = self.budget.state.lock_irqsave();
++        assert_eq!(
++            state.producers[self.id].batches, 0,
++            "leases retain their producer"
++        );
++        state.producers[self.id].window = 0;
++    }
++}
++
++impl Drop for BatchLease {
++    fn drop(&mut self) {
++        {
++            let mut state = self.producer.budget.state.lock_irqsave();
++            state.usage.dma_bytes -= self.bytes;
++            state.usage.requests -= self.requests;
++            state.usage.batches -= 1;
++            state.producers[self.producer.id].batches -= 1;
++            if self.quarantined.load(Ordering::Relaxed) {
++                state.usage.quarantined_bytes -= self.bytes;
++            }
++        }
++        self.producer.budget.wake_waiters();
++    }
++}
++
++impl dma_api::DmaRetention for BatchLease {
++    fn quarantined(&self) {
++        // Only this bit elects the counter updater; accounting itself is locked.
++        if !self.quarantined.swap(true, Ordering::Relaxed) {
++            self.producer
++                .budget
++                .state
++                .lock_irqsave()
++                .usage
++                .quarantined_bytes += self.bytes;
++        }
++    }
++}
++
++fn validate_window(window: usize) -> BlockResult<()> {
++    match window {
++        1 | 2 | 4 | 8 => Ok(()),
++        _ => Err(BlockError::InvalidRequest),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use alloc::{boxed::Box, task::Wake};
++    use core::{future::Future, pin::Pin, sync::atomic::AtomicUsize, task::Context};
++
++    use super::*;
++
++    struct WakeProbe {
++        budget: Arc<Budget>,
++        wakes: AtomicUsize,
++    }
++    impl Wake for WakeProbe {
++        fn wake(self: Arc<Self>) {
++            self.wake_by_ref();
++        }
++        fn wake_by_ref(self: &Arc<Self>) {
++            assert!(
++                self.budget.state.try_lock_irqsave().is_some(),
++                "wake outside budget lock"
++            );
++            self.wakes.fetch_add(1, Ordering::Relaxed);
++        }
++    }
++
++    fn poll<F: Future>(future: Pin<&mut F>, waker: &Waker) -> Poll<F::Output> {
++        future.poll(&mut Context::from_waker(waker))
++    }
++
++    fn ready<F: Future>(future: F) -> F::Output {
++        let mut future = core::pin::pin!(future);
++        match poll(future.as_mut(), Waker::noop()) {
++            Poll::Ready(value) => value,
++            Poll::Pending => panic!("controlled admission must be ready"),
++        }
++    }
++
++    #[test]
++    fn quota_fifo_cancel_close_and_window_changes_preserve_bounds() {
++        let budget = Budget::new(QuotaConfig {
++            dma_bytes: 8192,
++            requests: 2,
++            waiters: 2,
++        })
++        .unwrap();
++        let a = budget.producer(1).unwrap();
++        let b = budget.producer(8).unwrap();
++        assert!(matches!(
++            budget.producer(3),
++            Err(BlockError::InvalidRequest)
++        ));
++        let probe = Arc::new(WakeProbe {
++            budget: budget.clone(),
++            wakes: AtomicUsize::new(0),
++        });
++        let waker = Waker::from(probe.clone());
++        let lease1 = ready(a.reserve(4096, 1)).unwrap();
++        let mut growing = Box::pin(a.reserve(4096, 1));
++        assert!(poll(growing.as_mut(), &waker).is_pending());
++        a.set_window(2).unwrap();
++        assert_eq!(
++            probe.wakes.load(Ordering::Relaxed),
++            1,
++            "window expansion wakes its waiter"
++        );
++        let lease2 = match poll(growing.as_mut(), &waker) {
++            Poll::Ready(Ok(lease)) => lease,
++            _ => panic!("increasing the window must admit its pending producer"),
++        };
++        drop(growing);
++        a.set_window(1).unwrap();
++        assert!(matches!(a.set_window(0), Err(BlockError::InvalidRequest)));
++        let mut first = Box::pin(a.reserve(4096, 1));
++        let mut second = Box::pin(b.reserve(4096, 1));
++        assert!(poll(first.as_mut(), &waker).is_pending());
++        assert!(poll(second.as_mut(), &waker).is_pending());
++        assert!(matches!(
++            ready(b.reserve(4096, 1)),
++            Err(BlockError::ResourceBusy)
++        ));
++        assert!(matches!(
++            ready(b.reserve(12288, 1)),
++            Err(BlockError::InvalidRequest)
++        ));
++        drop(lease1);
++        // Lowering the window does not revoke lease2; strict FIFO also prevents
++        // a later producer bypassing the waiting head while it is window-bound.
++        assert!(poll(first.as_mut(), &waker).is_pending());
++        assert!(poll(second.as_mut(), &waker).is_pending());
++        drop(first);
++        let second_lease = match poll(second.as_mut(), &waker) {
++            Poll::Ready(Ok(lease)) => lease,
++            _ => panic!("canceling FIFO head must unblock the next producer"),
++        };
++        drop(second);
++        let mut closed = Box::pin(b.reserve(4096, 1));
++        assert!(poll(closed.as_mut(), &waker).is_pending());
++        budget.close();
++        assert!(matches!(
++            poll(closed.as_mut(), &waker),
++            Poll::Ready(Err(BlockError::Io))
++        ));
++        drop(closed);
++        assert!(probe.wakes.load(Ordering::Relaxed) > 0);
++        drop(lease2);
++        drop(second_lease);
++        let final_usage = budget.snapshot();
++        assert_eq!(
++            (
++                final_usage.dma_bytes,
++                final_usage.requests,
++                final_usage.batches,
++                final_usage.waiters
++            ),
++            (0, 0, 0, 0)
++        );
++        assert_eq!(
++            (
++                final_usage.peak_dma_bytes,
++                final_usage.peak_requests,
++                final_usage.peak_waiters
++            ),
++            (8192, 2, 2)
++        );
++        assert!(final_usage.closed);
++        drop(a);
++        drop(b);
++    }
++
++    #[test]
++    fn quota_retains_results_and_quarantine_until_last_resource_owner() {
++        use dma_api::DmaRetention;
++        let budget = Budget::new(QuotaConfig {
++            dma_bytes: 4096,
++            requests: 2,
++            waiters: 2,
++        })
++        .unwrap();
++        let producer = budget.producer(8).unwrap();
++        assert!(Arc::ptr_eq(producer.budget(), &budget));
++        let lease = ready(producer.reserve(4096, 1)).unwrap();
++        let unread_result = lease.clone();
++        drop(lease);
++        let mut waiting = Box::pin(producer.reserve(4096, 1));
++        assert!(poll(waiting.as_mut(), Waker::noop()).is_pending());
++        assert_eq!(budget.snapshot().dma_bytes, 4096);
++        unread_result.quarantined();
++        unread_result.quarantined();
++        assert_eq!(budget.snapshot().quarantined_bytes, 4096);
++        // The DMA library leaks this lease when hardware cannot quiesce. Here
++        // retain it explicitly to verify the same unavailable capacity state.
++        assert!(poll(waiting.as_mut(), Waker::noop()).is_pending());
++        drop(waiting);
++        drop(unread_result);
++        assert_eq!(budget.snapshot().quarantined_bytes, 0);
++        let flush = ready(producer.reserve(0, 1)).unwrap();
++        assert_eq!(
++            (budget.snapshot().dma_bytes, budget.snapshot().requests),
++            (0, 1)
++        );
++        let flush2 = ready(producer.reserve(0, 1)).unwrap();
++        let mut metadata_wait = Box::pin(producer.reserve(0, 1));
++        assert!(
++            poll(metadata_wait.as_mut(), Waker::noop()).is_pending(),
++            "zero-DMA control requests must still obey the shared request cap"
++        );
++        assert_eq!(
++            (budget.snapshot().dma_bytes, budget.snapshot().requests),
++            (0, 2)
++        );
++        drop(metadata_wait);
++        drop(flush);
++        drop(flush2);
++        assert_eq!(budget.snapshot().requests, 0);
++        assert!(
++            Budget::new(QuotaConfig {
++                waiters: 65,
++                ..QuotaConfig::default()
++            })
++            .is_err()
++        );
++        let mut producers = alloc::vec::Vec::new();
++        for _ in 1..MAX_PRODUCERS {
++            producers.push(budget.producer(4).unwrap());
++        }
++        assert!(matches!(budget.producer(4), Err(BlockError::ResourceBusy)));
++        drop(producers.pop());
++        drop(budget.producer(4).unwrap());
++        let unresolved = ready(producer.reserve(4096, 1)).unwrap();
++        budget.quarantine_outstanding();
++        assert_eq!(budget.snapshot().quarantined_bytes, 4096);
++        drop(unresolved);
++        budget.close();
++        assert!(matches!(budget.producer(4), Err(BlockError::Io)));
++    }
++}
+diff --git a/fs/ax-block/src/async_io.rs b/fs/ax-block/src/async_io.rs
+new file mode 100644
+index 0000000..a7ed7f3
+--- /dev/null
++++ b/fs/ax-block/src/async_io.rs
+@@ -0,0 +1,251 @@
++//! Capability-scoped asynchronous batches on an exclusively owned raw device.
++//!
++//! This endpoint deliberately excludes live buffered consumers on the same
++//! physical device. It does not provide asynchronous cache coherency.
++
++use alloc::sync::Arc;
++
++pub use rdif_block::CompletedRequest;
++use rdif_block::{OwnedRequest, OwnedRequestBatch, RequestFlags, RequestOp};
++
++use crate::{
++    BlockError, BlockRegion, BlockResult, DeviceRef, VolumeAccess, VolumeDescriptor,
++    access::AccessOwner,
++    async_budget::{Budget, Producer},
++};
++pub use crate::{
++    async_budget::{QuotaConfig, QuotaSnapshot},
++    block::runtime::CompletionGroup,
++};
++
++/// Maximum number of logical requests accepted by this endpoint in one batch.
++pub const MAX_BATCH_REQUESTS: usize = 32;
++/// Per-batch payload ceiling; this is not a device-wide shared DMA quota.
++pub const MAX_BATCH_BYTES: usize = 512 * 1024;
++/// Per-request ceiling; hardware limits may impose a smaller limit.
++pub const MAX_REQUEST_BYTES: usize = 64 * 1024;
++
++/// A lightweight operation using absolute device logical block addresses.
++///
++/// Writes borrow CPU bytes only until admission copies them into owned DMA.
++/// Flush is a separate endpoint operation. Batch index orders returned results,
++/// not device execution: dependent overlapping I/O must use separate batches.
++#[derive(Clone, Copy)]
++pub enum BatchIo<'a> {
++    /// Reads a nonzero number of logical blocks into owned result storage.
++    Read { lba: u64, block_count: u32 },
++    /// Writes a nonempty, block-aligned CPU slice.
++    Write { lba: u64, data: &'a [u8] },
++}
++
++/// Cloneable raw-volume authority sharing one whole-device exclusion token.
++///
++/// Requests remain constrained to the descriptor region and fixed access mode.
++/// Accepted I/O retains authority through terminal completion even if all
++/// endpoints and receivers are dropped. Poll and drop from task context only.
++#[derive(Clone)]
++pub struct AsyncVolume {
++    device: Arc<DeviceRef>,
++    owner: Arc<AccessOwner>,
++    region: BlockRegion,
++    access: VolumeAccess,
++    producer: Arc<Producer>,
++}
++
++impl DeviceRef {
++    /// Opens an asynchronous raw endpoint with exclusive physical-device use.
++    ///
++    /// This synchronous constructor performs no device I/O. It rejects stale
++    /// or foreign descriptors, writable access to read-only hardware, existing
++    /// owners and live cache trees, including failed-writeback retry owners.
++    /// Once exclusion is acquired, a second descriptor check closes the race
++    /// with partition-layout maintenance. No buffered consumer can be created
++    /// until every endpoint and accepted request releases the same token.
++    #[cfg(feature = "async-io")]
++    pub fn open_async_volume(
++        self: &Arc<Self>,
++        descriptor: &VolumeDescriptor,
++        access: VolumeAccess,
++    ) -> BlockResult<AsyncVolume> {
++        self.open_async_volume_with_quota(descriptor, access, QuotaConfig::default())
++    }
++
++    /// Opens a raw endpoint with a bounded shared page-rounded DMA budget.
++    #[cfg(feature = "async-io")]
++    pub fn open_async_volume_with_quota(
++        self: &Arc<Self>,
++        descriptor: &VolumeDescriptor,
++        access: VolumeAccess,
++        config: QuotaConfig,
++    ) -> BlockResult<AsyncVolume> {
++        let budget = Budget::new(config)?;
++        let producer = budget.producer(4)?;
++        let info = self.device_info();
++        if info.logical_block_size == 0 {
++            return Err(BlockError::InvalidState);
++        }
++        if info.read_only && access == VolumeAccess::ReadWrite {
++            return Err(BlockError::Unsupported);
++        }
++        let owner = self
++            .access_domain()
++            .maintain(BlockRegion::from_num_blocks(info.num_blocks))?;
++        self.validate_volume_descriptor(descriptor)?;
++        #[cfg(feature = "cache")]
++        crate::block::cache::ensure_no_live_cache(Arc::as_ptr(self) as usize)?;
++        self.async_dma_charge(info.logical_block_size)?;
++        self.attach_async_budget(&budget);
++        Ok(AsyncVolume {
++            device: self.clone(),
++            owner,
++            region: descriptor.region(),
++            access,
++            producer,
++        })
++    }
++}
++
++impl AsyncVolume {
++    /// Creates a producer sharing the physical quota, up to eight identities.
++    /// Cloning an endpoint shares its identity/window instead of multiplying it.
++    pub fn producer(&self, window: usize) -> BlockResult<Self> {
++        Ok(Self {
++            device: self.device.clone(),
++            owner: self.owner.clone(),
++            region: self.region,
++            access: self.access,
++            producer: self.producer.budget().producer(window)?,
++        })
++    }
++
++    /// Accepts W=1,2,4,8. Lowering W never revokes already owned backing.
++    /// A slot spans reservation through the last DMA/result/cell release.
++    pub fn set_window(&self, window: usize) -> BlockResult<()> {
++        self.producer.set_window(window)
++    }
++
++    pub fn quota_snapshot(&self) -> QuotaSnapshot {
++        self.producer.budget().snapshot()
++    }
++
++    /// Stops new reservations and wakes quota waiters. Already accepted I/O
++    /// still retires through the native runtime. This does not stop hardware.
++    pub fn close(&self) {
++        self.producer.budget().close();
++    }
++
++    /// Returns the immutable absolute region granted by this endpoint.
++    pub fn region(&self) -> BlockRegion {
++        self.region
++    }
++
++    /// Validates and asynchronously admits a whole bounded software batch.
++    ///
++    /// Every plan entry is checked before DMA preparation or device enqueue.
++    /// A permanent size/geometry violation returns `InvalidRequest` rather than
++    /// waiting forever. Device admission and channel-space waits suspend the
++    /// Future; they never call the synchronous block facade. Shared quota and
++    /// producer window admission happen before any payload DMA is allocated.
++    /// On an admission error no member was accepted. After success, use the
++    /// returned group's `recv_async` and inspect each member's device result.
++    pub async fn submit_batch(&self, plan: &[BatchIo<'_>]) -> BlockResult<CompletionGroup> {
++        if plan.is_empty() || plan.len() > MAX_BATCH_REQUESTS {
++            return Err(BlockError::InvalidRequest);
++        }
++        self.device.check_async_batch_shape(plan.len())?;
++        let block_size = self.device.device_info().logical_block_size;
++        let mut total_bytes = 0usize;
++        let mut charged_bytes = 0usize;
++        for operation in plan {
++            let (op, lba, blocks, _) = operation.parts(block_size)?;
++            let bytes = usize::try_from(blocks)
++                .ok()
++                .and_then(|count| count.checked_mul(block_size))
++                .ok_or(BlockError::InvalidRequest)?;
++            total_bytes = total_bytes
++                .checked_add(bytes)
++                .ok_or(BlockError::InvalidRequest)?;
++            if bytes > MAX_REQUEST_BYTES || total_bytes > MAX_BATCH_BYTES {
++                return Err(BlockError::InvalidRequest);
++            }
++            charged_bytes = charged_bytes
++                .checked_add(self.device.async_dma_charge(bytes)?)
++                .ok_or(BlockError::InvalidRequest)?;
++            let end_lba = lba
++                .checked_add(u64::from(blocks))
++                .ok_or(BlockError::InvalidRequest)?;
++            if lba < self.region.start_lba || end_lba > self.region.end_lba {
++                return Err(BlockError::InvalidRequest);
++            }
++            if op == RequestOp::Write && self.access == VolumeAccess::ReadOnly {
++                return Err(BlockError::Unsupported);
++            }
++        }
++
++        let lease = self.producer.reserve(charged_bytes, plan.len()).await?;
++        let mut requests = OwnedRequestBatch::with_capacity(plan.len());
++        for operation in plan {
++            let (op, lba, blocks, source) = operation.parts(block_size)?;
++            let mut request = self.device.prepare_data_request(op, lba, blocks, source)?;
++            request
++                .data
++                .as_mut()
++                .ok_or(BlockError::InvalidState)?
++                .retain(lease.clone());
++            requests.push_back(request);
++        }
++        self.device
++            .submit_batch_owned_async_budgeted(requests, Some(self.owner.clone()), Some(lease))
++            .await
++            .map_err(|error| BlockError::from(error.error))
++    }
++
++    /// Orders a standalone device flush after previously accepted data I/O.
++    ///
++    /// Waiting for the gate and completion is asynchronous. Cancellation before
++    /// enqueue releases the gate; cancellation after enqueue leaves retirement
++    /// to the runtime. This is not a physical-power-loss durability guarantee.
++    pub async fn flush(&self) -> BlockResult<()> {
++        let lease = self.producer.reserve(0, 1).await?;
++        let request = OwnedRequest {
++            op: RequestOp::Flush,
++            lba: 0,
++            block_count: 0,
++            data: None,
++            flags: RequestFlags::NONE,
++        };
++        let group = self
++            .device
++            .submit_batch_owned_async_budgeted(
++                OwnedRequestBatch::from_iter([request]),
++                Some(self.owner.clone()),
++                Some(lease),
++            )
++            .await
++            .map_err(|error| BlockError::from(error.error))?;
++        let mut completed = group.recv_async().await.map_err(BlockError::from)?;
++        let result = completed.pop().ok_or(BlockError::InvalidState)?;
++        result.result.map_err(BlockError::from)
++    }
++}
++
++impl<'a> BatchIo<'a> {
++    fn parts(self, block_size: usize) -> BlockResult<(RequestOp, u64, u32, Option<&'a [u8]>)> {
++        if block_size == 0 {
++            return Err(BlockError::InvalidState);
++        }
++        match self {
++            Self::Read { lba, block_count } if block_count != 0 => {
++                Ok((RequestOp::Read, lba, block_count, None))
++            }
++            Self::Write { lba, data }
++                if !data.is_empty() && data.len().is_multiple_of(block_size) =>
++            {
++                let blocks = u32::try_from(data.len() / block_size)
++                    .map_err(|_| BlockError::InvalidRequest)?;
++                Ok((RequestOp::Write, lba, blocks, Some(data)))
++            }
++            _ => Err(BlockError::InvalidRequest),
++        }
++    }
++}
+diff --git a/fs/ax-block/src/block/cache/mod.rs b/fs/ax-block/src/block/cache/mod.rs
+index 88a5d05..d43f00f 100644
+--- a/fs/ax-block/src/block/cache/mod.rs
++++ b/fs/ax-block/src/block/cache/mod.rs
+@@ -57,6 +57,8 @@ mod concurrency_tests;
+ mod tests;
+ 
+ pub(crate) use device::BufferedBlockDevice;
++#[cfg(feature = "async-io")]
++pub(crate) use registry::ensure_no_live_cache;
+ #[cfg(feature = "reclaim")]
+ pub use registry::reclaim_clean_folios;
+ pub use registry::sync_all_block_caches;
+diff --git a/fs/ax-block/src/block/cache/registry.rs b/fs/ax-block/src/block/cache/registry.rs
+index 8c7b0af..d81afcc 100644
+--- a/fs/ax-block/src/block/cache/registry.rs
++++ b/fs/ax-block/src/block/cache/registry.rs
+@@ -51,6 +51,20 @@ impl DeviceCacheEntry {
+ static BLOCK_CACHE_REGISTRY: LazyLock<Mutex<Vec<DeviceCacheEntry>>> =
+     LazyLock::new(|| Mutex::new(Vec::new()));
+ 
++/// Rejects direct asynchronous access while any cached tree can still be used.
++/// The caller already holds whole-device exclusion, preventing new consumers.
++#[cfg(feature = "async-io")]
++pub(crate) fn ensure_no_live_cache(device_key: usize) -> BlockResult<()> {
++    let registry = BLOCK_CACHE_REGISTRY.lock();
++    if registry
++        .iter()
++        .any(|entry| entry.device_key == device_key && entry.cache.strong_count() != 0)
++    {
++        return Err(BlockError::ResourceBusy);
++    }
++    Ok(())
++}
++
+ #[cfg(test)]
+ static FAIL_REGISTRY_RESERVE_FOR_KEY: AtomicUsize = AtomicUsize::new(0);
+ 
+diff --git a/fs/ax-block/src/block/runtime/channel.rs b/fs/ax-block/src/block/runtime/channel.rs
+index 3b2c60a..9f814ff 100644
+--- a/fs/ax-block/src/block/runtime/channel.rs
++++ b/fs/ax-block/src/block/runtime/channel.rs
+@@ -1,6 +1,6 @@
+ use alloc::{collections::VecDeque, sync::Arc};
+ 
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ use super::waiters::AsyncWaiter;
+ use super::waiters::{AsyncWaiters, CapacityWaiters};
+ use crate::{
+@@ -54,16 +54,11 @@ impl<T> BoundedChannel<T> {
+         }
+     }
+ 
+-    #[cfg(any(test, axtest))]
++    #[cfg(test)]
+     pub(super) fn try_enqueue_no_notify(&self, value: T) -> Result<usize, SendError<T>> {
+         self.enqueue_no_notify(value, true)
+     }
+ 
+-    #[cfg(any(test, axtest))]
+-    pub(super) fn try_enqueue_no_notify_nowait(&self, value: T) -> Result<usize, SendError<T>> {
+-        self.enqueue_no_notify(value, false)
+-    }
+-
+     fn enqueue_no_notify(&self, value: T, may_wait_for_lock: bool) -> Result<usize, SendError<T>> {
+         let mut state = if may_wait_for_lock {
+             self.state.lock_irqsave()
+@@ -83,12 +78,44 @@ impl<T> BoundedChannel<T> {
+         Ok(self.capacity - state.queue.len())
+     }
+ 
++    /// Permanently unadmittable batches must be rejected before registering.
++    #[cfg(any(test, axtest, feature = "async-io"))]
++    pub(super) fn capacity(&self) -> usize {
++        self.capacity
++    }
++
++    /// Appends the whole batch or leaves the queue unchanged. No notification
++    /// runs under the channel lock; the admission owner commits before waking.
++    #[cfg(any(test, axtest, feature = "async-io"))]
++    pub(super) fn try_enqueue_many_no_notify(
++        &self,
++        mut values: VecDeque<T>,
++        nowait: bool,
++    ) -> Result<usize, SendError<VecDeque<T>>> {
++        let mut state = if nowait {
++            let Some(state) = self.state.try_lock_irqsave() else {
++                return Err(SendError::Full(values));
++            };
++            state
++        } else {
++            self.state.lock_irqsave()
++        };
++        if state.closed {
++            return Err(SendError::Closed(values));
++        }
++        if values.len() > self.capacity - state.queue.len() {
++            return Err(SendError::Full(values));
++        }
++        state.queue.append(&mut values);
++        Ok(self.capacity - state.queue.len())
++    }
++
+     pub(super) fn notify_enqueued(&self, available: usize) {
+         self.item_ready.notify();
+         self.space_waiters.notify_available(available);
+     }
+ 
+-    #[cfg(any(test, axtest))]
++    #[cfg(any(test, axtest, feature = "async-io"))]
+     pub(super) fn listen_for_space(&self) -> AsyncWaiter {
+         self.space_async_waiters.listen()
+     }
+diff --git a/fs/ax-block/src/block/runtime/completion.rs b/fs/ax-block/src/block/runtime/completion.rs
+index b9ab2b5..9f7fe7e 100644
+--- a/fs/ax-block/src/block/runtime/completion.rs
++++ b/fs/ax-block/src/block/runtime/completion.rs
+@@ -15,7 +15,7 @@ pub struct CompletionSubscription {
+     cell: Arc<CompletionCell>,
+ }
+ 
+-/// Blocking receivers for an ordered group of owned block requests.
++/// Ordered completion receivers for an owned group of block requests.
+ pub struct CompletionGroup {
+     subscriptions: Vec<CompletionSubscription>,
+ }
+@@ -43,6 +43,10 @@ struct CompletionState {
+     receiver_alive: bool,
+     /// Survives receiver cancellation until the sender retires the request.
+     owner: Option<crate::access::RequestOwnership>,
++    // Drops after stored DMA. A canceled receiver cannot retire this lease
++    // while its sender still owns the cell; flush has no payload to retain it.
++    #[cfg(any(test, axtest, feature = "async-io"))]
++    resources: Option<Arc<dyn dma_api::DmaRetention>>,
+ }
+ 
+ impl CompletionSubscription {
+@@ -71,6 +75,8 @@ impl CompletionSubscription {
+                 result: None,
+                 receiver_alive: true,
+                 owner: None,
++                #[cfg(any(test, axtest, feature = "async-io"))]
++                resources: None,
+             }),
+             waker: AtomicWaker::new(),
+             group,
+@@ -184,6 +190,19 @@ impl CompletionCell {
+ }
+ 
+ impl CompletionGroup {
++    #[cfg(any(test, axtest, feature = "async-io"))]
++    pub(crate) fn retain_resources(&self, resources: &Arc<dyn dma_api::DmaRetention>) {
++        for subscription in &self.subscriptions {
++            let previous = subscription
++                .cell
++                .state
++                .lock_irqsave()
++                .resources
++                .replace(resources.clone());
++            assert!(previous.is_none(), "completion resources attached once");
++        }
++    }
++
+     /// Drains every accepted request using the group's existing notification.
+     ///
+     /// The caller must check that its task can block before submission and
+@@ -231,12 +250,6 @@ impl CompletionGroup {
+         Ok((Self { subscriptions }, senders))
+     }
+ 
+-    #[cfg(any(test, axtest))]
+-    pub(super) fn retain_single_owner(&self, owner: crate::access::RequestOwnership) {
+-        assert_eq!(self.subscriptions.len(), 1);
+-        self.subscriptions[0].retain_owner(owner);
+-    }
+-
+     pub(crate) fn retain_owner(
+         &self,
+         owner: &Arc<crate::access::AccessOwner>,
+@@ -274,6 +287,30 @@ impl CompletionGroup {
+         self.subscriptions.pop().ok_or(BlkError::InvalidRequest)
+     }
+ 
++    /// Waits asynchronously for every member and returns submission order.
++    ///
++    /// A member's device error remains in its `CompletedRequest::result`;
++    /// it never stops draining other accepted requests. If result storage
++    /// cannot be reserved, all members are still drained before `NoMemory`.
++    /// Dropping the future abandons receivers, not already accepted I/O.
++    pub async fn recv_async(self) -> Result<Vec<CompletedRequest>, BlkError> {
++        let mut completed = Vec::new();
++        let storage_ready = completed
++            .try_reserve_exact(self.subscriptions.len())
++            .is_ok();
++        for subscription in self.subscriptions {
++            let result = subscription.recv_async().await;
++            if storage_ready {
++                completed.push(result);
++            }
++        }
++        if storage_ready {
++            Ok(completed)
++        } else {
++            Err(BlkError::NoMemory)
++        }
++    }
++
+     /// Returns the number of completion subscriptions in this group.
+     pub fn len(&self) -> usize {
+         self.subscriptions.len()
+@@ -287,8 +324,8 @@ impl CompletionGroup {
+     /// Blocks until every request has completed and returns results in
+     /// submission order.
+     ///
+-    /// Hardware completion order may differ. No polling or nonblocking receive
+-    /// API is provided.
++    /// Hardware completion order may differ. Use [`Self::recv_async`] to wait
++    /// without blocking the executor thread.
+     ///
+     /// # Errors
+     ///
+@@ -735,6 +772,44 @@ mod tests {
+         assert_eq!(notification.notifications.load(Ordering::Relaxed), 1);
+     }
+ 
++    #[test]
++    fn async_group_drains_ordered_results_across_out_of_order_failure_and_notifications() {
++        let notification: Arc<dyn BlockNotification> = Arc::new(CountingNotification::default());
++        let (group, mut senders) =
++            CompletionGroup::pairs_with_notification(3, notification).unwrap();
++        let first = senders.pop_front().unwrap();
++        let second = senders.pop_front().unwrap();
++        let third = senders.pop_front().unwrap();
++        // The middle member fails before polling; the first completes exactly
++        // inside registration/recheck, and the final member completes later.
++        second.complete(CompletedRequest::new(
++            RequestId::new(13),
++            Err(BlkError::Io),
++            None,
++        ));
++        group.subscriptions[0]
++            .cell
++            .set_poll_hook(move || first.complete(completed(11)));
++        let counter = Arc::new(WakeCounter::default());
++        let waker = Waker::from(counter.clone());
++        let mut context = Context::from_waker(&waker);
++        let mut future = core::pin::pin!(group.recv_async());
++        assert!(matches!(future.as_mut().poll(&mut context), Poll::Pending));
++        assert_eq!(counter.count(), 1);
++        third.complete(completed(17));
++        assert_eq!(counter.count(), 2);
++        let Poll::Ready(Ok(results)) = future.as_mut().poll(&mut context) else {
++            panic!("group did not drain every terminal member");
++        };
++        assert_eq!(
++            results.iter().map(|result| result.id).collect::<Vec<_>>(),
++            [RequestId::new(11), RequestId::new(13), RequestId::new(17)]
++        );
++        assert_eq!(results[0].result, Ok(()));
++        assert_eq!(results[1].result, Err(BlkError::Io));
++        assert_eq!(results[2].result, Ok(()));
++    }
++
+     #[test]
+     fn completion_future_delivers_published_result() {
+         let (subscription, sender) = pair();
+diff --git a/fs/ax-block/src/block/runtime/dma.rs b/fs/ax-block/src/block/runtime/dma.rs
+index b04373e..200972e 100644
+--- a/fs/ax-block/src/block/runtime/dma.rs
++++ b/fs/ax-block/src/block/runtime/dma.rs
+@@ -15,7 +15,7 @@ pub(super) fn prepare_zero(limits: QueueLimits, len: usize) -> Result<PreparedDm
+     allocate(limits, len, DmaDirection::ToDevice).map(CpuDmaBuffer::prepare_for_device)
+ }
+ 
+-#[cfg(any(feature = "cache", axtest))]
++#[cfg(any(feature = "cache", axtest, feature = "async-io"))]
+ pub(super) fn prepare_write(limits: QueueLimits, source: &[u8]) -> Result<PreparedDma, BlkError> {
+     let mut buffer = allocate(limits, source.len(), DmaDirection::ToDevice)?;
+     buffer.copy_from_slice_cpu(source);
+diff --git a/fs/ax-block/src/block/runtime/lifecycle/device.rs b/fs/ax-block/src/block/runtime/lifecycle/device.rs
+index f41f1fc..fac99b3 100644
+--- a/fs/ax-block/src/block/runtime/lifecycle/device.rs
++++ b/fs/ax-block/src/block/runtime/lifecycle/device.rs
+@@ -1,9 +1,19 @@
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ use super::super::waiters::AsyncWaiter;
+ use super::*;
+ 
+ impl DeviceInner {
++    #[cfg(feature = "async-io")]
++    pub(super) fn quarantine_async_budget(&self) {
++        let budget = self.async_budget.lock_irqsave().upgrade();
++        if let Some(budget) = budget {
++            budget.quarantine_outstanding();
++        }
++    }
++
+     pub(super) fn quarantine_resources(&self) {
++        #[cfg(feature = "async-io")]
++        self.quarantine_async_budget();
+         let registrations = core::mem::take(&mut *self.irq_registrations.lock_irqsave());
+         let hctxs = core::mem::take(&mut *self.hctxs.lock_irqsave());
+         let queues = core::mem::take(&mut *self.detached_queues.lock_irqsave());
+@@ -139,7 +149,7 @@ impl DeviceInner {
+         info
+     }
+ 
+-    #[cfg(any(test, axtest))]
++    #[cfg(any(test, axtest, feature = "async-io"))]
+     pub(super) fn listen_for_admission(&self) -> AsyncWaiter {
+         self.admission_async_waiters.listen()
+     }
+@@ -576,6 +586,10 @@ impl DeviceInner {
+     }
+ 
+     fn finish_teardown(&self, result: BlockResult<usize>) -> BlockResult<usize> {
++        #[cfg(feature = "async-io")]
++        if result.is_err() {
++            self.quarantine_async_budget();
++        }
+         {
+             let mut gate = self.lifecycle_gate.lock_irqsave();
+             gate.teardown_in_progress = false;
+@@ -588,6 +602,10 @@ impl DeviceInner {
+     }
+ 
+     fn finish_terminal_teardown<T>(&self, result: BlockResult<T>) -> BlockResult<T> {
++        #[cfg(feature = "async-io")]
++        if result.is_err() {
++            self.quarantine_async_budget();
++        }
+         let error = result.as_ref().err().copied();
+         let terminal_error = {
+             let mut gate = self.lifecycle_gate.lock_irqsave();
+@@ -706,6 +724,13 @@ impl DeviceInner {
+     }
+ 
+     fn notify_all_barrier_waiters(&self) {
++        #[cfg(feature = "async-io")]
++        if !self.accepting.load(Ordering::Acquire) {
++            let budget = self.async_budget.lock_irqsave().upgrade();
++            if let Some(budget) = budget {
++                budget.close();
++            }
++        }
+         self.data_gate_waiters.notify_all();
+         self.flush_gate_waiters.notify_all();
+         self.data_drain_waiters.notify_all();
+diff --git a/fs/ax-block/src/block/runtime/lifecycle/mod.rs b/fs/ax-block/src/block/runtime/lifecycle/mod.rs
+index 509199c..7c4cf71 100644
+--- a/fs/ax-block/src/block/runtime/lifecycle/mod.rs
++++ b/fs/ax-block/src/block/runtime/lifecycle/mod.rs
+@@ -1,7 +1,7 @@
+ mod controller;
+ mod device;
+ mod io;
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ mod submission;
+ #[cfg(feature = "write-zeroes")]
+ mod zero;
+@@ -23,20 +23,22 @@ use ax_lazyinit::OnceLock;
+ use controller::{ControllerIrqToken, ControllerPort, run_controller};
+ use device::{CpuSubmissionChannel, DeviceInfoEpoch};
+ use irq_framework::IrqId;
+-#[cfg(any(feature = "cache", axtest))]
++#[cfg(any(test, axtest, feature = "cache", feature = "async-io"))]
++use rdif_block::OwnedRequest;
++#[cfg(any(feature = "cache", axtest, feature = "async-io"))]
+ use rdif_block::RequestFlags;
++#[cfg(any(test, axtest, feature = "cache"))]
++use rdif_block::SubmitError;
+ use rdif_block::{
+     BatchSubmitError, BlkError, BlockController, BlockControllerGroup, BlockGroupMember,
+     CompletedRequest, CompletionSink, ControllerEvent, ControllerState, ControllerUpdate,
+     DeviceInfo, GroupControllerEvent, GroupControllerUpdate, HardwareQueue, IrqEndpoint,
+     OwnedRequestBatch, QueueInfo, RequestOp, SharedIrqEndpoint, validate_owned_request,
+ };
+-#[cfg(any(test, axtest, feature = "cache"))]
+-use rdif_block::{OwnedRequest, SubmitError};
+ 
+ #[cfg(any(test, axtest, feature = "cache"))]
+ use super::completion::CompletionSubscription;
+-#[cfg(axtest)]
++#[cfg(any(axtest, feature = "async-io"))]
+ use super::dma;
+ use super::{
+     channel::{BoundedChannel, SendError},
+@@ -624,6 +626,12 @@ impl BlockGroupHandle {
+     }
+ 
+     fn finish_shutdown(&self, result: BlockResult<usize>) -> BlockResult<usize> {
++        #[cfg(feature = "async-io")]
++        if result.is_err() {
++            for member in &self.members {
++                member.inner.quarantine_async_budget();
++            }
++        }
+         let next = if result.is_ok() {
+             GROUP_STOPPED
+         } else {
+@@ -864,6 +872,8 @@ impl Drop for DeviceRef {
+ }
+ 
+ struct DeviceInner {
++    #[cfg(feature = "async-io")]
++    async_budget: RawSpinLock<Weak<crate::async_budget::Budget>>,
+     access: Arc<crate::access::AccessDomain>,
+     name: String,
+     io_metrics: Arc<super::io_stats::DeviceIoMetrics>,
+@@ -989,6 +999,57 @@ impl SubmissionAdmission {
+ }
+ 
+ impl DeviceRef {
++    #[cfg(feature = "async-io")]
++    pub(crate) fn attach_async_budget(&self, budget: &Arc<crate::async_budget::Budget>) {
++        *self.inner.async_budget.lock_irqsave() = Arc::downgrade(budget);
++        // Register then recheck: terminal notification either sees this budget
++        // or is observed here. Never wake while holding device or budget locks.
++        if !self.inner.accepting.load(Ordering::Acquire) {
++            budget.close();
++        }
++    }
++
++    #[cfg(feature = "async-io")]
++    pub(crate) fn check_async_batch_shape(&self, count: usize) -> BlockResult<()> {
++        let channel = self.inner.select_cpu_channel().ok_or(BlockError::Io)?;
++        if count > channel.channel.capacity() {
++            return Err(BlockError::InvalidRequest);
++        }
++        Ok(())
++    }
++
++    #[cfg(feature = "async-io")]
++    pub(crate) fn async_dma_charge(&self, bytes: usize) -> BlockResult<usize> {
++        let info = self.inner.selected_queue_info().ok_or(BlockError::Io)?;
++        if info.device.logical_block_size == 0
++            || info.limits.dma_length_alignment == 0
++            || bytes == 0
++            || !bytes.is_multiple_of(info.device.logical_block_size)
++            || !bytes.is_multiple_of(info.limits.dma_length_alignment)
++            || bytes / info.device.logical_block_size > info.limits.max_blocks_per_request as usize
++        {
++            return Err(BlockError::InvalidRequest);
++        }
++        let device = crate::os::dma_device(info.limits.dma).map_err(rdif_block::BlkError::from)?;
++        // KlibDma allocates ceil(size/page_size) pages. Translated or uncached
++        // alias backends need a separate physical/IOVA/bounce charge contract.
++        if device.info().domain() != dma_api::DmaDomainId::Direct
++            || device.info().coherency() != dma_api::DmaCoherency::Coherent
++        {
++            return Err(BlockError::Unsupported);
++        }
++        let layout =
++            core::alloc::Layout::from_size_align(bytes, info.limits.dma.constraints().align.max(1))
++                .map_err(|_| BlockError::InvalidRequest)?;
++        let charged = device
++            .contiguous_allocation_bytes(layout)
++            .ok_or(BlockError::Unsupported)?;
++        if charged < bytes {
++            return Err(BlockError::InvalidState);
++        }
++        Ok(charged)
++    }
++
+     /// Returns the authoritative ownership domain of this physical device.
+     pub(crate) fn access_domain(&self) -> &Arc<crate::access::AccessDomain> {
+         &self.inner.access
+@@ -1064,6 +1125,8 @@ impl DeviceRef {
+             flush_gate_waiters: TaskWaiters::new(),
+             data_drain_waiters: TaskWaiters::new(),
+             admission_async_waiters: AsyncWaiters::new(),
++            #[cfg(feature = "async-io")]
++            async_budget: RawSpinLock::new(Weak::new()),
+             #[cfg(test)]
+             admission_wait_hook: RawSpinLock::new(None),
+             state_notification: ops.notification(),
+@@ -1156,7 +1219,7 @@ impl DeviceRef {
+         block_count: u32,
+     ) -> Result<CompletedRequest, BlockError> {
+         let owner = self.axtest_access_owner(RequestOp::Read, lba, block_count)?;
+-        let request = self.axtest_data_request(RequestOp::Read, lba, block_count, None)?;
++        let request = self.prepare_data_request(RequestOp::Read, lba, block_count, None)?;
+         let subscription = self
+             .submit_owned_async_retained(request, Some(owner))
+             .await
+@@ -1183,7 +1246,7 @@ impl DeviceRef {
+         block_count: u32,
+     ) -> Result<CompletedRequest, BlockError> {
+         let owner = self.axtest_access_owner(RequestOp::Read, lba, block_count)?;
+-        let request = self.axtest_data_request(RequestOp::Read, lba, block_count, None)?;
++        let request = self.prepare_data_request(RequestOp::Read, lba, block_count, None)?;
+         let subscription = self
+             .submit_owned_retained(request, Some(owner))
+             .map_err(|error| BlockError::from(error.error))?;
+@@ -1211,7 +1274,7 @@ impl DeviceRef {
+         data: &[u8],
+     ) -> Result<CompletedRequest, BlockError> {
+         let owner = self.axtest_access_owner(RequestOp::Write, lba, block_count)?;
+-        let request = self.axtest_data_request(RequestOp::Write, lba, block_count, Some(data))?;
++        let request = self.prepare_data_request(RequestOp::Write, lba, block_count, Some(data))?;
+         let subscription = self
+             .submit_owned_async_retained(request, Some(owner))
+             .await
+@@ -1236,7 +1299,7 @@ impl DeviceRef {
+         data: &[u8],
+     ) -> Result<CompletedRequest, BlockError> {
+         let owner = self.axtest_access_owner(RequestOp::Write, lba, block_count)?;
+-        let request = self.axtest_data_request(RequestOp::Write, lba, block_count, Some(data))?;
++        let request = self.prepare_data_request(RequestOp::Write, lba, block_count, Some(data))?;
+         let subscription = self
+             .submit_owned_retained(request, Some(owner))
+             .map_err(|error| BlockError::from(error.error))?;
+@@ -1270,8 +1333,8 @@ impl DeviceRef {
+         self.access_domain().open(&descriptor, access)
+     }
+ 
+-    #[cfg(axtest)]
+-    fn axtest_data_request(
++    #[cfg(any(axtest, feature = "async-io"))]
++    pub(crate) fn prepare_data_request(
+         &self,
+         op: RequestOp,
+         lba: u64,
+@@ -1283,6 +1346,9 @@ impl DeviceRef {
+             .ok()
+             .and_then(|count| count.checked_mul(info.device.logical_block_size))
+             .ok_or(BlockError::InvalidRequest)?;
++        if block_count == 0 || block_count > info.limits.max_blocks_per_request {
++            return Err(BlockError::InvalidRequest);
++        }
+         let data = match op {
+             RequestOp::Read => {
+                 if source.is_some() {
+diff --git a/fs/ax-block/src/block/runtime/lifecycle/submission.rs b/fs/ax-block/src/block/runtime/lifecycle/submission.rs
+index 790f044..b7a4c33 100644
+--- a/fs/ax-block/src/block/runtime/lifecycle/submission.rs
++++ b/fs/ax-block/src/block/runtime/lifecycle/submission.rs
+@@ -1,13 +1,15 @@
+-use alloc::sync::Arc;
++use alloc::{collections::VecDeque, sync::Arc};
+ 
+-use rdif_block::{BlkError, OwnedRequest, RequestOp, SubmitError, validate_owned_request};
++use rdif_block::{
++    BatchSubmitError, BlkError, OwnedRequestBatch, RequestOp, validate_owned_request,
++};
++#[cfg(any(test, axtest))]
++use rdif_block::{OwnedRequest, SubmitError};
+ 
++#[cfg(any(test, axtest))]
++use super::super::completion::CompletionSubscription;
+ use super::{
+-    super::{
+-        channel::SendError,
+-        completion::{CompletionGroup, CompletionSubscription},
+-        hctx::request_is_nowait,
+-    },
++    super::{channel::SendError, completion::CompletionGroup, hctx::request_is_nowait},
+     DeviceInner, DevicePhase, DeviceRef, Submission,
+ };
+ 
+@@ -117,20 +119,6 @@ impl DeviceInner {
+ }
+ 
+ impl DeviceRef {
+-    /// Asynchronously admits and enqueues one DMA-owning request.
+-    ///
+-    /// The CPU submission channel and queue information are selected and
+-    /// validated on the first poll. Subsequent polls retain that channel even
+-    /// if the task resumes on another CPU. This future may only be polled or
+-    /// dropped from task context or another context where deferred work is
+-    /// allowed. A request without `NOWAIT` may remain pending even when the
+-    /// current runtime context cannot block. `NOWAIT` applies only to admission
+-    /// and enqueue; its completion may still need to wait for hardware.
+-    ///
+-    /// Dropping this future before enqueue rolls back its admission. After a
+-    /// successful enqueue, dropping the returned completion receiver does not
+-    /// cancel the I/O. Every error returns the original request through
+-    /// [`SubmitError`].
+     #[cfg(test)]
+     pub(crate) async fn submit_owned_async(
+         &self,
+@@ -139,120 +127,180 @@ impl DeviceRef {
+         self.submit_owned_async_retained(request, None).await
+     }
+ 
++    /// Keeps the existing single-request test entry on the batch protocol.
++    #[cfg(any(test, axtest))]
+     pub(super) async fn submit_owned_async_retained(
+         &self,
+         request: OwnedRequest,
+         owner: Option<Arc<crate::access::AccessOwner>>,
+     ) -> Result<CompletionSubscription, SubmitError> {
+-        if !self
+-            .inner
+-            .accepting
+-            .load(core::sync::atomic::Ordering::Acquire)
++        match self
++            .submit_batch_owned_async_retained(OwnedRequestBatch::from_iter([request]), owner)
++            .await
+         {
+-            return Err(SubmitError::new(BlkError::Io, request));
++            Ok(group) => Ok(group.into_single().expect("one request has one receiver")),
++            Err(error) => {
++                let reason = error.error;
++                let request = error
++                    .into_batch()
++                    .into_iter()
++                    .next()
++                    .expect("one rejected request is returned");
++                Err(SubmitError::new(reason, request))
++            }
++        }
++    }
++
++    /// Admits a whole software batch without blocking the executor thread.
++    ///
++    /// One channel/queue snapshot is retained across suspension and migration.
++    /// Flush is legal only as a single-member batch. Hardware may accept parts
++    /// later; this atomicity covers only the software channel append.
++    /// Before enqueue, cancellation rolls back admission and drops the original
++    /// requests. After enqueue, receiver cancellation leaves runtime ownership
++    /// intact until terminal completion. No notification runs under a queue lock.
++    #[cfg(any(test, axtest))]
++    pub(crate) async fn submit_batch_owned_async_retained(
++        &self,
++        requests: OwnedRequestBatch,
++        owner: Option<Arc<crate::access::AccessOwner>>,
++    ) -> Result<CompletionGroup, BatchSubmitError> {
++        self.submit_batch_owned_async_budgeted(requests, owner, None)
++            .await
++    }
++
++    pub(crate) async fn submit_batch_owned_async_budgeted(
++        &self,
++        requests: OwnedRequestBatch,
++        owner: Option<Arc<crate::access::AccessOwner>>,
++        resources: Option<Arc<dyn dma_api::DmaRetention>>,
++    ) -> Result<CompletionGroup, BatchSubmitError> {
++        use core::sync::atomic::Ordering;
++
++        if !self.inner.accepting.load(Ordering::Acquire) {
++            return Err(BatchSubmitError::new(BlkError::Io, requests));
++        }
++        let count = requests.len();
++        if count == 0 {
++            return Err(BatchSubmitError::new(BlkError::InvalidRequest, requests));
+         }
+         let Some(cpu_channel) = self.inner.select_cpu_channel() else {
+-            return Err(SubmitError::new(BlkError::Io, request));
++            return Err(BatchSubmitError::new(BlkError::Io, requests));
+         };
++        if count > cpu_channel.channel.capacity() {
++            return Err(BatchSubmitError::new(BlkError::InvalidRequest, requests));
++        }
+         let info = self.inner.effective_queue_info(&cpu_channel);
+-        if let Err(error) = validate_owned_request(info, &request) {
+-            return Err(SubmitError::new(error, request));
++        let validation_error = requests
++            .iter()
++            .find_map(|request| validate_owned_request(info, request).err());
++        if let Some(error) = validation_error {
++            return Err(BatchSubmitError::new(error, requests));
+         }
+-
+-        let (group, mut senders) = match CompletionGroup::pairs(1) {
++        let flush_count = requests
++            .iter()
++            .filter(|request| request.op == RequestOp::Flush)
++            .count();
++        if flush_count != 0 && (flush_count != 1 || count != 1) {
++            return Err(BatchSubmitError::new(BlkError::InvalidRequest, requests));
++        }
++        let op = if flush_count == 1 {
++            RequestOp::Flush
++        } else {
++            RequestOp::Read
++        };
++        let nowait = requests.iter().any(request_is_nowait);
++        let (group, mut senders) = match CompletionGroup::pairs(count) {
+             Ok(pair) => pair,
+-            Err(error) => return Err(SubmitError::new(error, request)),
++            Err(error) => return Err(BatchSubmitError::new(error, requests)),
+         };
+-        if let Some(owner) = owner {
+-            let guard = if request.op == RequestOp::Flush {
+-                owner.request_flush()
+-            } else {
+-                request
+-                    .lba
+-                    .checked_add(u64::from(request.block_count))
+-                    .ok_or(crate::BlockError::InvalidRequest)
+-                    .and_then(|end_lba| {
+-                        owner.request(
+-                            crate::BlockRegion {
+-                                start_lba: request.lba,
+-                                end_lba,
+-                            },
+-                            request.op != RequestOp::Read,
+-                        )
+-                    })
+-            };
+-            match guard {
+-                Ok(guard) => group.retain_single_owner(guard),
+-                Err(error) => return Err(SubmitError::new(super::ownership_error(error), request)),
+-            }
++        if let Some(resources) = resources {
++            group.retain_resources(&resources);
++        }
++        if let Some(owner) = owner
++            && let Err(error) = group.retain_owner(&owner, &requests)
++        {
++            return Err(BatchSubmitError::new(
++                super::ownership_error(error),
++                requests,
++            ));
++        }
++        let mut submissions = VecDeque::new();
++        if submissions.try_reserve_exact(count).is_err() {
++            return Err(BatchSubmitError::new(BlkError::NoMemory, requests));
+         }
+ 
+-        let nowait = request_is_nowait(&request);
+-        let op = request.op;
+         let permit = if op == RequestOp::Flush {
+             self.inner.acquire_flush_async(nowait).await
+         } else {
+-            self.inner.acquire_data_async(op, 1, nowait).await
++            self.inner.acquire_data_async(op, count, nowait).await
+         };
+         let permit = match permit {
+             Ok(permit) => permit,
+-            Err(error) => return Err(SubmitError::new(error, request)),
++            Err(error) => return Err(BatchSubmitError::new(error, requests)),
+         };
+-
+-        let mut completion = senders
+-            .pop_front()
+-            .expect("single-request completion group has one sender");
+-        completion.account(super::super::io_stats::RequestAccounting::new(
+-            Arc::clone(&self.inner.io_metrics),
+-            request.op,
+-            super::sectors_for_blocks(info.device.logical_block_size, request.block_count),
+-        ));
+-        let mut submission = Some(Submission {
+-            request,
+-            completion,
+-        });
+-
++        for request in requests {
++            let mut completion = senders.pop_front().expect("one sender per request");
++            completion.account(super::super::io_stats::RequestAccounting::new(
++                Arc::clone(&self.inner.io_metrics),
++                request.op,
++                super::sectors_for_blocks(info.device.logical_block_size, request.block_count),
++            ));
++            submissions.push_back(Submission {
++                request,
++                completion,
++            });
++        }
+         if nowait {
+-            let item = submission
+-                .take()
+-                .expect("NOWAIT submission is attempted exactly once");
+-            return match cpu_channel.channel.try_enqueue_no_notify_nowait(item) {
++            return match cpu_channel
++                .channel
++                .try_enqueue_many_no_notify(submissions, true)
++            {
+                 Ok(available) => {
+                     permit.commit_enqueued();
+                     cpu_channel.channel.notify_enqueued(available);
+-                    Ok(group
+-                        .into_single()
+-                        .expect("single-request submission returns one completion"))
++                    Ok(group)
++                }
++                Err(SendError::Full(returned) | SendError::Closed(returned)) => {
++                    let requests = returned
++                        .into_iter()
++                        .map(|submission| submission.request)
++                        .collect();
++                    Err(BatchSubmitError::new(
++                        self.inner.closed_submission_error(),
++                        requests,
++                    ))
+                 }
+-                Err(SendError::Full(item) | SendError::Closed(item)) => Err(SubmitError::new(
+-                    self.inner.closed_submission_error(),
+-                    item.request,
+-                )),
+             };
+         }
+-
+         loop {
++            // Register before inspecting space: a concurrent dequeue cannot
++            // disappear between the failed attempt and the pending return.
+             let listener = cpu_channel.channel.listen_for_space();
+-            let item = submission
+-                .take()
+-                .expect("submission remains owned between channel attempts");
+-            match cpu_channel.channel.try_enqueue_no_notify(item) {
++            match cpu_channel
++                .channel
++                .try_enqueue_many_no_notify(submissions, false)
++            {
+                 Ok(available) => {
+                     permit.commit_enqueued();
+                     cpu_channel.channel.notify_enqueued(available);
+-                    return Ok(group
+-                        .into_single()
+-                        .expect("single-request submission returns one completion"));
++                    return Ok(group);
+                 }
+-                Err(SendError::Full(item)) => {
+-                    submission = Some(item);
++                Err(SendError::Full(returned)) => {
++                    submissions = returned;
+                     #[cfg(test)]
+                     cpu_channel.channel.run_space_wait_hook();
+                     listener.await;
+                 }
+-                Err(SendError::Closed(item)) => {
+-                    let error = self.inner.closed_submission_error();
+-                    return Err(SubmitError::new(error, item.request));
++                Err(SendError::Closed(returned)) => {
++                    let requests = returned
++                        .into_iter()
++                        .map(|submission| submission.request)
++                        .collect();
++                    return Err(BatchSubmitError::new(
++                        self.inner.closed_submission_error(),
++                        requests,
++                    ));
+                 }
+             }
+         }
+diff --git a/fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs b/fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
+index 6bf31e2..0b148e5 100644
+--- a/fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
++++ b/fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs
+@@ -209,6 +209,95 @@ fn fill_channel_with_flush(channel: &BoundedChannel<Submission>) {
+     ));
+ }
+ 
++#[test]
++fn async_batch_admission_is_atomic_cancellation_safe_and_wakes_for_enough_space() {
++    crate::os::task::install_test_runtime_ops();
++    install_dma_op(&TEST_DMA_OP);
++    let handle = async_submission_handle();
++    let original = handle.inner.cpu_channels.lock_irqsave()[0].clone();
++    // A detached channel makes capacity transitions deterministic; the real
++    // Hctx is not allowed to consume this component-test fixture.
++    let channel = Arc::new(
++        BoundedChannel::with_item_notification(3, runtime_ops().unwrap().notification()).unwrap(),
++    );
++    for _ in 0..2 {
++        assert!(
++            channel
++                .try_enqueue_no_notify(submission(flush_request(RequestFlags::NONE)))
++                .is_ok()
++        );
++    }
++    handle.inner.cpu_channels.lock_irqsave()[0] = CpuSubmissionChannel {
++        hctx: Arc::clone(&original.hctx),
++        channel: channel.clone(),
++    };
++    let make_batch = || {
++        OwnedRequestBatch::from_iter([
++            read_request(1, test_queue_info()),
++            read_request(2, test_queue_info()),
++        ])
++    };
++    let mut cancelled = Box::pin(handle.submit_batch_owned_async_retained(make_batch(), None));
++    assert!(matches!(poll_once(cancelled.as_mut()), Poll::Pending));
++    assert_eq!(
++        channel.queued_len(),
++        2,
++        "insufficient space must not accept a prefix"
++    );
++    assert_eq!(handle.inner.lifecycle_gate.lock_irqsave().active_data, 2);
++    drop(cancelled);
++    assert_eq!(handle.inner.lifecycle_gate.lock_irqsave().active_data, 0);
++    assert_eq!(handle.io_stats().inflight, 0);
++
++    let counter = Arc::new(WakeCounter::default());
++    let waker = Waker::from(counter.clone());
++    let mut pending = Box::pin(handle.submit_batch_owned_async_retained(make_batch(), None));
++    assert!(matches!(
++        poll_with_waker(pending.as_mut(), &waker),
++        Poll::Pending
++    ));
++    drop(channel.try_recv().unwrap());
++    assert_eq!(counter.count(), 1);
++    let group = match poll_with_waker(pending.as_mut(), &waker) {
++        Poll::Ready(Ok(group)) => group,
++        _ => panic!("a whole batch must enter once enough space is released"),
++    };
++    drop(pending);
++    assert_eq!(group.len(), 2);
++    assert_eq!(channel.queued_len(), 3);
++    drop(channel.try_recv().unwrap()); // the remaining unadmitted fixture item
++    for id in [21, 22] {
++        let accepted = channel.try_recv().unwrap();
++        handle.inner.request_completed(accepted.request.op);
++        accepted.completion.complete(CompletedRequest::new(
++            RequestId::new(id),
++            Ok(()),
++            crate::block::runtime::dma::complete_without_submit(accepted.request.data),
++        ));
++    }
++    let mut completed = core::pin::pin!(group.recv_async());
++    let Poll::Ready(Ok(results)) = poll_once(completed.as_mut()) else {
++        panic!("all accepted members must be drainable");
++    };
++    assert_eq!(
++        results.iter().map(|result| result.id).collect::<Vec<_>>(),
++        [RequestId::new(21), RequestId::new(22)]
++    );
++    assert_eq!(handle.inner.lifecycle_gate.lock_irqsave().active_data, 0);
++    assert_eq!(handle.io_stats().inflight, 0);
++
++    let too_large =
++        OwnedRequestBatch::from_iter((0..4).map(|lba| read_request(lba, test_queue_info())));
++    let mut rejected = core::pin::pin!(handle.submit_batch_owned_async_retained(too_large, None));
++    let Poll::Ready(Err(error)) = poll_once(rejected.as_mut()) else {
++        panic!("a batch larger than channel capacity must fail immediately");
++    };
++    assert_eq!(error.error, BlkError::InvalidRequest);
++    assert_eq!(error.into_batch().len(), 4);
++    assert_eq!(channel.queued_len(), 0);
++    let _ = handle.shutdown();
++}
++
+ #[test]
+ fn async_submit_returns_owned_request_when_no_cpu_channel_is_available() {
+     crate::os::task::install_test_runtime_ops();
+@@ -1119,7 +1208,24 @@ fn dropping_async_completion_receiver_keeps_enqueued_submission() {
+         channel: Arc::clone(&replacement),
+     };
+ 
+-    let mut future = Box::pin(handle.submit_owned_async(flush_request(RequestFlags::NONE)));
++    let budget = crate::async_budget::Budget::new(crate::async_budget::QuotaConfig {
++        dma_bytes: 4096,
++        requests: 1,
++        waiters: 2,
++    })
++    .unwrap();
++    let producer = budget.producer(4).unwrap();
++    let mut reserve = Box::pin(producer.reserve(0, 1));
++    let lease = match poll_once(reserve.as_mut()) {
++        Poll::Ready(Ok(lease)) => lease,
++        _ => panic!("control quota must be ready"),
++    };
++    drop(reserve);
++    let mut future = Box::pin(handle.submit_batch_owned_async_budgeted(
++        rdif_block::OwnedRequestBatch::from_iter([flush_request(RequestFlags::NONE)]),
++        None,
++        Some(lease),
++    ));
+     let subscription = match poll_once(future.as_mut()) {
+         Poll::Ready(Ok(subscription)) => subscription,
+         Poll::Ready(Err(error)) => panic!("flush submission failed: {:?}", error.error),
+@@ -1132,6 +1238,22 @@ fn dropping_async_completion_receiver_keeps_enqueued_submission() {
+     assert!(handle.inner.lifecycle_gate.lock_irqsave().flush_active);
+ 
+     drop(future);
++    assert_eq!(
++        budget.snapshot().requests,
++        1,
++        "canceled flush still owns its control quota"
++    );
++    let accepted = replacement.try_recv().unwrap();
++    handle.inner.request_completed(accepted.request.op);
++    accepted
++        .completion
++        .complete(rdif_block::CompletedRequest::new(
++            rdif_block::RequestId::new(77),
++            Ok(()),
++            None,
++        ));
++    assert_eq!(budget.snapshot().requests, 0);
++    assert!(!handle.inner.lifecycle_gate.lock_irqsave().flush_active);
+     let _ = handle.shutdown();
+ }
+ 
+diff --git a/fs/ax-block/src/block/runtime/waiters.rs b/fs/ax-block/src/block/runtime/waiters.rs
+index 9309576..c638bb2 100644
+--- a/fs/ax-block/src/block/runtime/waiters.rs
++++ b/fs/ax-block/src/block/runtime/waiters.rs
+@@ -2,7 +2,7 @@
+ use alloc::boxed::Box;
+ use alloc::{sync::Arc, vec::Vec};
+ use core::sync::atomic::Ordering;
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ use core::{
+     future::Future,
+     pin::Pin,
+@@ -32,7 +32,7 @@ pub(super) struct AsyncWaiters {
+ }
+ 
+ /// One one-shot asynchronous wait registration.
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ pub(super) struct AsyncWaiter {
+     inner: Arc<AsyncWaiterInner>,
+     state: Arc<AsyncWaiterState>,
+@@ -47,7 +47,7 @@ impl AsyncWaiters {
+         }
+     }
+ 
+-    #[cfg(any(test, axtest))]
++    #[cfg(any(test, axtest, feature = "async-io"))]
+     pub(super) fn listen(&self) -> AsyncWaiter {
+         let state = Arc::new(AsyncWaiterState {
+             notified: core::sync::atomic::AtomicBool::new(false),
+@@ -69,7 +69,7 @@ impl AsyncWaiters {
+     }
+ }
+ 
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ impl AsyncWaiter {
+     fn remove(&self) {
+         let mut waiters = self.inner.waiters.lock_irqsave();
+@@ -82,7 +82,7 @@ impl AsyncWaiter {
+     }
+ }
+ 
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ impl Future for AsyncWaiter {
+     type Output = ();
+ 
+@@ -98,7 +98,7 @@ impl Future for AsyncWaiter {
+     }
+ }
+ 
+-#[cfg(any(test, axtest))]
++#[cfg(any(test, axtest, feature = "async-io"))]
+ impl Drop for AsyncWaiter {
+     fn drop(&mut self) {
+         self.remove();
+diff --git a/fs/ax-block/src/lib.rs b/fs/ax-block/src/lib.rs
+index e11eee2..35b2c29 100644
+--- a/fs/ax-block/src/lib.rs
++++ b/fs/ax-block/src/lib.rs
+@@ -6,6 +6,10 @@ extern crate ax_runtime;
+ #[macro_use]
+ extern crate log;
+ pub mod access;
++#[cfg(any(test, feature = "async-io"))]
++mod async_budget;
++#[cfg(feature = "async-io")]
++pub mod async_io;
+ pub mod block;
+ mod error;
+ pub mod os;
+diff --git a/memory/dma-api/Cargo.toml b/memory/dma-api/Cargo.toml
+index 48c874e..f378d08 100644
+--- a/memory/dma-api/Cargo.toml
++++ b/memory/dma-api/Cargo.toml
+@@ -25,6 +25,9 @@ thiserror.workspace = true
+ [dev-dependencies]
+ ax-sync = { path = "../../os/arceos/modules/axsync", features = ["host-test"] }
+ 
++[target.'cfg(not(target_os = "none"))'.dev-dependencies]
++ax-runtime = { path = "../../os/arceos/modules/axruntime", features = ["host-test"] }
++
+ [target.'cfg(target_arch = "aarch64")'.dependencies]
+ aarch64-cpu-ext = "0.1"
+ 
+diff --git a/memory/dma-api/src/array.rs b/memory/dma-api/src/array.rs
+index 61b2c58..ea21f8b 100644
+--- a/memory/dma-api/src/array.rs
++++ b/memory/dma-api/src/array.rs
+@@ -108,6 +108,14 @@ unsafe impl<T: DmaPod + Send> Send for ContiguousArray<T> {}
+ unsafe impl<T: DmaPod + Sync> Sync for ContiguousArray<T> {}
+ 
+ impl<T: DmaPod> ContiguousArray<T> {
++    pub(crate) fn retain(&mut self, retention: alloc::sync::Arc<dyn crate::DmaRetention>) {
++        self.data.retain(retention);
++    }
++
++    pub(crate) fn mark_quarantined(&self) {
++        self.data.mark_quarantined();
++    }
++
+     pub(crate) fn new_zero_with_align(
+         os: &DeviceDma,
+         len: usize,
+diff --git a/memory/dma-api/src/common.rs b/memory/dma-api/src/common.rs
+index 579db9f..2edd4fa 100644
+--- a/memory/dma-api/src/common.rs
++++ b/memory/dma-api/src/common.rs
+@@ -1,3 +1,4 @@
++use alloc::sync::Arc;
+ use core::alloc::Layout;
+ 
+ use crate::{DeviceDma, DmaAllocHandle, DmaDirection, DmaError};
+@@ -12,6 +13,7 @@ pub(crate) struct DmaAllocation {
+     handle: Option<DmaAllocHandle>,
+     pub device: DeviceDma,
+     pub kind: AllocationKind,
++    retention: Option<Arc<dyn crate::DmaRetention>>,
+ }
+ 
+ unsafe impl Send for DmaAllocation {}
+@@ -27,6 +29,7 @@ impl DmaAllocation {
+             handle: Some(handle),
+             device: os.clone(),
+             kind: AllocationKind::Coherent,
++            retention: None,
+         })
+     }
+ 
+@@ -44,6 +47,7 @@ impl DmaAllocation {
+             handle: Some(handle),
+             device: os.clone(),
+             kind: AllocationKind::Contiguous { direction },
++            retention: None,
+         })
+     }
+ 
+@@ -53,6 +57,17 @@ impl DmaAllocation {
+             .expect("live DMA allocation must retain its handle")
+     }
+ 
++    pub(crate) fn retain(&mut self, retention: Arc<dyn crate::DmaRetention>) {
++        assert!(self.retention.is_none(), "DMA retention is attached once");
++        self.retention = Some(retention);
++    }
++
++    pub(crate) fn mark_quarantined(&self) {
++        if let Some(retention) = &self.retention {
++            retention.quarantined();
++        }
++    }
++
+     pub fn as_mut_slice(&mut self) -> &mut [u8] {
+         let handle = self.handle();
+         unsafe { core::slice::from_raw_parts_mut(handle.as_ptr().as_ptr(), handle.size()) }
+@@ -80,12 +95,21 @@ impl DmaAllocation {
+             return Ok(());
+         }
+ 
+-        unsafe {
++        let result = unsafe {
+             match self.kind {
+                 AllocationKind::Coherent => self.device.dealloc_coherent(handle),
+                 AllocationKind::Contiguous { .. } => self.device.dealloc_contiguous(handle),
+             }
++        };
++        if result.is_err() {
++            self.mark_quarantined();
++            // The backend consumed the handle but retained its storage.
++            // Retain the accounting for exactly the same quarantine.
++            if let Some(retention) = self.retention.take() {
++                core::mem::forget(retention);
++            }
+         }
++        result
+     }
+ }
+ 
+diff --git a/memory/dma-api/src/lib.rs b/memory/dma-api/src/lib.rs
+index 518b9f8..a0bfe54 100644
+--- a/memory/dma-api/src/lib.rs
++++ b/memory/dma-api/src/lib.rs
+@@ -2,6 +2,10 @@
+ #![doc = include_str!("../README.md")]
+ 
+ extern crate alloc;
++// The existing synchronization interfaces need their real host-test provider
++// when this component is tested independently of an OS integration binary.
++#[cfg(all(test, not(target_os = "none")))]
++extern crate ax_runtime;
+ 
+ use alloc::sync::Arc;
+ use core::{num::NonZeroUsize, ptr::NonNull};
+@@ -85,6 +89,14 @@ impl DeviceDma {
+         self.op().page_size()
+     }
+ 
++    /// Queries the backend's physical payload reservation before allocation.
++    /// Unknown backends report `None` rather than guessing from logical bytes.
++    pub fn contiguous_allocation_bytes(&self, layout: core::alloc::Layout) -> Option<usize> {
++        let mut constraints = self.info.constraints();
++        constraints.align = constraints.align.max(layout.align());
++        self.op().contiguous_allocation_bytes(constraints, layout)
++    }
++
+     pub(crate) unsafe fn alloc_contiguous(
+         &self,
+         layout: core::alloc::Layout,
+diff --git a/memory/dma-api/src/op/mod.rs b/memory/dma-api/src/op/mod.rs
+index 00192fe..a2fd3ca 100644
+--- a/memory/dma-api/src/op/mod.rs
++++ b/memory/dma-api/src/op/mod.rs
+@@ -19,6 +19,20 @@ cfg_if::cfg_if! {
+ pub trait DmaOp: Sync + Send + 'static {
+     fn page_size(&self) -> usize;
+ 
++    /// Upper bound on physical payload storage reserved by one contiguous
++    /// allocation, including page rounding and any backend-owned bounce pages.
++    /// `None` means this backend has no accounting contract. This query must
++    /// allocate nothing and must match `try_alloc_contiguous` for the same
++    /// constraints/layout. Internal fixed queues and translation tables are
++    /// outside this payload accounting contract.
++    fn contiguous_allocation_bytes(
++        &self,
++        _constraints: DmaConstraints,
++        _layout: core::alloc::Layout,
++    ) -> Option<usize> {
++        None
++    }
++
+     /// Identity of the device address space implemented by this backend.
+     ///
+     /// Translated backends must override this method. It is checked when a
+diff --git a/memory/dma-api/src/owned.rs b/memory/dma-api/src/owned.rs
+index e8d8c9f..7e1133c 100644
+--- a/memory/dma-api/src/owned.rs
++++ b/memory/dma-api/src/owned.rs
+@@ -1,5 +1,15 @@
++use alloc::sync::Arc;
+ use core::{mem::ManuallyDrop, num::NonZeroUsize, ptr::NonNull};
+ 
++/// Allocation-scoped resource accounting retained through every ownership phase.
++///
++/// Callbacks must be idempotent, nonblocking and allocation-free. They run from
++/// the buffer owner's retirement context, never permit hardware memory reuse,
++/// and must not panic. Quarantine keeps this object alive with the backing.
++pub trait DmaRetention: Send + Sync {
++    fn quarantined(&self);
++}
++
+ use crate::{
+     ContiguousArray, DeviceDma, DmaAddr, DmaCoherency, DmaDirection, DmaDomainId, DmaError,
+ };
+@@ -25,6 +35,12 @@ pub struct CpuDmaBuffer {
+ }
+ 
+ impl CpuDmaBuffer {
++    /// Attaches one allocation-scoped lease before hardware ownership begins.
++    /// The lease survives conversion back to CPU ownership as well.
++    pub fn retain(&mut self, retention: Arc<dyn DmaRetention>) {
++        self.backing.retain(retention);
++    }
++
+     pub fn new_zero(
+         device: &DeviceDma,
+         len: NonZeroUsize,
+@@ -111,6 +127,11 @@ pub struct PreparedDma {
+ }
+ 
+ impl PreparedDma {
++    /// Attaches one lease before this backing is submitted to hardware.
++    pub fn retain(&mut self, retention: Arc<dyn DmaRetention>) {
++        self.buffer.retain(retention);
++    }
++
+     pub fn len(&self) -> NonZeroUsize {
+         self.buffer.len()
+     }
+@@ -172,6 +193,7 @@ impl PreparedDma {
+     pub unsafe fn into_in_flight(self) -> InFlightDma {
+         InFlightDma {
+             prepared: ManuallyDrop::new(self),
++            retired: false,
+         }
+     }
+ }
+@@ -183,6 +205,7 @@ impl PreparedDma {
+ /// still be accessing it.
+ pub struct InFlightDma {
+     prepared: ManuallyDrop<PreparedDma>,
++    retired: bool,
+ }
+ 
+ impl InFlightDma {
+@@ -219,6 +242,8 @@ impl InFlightDma {
+     /// The caller must have stopped DMA bus-master access and any command/data
+     /// engine that can touch this exact in-flight backing.
+     pub unsafe fn complete_after_quiesce(mut self) -> CompletedDma {
++        self.retired = true;
++        // SAFETY: self still owns the initialized field; retirement disarms Drop.
+         let prepared = unsafe { ManuallyDrop::take(&mut self.prepared) };
+         if matches!(
+             prepared.buffer.direction(),
+@@ -235,6 +260,9 @@ impl InFlightDma {
+     }
+ 
+     pub fn quarantine(mut self) -> QuarantinedDma {
++        self.prepared.buffer.backing.mark_quarantined();
++        self.retired = true;
++        // SAFETY: transfer once into another intentionally retained owner.
+         let prepared = unsafe { ManuallyDrop::take(&mut self.prepared) };
+         QuarantinedDma {
+             prepared: ManuallyDrop::new(prepared),
+@@ -242,6 +270,16 @@ impl InFlightDma {
+     }
+ }
+ 
++impl Drop for InFlightDma {
++    fn drop(&mut self) {
++        if !self.retired {
++            // ManuallyDrop retains the initialized backing when quiescence is
++            // unknown. Never inspect it after a retiring method has taken it.
++            self.prepared.buffer.backing.mark_quarantined();
++        }
++    }
++}
++
+ /// DMA backing completed by hardware and visible to CPU again.
+ pub struct CompletedDma {
+     buffer: CpuDmaBuffer,
+@@ -284,3 +322,167 @@ impl QuarantinedDma {
+         self.prepared.domain_id()
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use core::{
++        alloc::Layout,
++        sync::atomic::{AtomicBool, AtomicUsize, Ordering},
++    };
++
++    use super::*;
++    use crate::{DmaAllocHandle, DmaConstraints, DmaDeviceInfo, DmaMapHandle, DmaOp};
++
++    #[derive(Default)]
++    struct Events {
++        released: AtomicUsize,
++        lease_drops: AtomicUsize,
++        quarantines: AtomicUsize,
++    }
++    struct Backend {
++        events: Arc<Events>,
++        fail_release: bool,
++    }
++    impl DmaOp for Backend {
++        fn page_size(&self) -> usize {
++            4096
++        }
++        unsafe fn alloc_contiguous(
++            &self,
++            _: DmaConstraints,
++            layout: Layout,
++        ) -> Option<DmaAllocHandle> {
++            // SAFETY: the test transfers the matching live allocation/layout
++            // into a handle; only this backend's release path deallocates it.
++            let ptr = NonNull::new(unsafe { std::alloc::alloc_zeroed(layout) })?;
++            Some(unsafe { DmaAllocHandle::new(ptr, ptr, (ptr.as_ptr() as u64).into(), layout) })
++        }
++        unsafe fn dealloc_contiguous(&self, handle: DmaAllocHandle) {
++            // SAFETY: paired with this backend's allocation, after quiescence.
++            unsafe {
++                std::alloc::dealloc(handle.as_ptr().as_ptr(), handle.layout());
++            }
++            self.events.released.fetch_add(1, Ordering::Relaxed);
++        }
++        unsafe fn try_dealloc_contiguous(&self, handle: DmaAllocHandle) -> Result<(), DmaError> {
++            if self.fail_release {
++                Err(DmaError::UnmapFailed)
++            } else {
++                unsafe { self.dealloc_contiguous(handle) };
++                Ok(())
++            }
++        }
++        unsafe fn alloc_coherent(&self, c: DmaConstraints, l: Layout) -> Option<DmaAllocHandle> {
++            unsafe { self.alloc_contiguous(c, l) }
++        }
++        unsafe fn dealloc_coherent(&self, h: DmaAllocHandle) -> Result<(), DmaError> {
++            unsafe { self.try_dealloc_contiguous(h) }
++        }
++        unsafe fn map_streaming(
++            &self,
++            _: DmaConstraints,
++            _: NonNull<u8>,
++            _: NonZeroUsize,
++            _: DmaDirection,
++        ) -> Result<DmaMapHandle, DmaError> {
++            Err(DmaError::MappingFailed)
++        }
++        unsafe fn unmap_streaming(&self, _: DmaMapHandle) {
++            unreachable!("test never maps streaming buffers");
++        }
++    }
++    struct Lease {
++        events: Arc<Events>,
++        marked: AtomicBool,
++    }
++    impl DmaRetention for Lease {
++        fn quarantined(&self) {
++            if !self.marked.swap(true, Ordering::Relaxed) {
++                self.events.quarantines.fetch_add(1, Ordering::Relaxed);
++            }
++        }
++    }
++    impl Drop for Lease {
++        fn drop(&mut self) {
++            assert!(
++                self.events.released.load(Ordering::Relaxed) > 0,
++                "free backing before quota"
++            );
++            self.events.lease_drops.fetch_add(1, Ordering::Relaxed);
++        }
++    }
++    fn buffer(events: &Arc<Events>, fail_release: bool) -> CpuDmaBuffer {
++        let device = DeviceDma::new_shared(
++            DmaDeviceInfo::new(
++                DmaDomainId::Direct,
++                DmaCoherency::Coherent,
++                DmaConstraints::new(u64::MAX),
++            ),
++            Arc::new(Backend {
++                events: events.clone(),
++                fail_release,
++            }),
++        )
++        .unwrap();
++        assert_eq!(
++            device.contiguous_allocation_bytes(Layout::from_size_align(512, 4096).unwrap()),
++            None,
++            "unknown backends must not silently claim a physical charge"
++        );
++        let mut buffer = CpuDmaBuffer::new_zero(
++            &device,
++            NonZeroUsize::new(4096).unwrap(),
++            4096,
++            DmaDirection::FromDevice,
++        )
++        .unwrap();
++        buffer.retain(Arc::new(Lease {
++            events: events.clone(),
++            marked: AtomicBool::new(false),
++        }));
++        buffer
++    }
++
++    #[test]
++    fn retained_dma_follows_cpu_prepared_inflight_completed_and_failed_release() {
++        let events = Arc::new(Events::default());
++        let prepared = buffer(&events, false).prepare_for_device();
++        // SAFETY: the mock has no DMA engine; ownership transfer and terminal
++        // quiescence are controlled here without concurrent device access.
++        let inflight = unsafe { prepared.into_in_flight() };
++        let completed = unsafe { inflight.complete_after_quiesce() };
++        let cpu = completed.into_cpu_buffer();
++        assert_eq!(events.lease_drops.load(Ordering::Relaxed), 0);
++        drop(cpu);
++        assert_eq!(events.released.load(Ordering::Relaxed), 1);
++        assert_eq!(events.lease_drops.load(Ordering::Relaxed), 1);
++        assert_eq!(events.quarantines.load(Ordering::Relaxed), 0);
++        // Rejection before submission also releases storage before accounting.
++        drop(
++            buffer(&events, false)
++                .prepare_for_device()
++                .complete_without_device(),
++        );
++        assert_eq!(events.lease_drops.load(Ordering::Relaxed), 2);
++        // Unknown quiescence, explicit quarantine, and backend-release failure
++        // must retain both memory and accounting. A few pages intentionally
++        // remain isolated until this test process exits.
++        for mode in 0..3 {
++            let isolated = Arc::new(Events::default());
++            let prepared = buffer(&isolated, mode == 2).prepare_for_device();
++            if mode == 2 {
++                drop(prepared);
++            } else {
++                let inflight = unsafe { prepared.into_in_flight() };
++                if mode == 0 {
++                    drop(inflight);
++                } else {
++                    let _quarantined = inflight.quarantine();
++                }
++            }
++            assert_eq!(isolated.released.load(Ordering::Relaxed), 0);
++            assert_eq!(isolated.lease_drops.load(Ordering::Relaxed), 0);
++            assert_eq!(isolated.quarantines.load(Ordering::Relaxed), 1);
++        }
++    }
++}
+diff --git a/memory/dma-api/tests/std.rs b/memory/dma-api/tests/std.rs
+index 5eed218..aa2e139 100644
+--- a/memory/dma-api/tests/std.rs
++++ b/memory/dma-api/tests/std.rs
+@@ -1,3 +1,5 @@
++extern crate ax_runtime;
++
+ extern crate alloc;
+ 
+ use alloc::{
+diff --git a/memory/dma-api/tests/test.rs b/memory/dma-api/tests/test.rs
+index a2ab5b5..c7716e4 100644
+--- a/memory/dma-api/tests/test.rs
++++ b/memory/dma-api/tests/test.rs
+@@ -1,5 +1,7 @@
+ #![cfg(all(test, any(unix, windows)))]
+ 
++extern crate ax_runtime;
++
+ mod test_helpers;
+ 
+ use dma_api::*;
+diff --git a/scripts/test/std_crates.csv b/scripts/test/std_crates.csv
+index c18c225..7bed966 100644
+--- a/scripts/test/std_crates.csv
++++ b/scripts/test/std_crates.csv
+@@ -11,6 +11,7 @@ irq-framework
+ rdif-base
+ rdrive
+ mmio-api
++dma-api
+ axbacktrace
+ buddy-slab-allocator
+ ax-driver

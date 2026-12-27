@@ -1,0 +1,10 @@
+{
+  "source": "/root/os-env/tgoskits-s6-source-20261210T003852.916195Z",
+  "target": "/root/os-env/tgoskits-s6-target-20261210T003852.916195Z",
+  "target_initially_absent": true,
+  "cargo_download_cache_reused": true,
+  "sdk_reused": true,
+  "toolchain": "nightly-2026-11-13",
+  "jobs": 2,
+  "axtest_flags_inherited": false
+}

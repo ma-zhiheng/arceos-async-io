@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/bounded.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-0/base-2.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/bounded.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4-g0",
+  "started_utc": "2026-12-09T08:00:48.991199+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.06406845499998326,
+  "cumulative_child_max_rss_kib": 434328,
+  "log_sha256": "45ddcee06b480b5f4974ddf07629962adeb8a8c43b26410f53e4967ab7f67a8a"
+}

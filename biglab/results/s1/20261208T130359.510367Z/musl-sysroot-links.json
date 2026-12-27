@@ -1,0 +1,7 @@
+[
+  {
+    "member": "riscv64-linux-musl-cross/riscv64-linux-musl/lib/ld-musl-riscv64.so.1",
+    "original": "/lib/libc.so",
+    "relative": "libc.so"
+  }
+]

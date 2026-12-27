@@ -1,0 +1,29 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask clippy --package dma-api`
+clippy started at: 2026-12-09 10:41:21 +0800
+running clippy for 1 package(s) with 3 check(s) from /root/os-env/tgoskits-async-io-s3
+[1/3] dma-api (base)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p dma-api -- -D warnings
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.28s
+ok: dma-api (base)
+[2/3] dma-api (feature: pool)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p dma-api --no-default-features --features pool -- -D warnings
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+ok: dma-api (feature: pool)
+[3/3] dma-api (feature: host-test)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p dma-api --tests --no-default-features --features host-test -- -D warnings
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s3/components/axklib)
+    Checking ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s3/drivers/ax-driver)
+    Checking axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s3/platforms/axplat-dyn)
+    Checking ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axhal)
+    Checking ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axruntime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.96s
+ok: dma-api (feature: host-test)
+clippy summary: 1 package(s), 3 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 3, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-09 10:41:23 +0800
+clippy elapsed: 1s
+all clippy checks passed

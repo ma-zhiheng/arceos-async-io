@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/bounded.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/src/bounded.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4-g0",
+  "started_utc": "2026-12-10T01:17:33.979141+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.056342100000165374,
+  "log_sha256": "45ddcee06b480b5f4974ddf07629962adeb8a8c43b26410f53e4967ab7f67a8a"
+}

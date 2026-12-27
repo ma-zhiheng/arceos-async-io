@@ -1,0 +1,654 @@
+{
+  "phase": 2,
+  "repetition": 3,
+  "backend": 0,
+  "rows": [
+    {
+      "phase": 2,
+      "repetition": 3,
+      "backend": 0,
+      "case": 0,
+      "requests": 10240,
+      "bytes": 65536,
+      "window": 1,
+      "quota_limit": null,
+      "blocking": true,
+      "compute": false,
+      "wall_ns": 39068367000,
+      "io_finish_ns": 39068367000,
+      "retirement_ns": null,
+      "retirement_yields": null,
+      "dma_peak": null,
+      "requests_peak": null,
+      "waiters_peak": null,
+      "quota_end": null,
+      "polls": null,
+      "wakes": null,
+      "sync_waits": 10240,
+      "peer_target": 0,
+      "peer_chunks": 0,
+      "peer_during_io": 0,
+      "peer_checksum": 0,
+      "peer_max_gap_ns": 0,
+      "app_threads": 1,
+      "device_reads": 10240,
+      "device_read_sectors": 1310720,
+      "device_writes": 0,
+      "device_failures": 0,
+      "device_inflight_end": 0,
+      "e2e": {
+        "count": 10240,
+        "sum": 37127624600,
+        "max": 61278900,
+        "p50": 3211263,
+        "p95": 5767167,
+        "p99": 10747903,
+        "bins": [
+          [
+            667,
+            3
+          ],
+          [
+            669,
+            4
+          ],
+          [
+            670,
+            8
+          ],
+          [
+            671,
+            9
+          ],
+          [
+            672,
+            12
+          ],
+          [
+            673,
+            38
+          ],
+          [
+            674,
+            47
+          ],
+          [
+            675,
+            111
+          ],
+          [
+            676,
+            141
+          ],
+          [
+            677,
+            152
+          ],
+          [
+            678,
+            234
+          ],
+          [
+            679,
+            286
+          ],
+          [
+            680,
+            409
+          ],
+          [
+            681,
+            466
+          ],
+          [
+            682,
+            486
+          ],
+          [
+            683,
+            513
+          ],
+          [
+            684,
+            444
+          ],
+          [
+            685,
+            417
+          ],
+          [
+            686,
+            411
+          ],
+          [
+            687,
+            343
+          ],
+          [
+            688,
+            360
+          ],
+          [
+            689,
+            295
+          ],
+          [
+            690,
+            305
+          ],
+          [
+            691,
+            268
+          ],
+          [
+            692,
+            272
+          ],
+          [
+            693,
+            285
+          ],
+          [
+            694,
+            252
+          ],
+          [
+            695,
+            241
+          ],
+          [
+            696,
+            222
+          ],
+          [
+            697,
+            222
+          ],
+          [
+            698,
+            203
+          ],
+          [
+            699,
+            163
+          ],
+          [
+            700,
+            191
+          ],
+          [
+            701,
+            181
+          ],
+          [
+            702,
+            150
+          ],
+          [
+            703,
+            157
+          ],
+          [
+            704,
+            118
+          ],
+          [
+            705,
+            197
+          ],
+          [
+            706,
+            196
+          ],
+          [
+            707,
+            173
+          ],
+          [
+            708,
+            142
+          ],
+          [
+            709,
+            121
+          ],
+          [
+            710,
+            86
+          ],
+          [
+            711,
+            95
+          ],
+          [
+            712,
+            69
+          ],
+          [
+            713,
+            61
+          ],
+          [
+            714,
+            62
+          ],
+          [
+            715,
+            60
+          ],
+          [
+            716,
+            52
+          ],
+          [
+            717,
+            37
+          ],
+          [
+            718,
+            36
+          ],
+          [
+            719,
+            39
+          ],
+          [
+            720,
+            25
+          ],
+          [
+            721,
+            11
+          ],
+          [
+            722,
+            24
+          ],
+          [
+            723,
+            19
+          ],
+          [
+            724,
+            16
+          ],
+          [
+            725,
+            11
+          ],
+          [
+            726,
+            20
+          ],
+          [
+            727,
+            8
+          ],
+          [
+            728,
+            9
+          ],
+          [
+            729,
+            12
+          ],
+          [
+            730,
+            12
+          ],
+          [
+            731,
+            8
+          ],
+          [
+            732,
+            9
+          ],
+          [
+            733,
+            6
+          ],
+          [
+            734,
+            9
+          ],
+          [
+            735,
+            6
+          ],
+          [
+            736,
+            7
+          ],
+          [
+            737,
+            14
+          ],
+          [
+            738,
+            7
+          ],
+          [
+            739,
+            13
+          ],
+          [
+            740,
+            16
+          ],
+          [
+            741,
+            4
+          ],
+          [
+            742,
+            7
+          ],
+          [
+            743,
+            10
+          ],
+          [
+            744,
+            7
+          ],
+          [
+            745,
+            3
+          ],
+          [
+            746,
+            3
+          ],
+          [
+            747,
+            2
+          ],
+          [
+            748,
+            12
+          ],
+          [
+            749,
+            2
+          ],
+          [
+            750,
+            5
+          ],
+          [
+            751,
+            6
+          ],
+          [
+            752,
+            1
+          ],
+          [
+            753,
+            2
+          ],
+          [
+            754,
+            5
+          ],
+          [
+            755,
+            5
+          ],
+          [
+            756,
+            3
+          ],
+          [
+            757,
+            2
+          ],
+          [
+            758,
+            2
+          ],
+          [
+            759,
+            1
+          ],
+          [
+            760,
+            1
+          ],
+          [
+            761,
+            7
+          ],
+          [
+            763,
+            3
+          ],
+          [
+            764,
+            3
+          ],
+          [
+            765,
+            1
+          ],
+          [
+            766,
+            1
+          ],
+          [
+            767,
+            1
+          ],
+          [
+            768,
+            1
+          ],
+          [
+            769,
+            4
+          ],
+          [
+            770,
+            3
+          ],
+          [
+            771,
+            1
+          ],
+          [
+            772,
+            1
+          ],
+          [
+            774,
+            1
+          ],
+          [
+            775,
+            1
+          ],
+          [
+            776,
+            2
+          ],
+          [
+            779,
+            1
+          ],
+          [
+            780,
+            1
+          ],
+          [
+            782,
+            1
+          ],
+          [
+            785,
+            1
+          ],
+          [
+            786,
+            2
+          ],
+          [
+            788,
+            2
+          ],
+          [
+            790,
+            1
+          ],
+          [
+            792,
+            1
+          ],
+          [
+            794,
+            1
+          ],
+          [
+            800,
+            1
+          ],
+          [
+            806,
+            1
+          ],
+          [
+            807,
+            1
+          ],
+          [
+            808,
+            1
+          ],
+          [
+            809,
+            1
+          ],
+          [
+            816,
+            1
+          ],
+          [
+            817,
+            1
+          ],
+          [
+            824,
+            1
+          ],
+          [
+            827,
+            1
+          ]
+        ]
+      },
+      "admission": {
+        "count": 0,
+        "sum": 0,
+        "max": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "bins": []
+      },
+      "completion": {
+        "count": 0,
+        "sum": 0,
+        "max": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "bins": []
+      },
+      "sampled_heap": 17289216,
+      "sampled_pages": 4221,
+      "errors": 0,
+      "failed": 0,
+      "inflight_end": 0,
+      "e2e_derived": {
+        "count": 10240,
+        "mean_ns": 3625744.58984375,
+        "max_ns": 61278900,
+        "p50_ns": 3211263,
+        "p95_ns": 5767167,
+        "p99_ns": 10747903
+      },
+      "admission_derived": {
+        "count": 0,
+        "mean_ns": null,
+        "max_ns": 0,
+        "p50_ns": null,
+        "p95_ns": null,
+        "p99_ns": null
+      },
+      "completion_derived": {
+        "count": 0,
+        "mean_ns": null,
+        "max_ns": 0,
+        "p50_ns": null,
+        "p95_ns": null,
+        "p99_ns": null
+      },
+      "mib_s": 16.38153957138777,
+      "iops": 262.1046331422043
+    }
+  ],
+  "qemu": {
+    "argv": [
+      "-machine",
+      "virt",
+      "-cpu",
+      "rv64",
+      "-m",
+      "256M",
+      "-smp",
+      "1",
+      "-nographic",
+      "-drive",
+      "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-3-backend-0/images-data/s1-root-fat32.img",
+      "-device",
+      "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+      "-drive",
+      "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T083105.687684Z/phase-2-rep-3-backend-0/images-data/s1-data.img",
+      "-device",
+      "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+      "-append",
+      "root=/dev/nvme0n1",
+      "-kernel",
+      "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+      "-initrd",
+      "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio"
+    ],
+    "executable": "/usr/bin/qemu-system-riscv64",
+    "pid": 7018,
+    "kernel_path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+    "kernel_sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114",
+    "started_monotonic": 1424.991222631,
+    "max_rss_kib": 97416,
+    "boot_artifacts": {
+      "-kernel": {
+        "path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+        "sha256": "127c7dbee56eb75fad247994a3b50da864c933277c3a8ab8f95ef0ff89df8114"
+      },
+      "-initrd": {
+        "path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio",
+        "sha256": "80083eacb09e5a227f593986916fc78c1452fab5b3c473a74c7d79e64aa1efd1"
+      }
+    },
+    "user_seconds": 29.7,
+    "system_seconds": 5.62,
+    "observed_elapsed_seconds": 43.61659058999999,
+    "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+  },
+  "irq_trace_events": null,
+  "readback": {
+    "verified_bytes": 16777216,
+    "sha256": "ad1ec86448d9c9e7224fb80a95523e6b61eff419b973a295285af1da15663486",
+    "errors": 0
+  },
+  "log_sha256": "6dc0c8f2fe6fcf2e5875afcb6ba25b0c967aa9da77020b9a43429498e999480e"
+}

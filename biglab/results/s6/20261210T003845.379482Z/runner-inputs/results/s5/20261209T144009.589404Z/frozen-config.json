@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "period_ns": 500000000,
+  "min_samples": 125,
+  "latency_goal_ns": 17301502,
+  "peer_gap_goal_ns": 8935600,
+  "minimum_gain_permille": 100,
+  "selected_fixed_window": 8,
+  "training_seed": 5995784577277370369,
+  "evaluation_seed": 5995784577277370370,
+  "formula": "W2 burst: target=2*median(P99); peer=2*median(max gap); samples=clamp(rate*period/4,32,128); gain=clamp(2*MAD/rate,0.10,0.50)",
+  "training_fixed_work_ns": {
+    "1": 28664758800,
+    "2": 18672414200,
+    "4": 15809285000,
+    "8": 13290620900
+  }
+}

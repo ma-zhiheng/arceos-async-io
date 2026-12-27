@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_budget.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T022833.311491Z/base-file-7.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/async_budget.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:28:55.077305+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.05838034599999986,
+  "cumulative_child_max_rss_kib": 41180,
+  "log_sha256": "2d7fb9286fadc36d94af665ee74c0e806b438ecf9d1fefb4c7e1ad0b3a54e148"
+}

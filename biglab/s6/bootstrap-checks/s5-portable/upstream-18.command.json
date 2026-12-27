@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/waiters.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:fs/ax-block/src/block/runtime/waiters.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:16:59.788081+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.10877770000024611,
+  "log_sha256": "438941ba23de6468e0c3f753eaf7b12d2f522d7b2ddc2d0bf8dc71ac34cafcac"
+}

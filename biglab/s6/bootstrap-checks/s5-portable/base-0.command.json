@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:scripts/test/std_crates.csv"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:scripts/test/std_crates.csv"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:16:49.935975+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.054749899999933405,
+  "log_sha256": "41d4824652a1a2b87cb0a3f30474ca9afa7c0adff1499d1f82d5a573b79b8081"
+}

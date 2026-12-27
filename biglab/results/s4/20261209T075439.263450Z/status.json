@@ -1,0 +1,5 @@
+{
+  "status": "failed_or_blocked",
+  "actual_acceptance": false,
+  "error": "clippy-app failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075439.263450Z/backend-1/clippy-app.log"
+}

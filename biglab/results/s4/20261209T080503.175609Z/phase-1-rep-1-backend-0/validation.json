@@ -1,0 +1,420 @@
+{
+  "phase": 1,
+  "repetition": 1,
+  "backend": 0,
+  "rows": [
+    {
+      "phase": 1,
+      "repetition": 1,
+      "backend": 0,
+      "case": 0,
+      "requests": 1024,
+      "bytes": 65536,
+      "window": 1,
+      "quota_limit": 1048576,
+      "blocking": true,
+      "compute": false,
+      "wall_ns": 3681274500,
+      "io_finish_ns": 3681274500,
+      "dma_peak": null,
+      "requests_peak": null,
+      "waiters_peak": null,
+      "quota_end": null,
+      "polls": null,
+      "wakes": null,
+      "sync_waits": 1024,
+      "peer_target": 0,
+      "peer_chunks": 0,
+      "peer_during_io": 0,
+      "peer_checksum": 0,
+      "peer_max_gap_ns": 0,
+      "app_threads": 1,
+      "device_reads": 1024,
+      "device_read_sectors": 131072,
+      "device_writes": 0,
+      "device_failures": 0,
+      "device_inflight_end": 0,
+      "e2e": {
+        "count": 1024,
+        "sum": 3525180600,
+        "max": 94858400,
+        "p50": 2883583,
+        "p95": 5242879,
+        "p99": 11010047,
+        "bins": [
+          [
+            674,
+            3
+          ],
+          [
+            675,
+            15
+          ],
+          [
+            676,
+            26
+          ],
+          [
+            677,
+            43
+          ],
+          [
+            678,
+            69
+          ],
+          [
+            679,
+            74
+          ],
+          [
+            680,
+            63
+          ],
+          [
+            681,
+            77
+          ],
+          [
+            682,
+            61
+          ],
+          [
+            683,
+            56
+          ],
+          [
+            684,
+            45
+          ],
+          [
+            685,
+            26
+          ],
+          [
+            686,
+            40
+          ],
+          [
+            687,
+            45
+          ],
+          [
+            688,
+            30
+          ],
+          [
+            689,
+            20
+          ],
+          [
+            690,
+            18
+          ],
+          [
+            691,
+            20
+          ],
+          [
+            692,
+            24
+          ],
+          [
+            693,
+            16
+          ],
+          [
+            694,
+            21
+          ],
+          [
+            695,
+            18
+          ],
+          [
+            696,
+            13
+          ],
+          [
+            697,
+            10
+          ],
+          [
+            698,
+            17
+          ],
+          [
+            699,
+            12
+          ],
+          [
+            700,
+            14
+          ],
+          [
+            701,
+            16
+          ],
+          [
+            702,
+            18
+          ],
+          [
+            703,
+            8
+          ],
+          [
+            704,
+            12
+          ],
+          [
+            705,
+            13
+          ],
+          [
+            706,
+            6
+          ],
+          [
+            707,
+            6
+          ],
+          [
+            708,
+            6
+          ],
+          [
+            709,
+            4
+          ],
+          [
+            710,
+            4
+          ],
+          [
+            711,
+            3
+          ],
+          [
+            712,
+            5
+          ],
+          [
+            713,
+            3
+          ],
+          [
+            714,
+            1
+          ],
+          [
+            715,
+            1
+          ],
+          [
+            716,
+            2
+          ],
+          [
+            717,
+            2
+          ],
+          [
+            718,
+            5
+          ],
+          [
+            719,
+            3
+          ],
+          [
+            720,
+            4
+          ],
+          [
+            721,
+            1
+          ],
+          [
+            725,
+            1
+          ],
+          [
+            727,
+            1
+          ],
+          [
+            728,
+            3
+          ],
+          [
+            729,
+            1
+          ],
+          [
+            733,
+            1
+          ],
+          [
+            735,
+            1
+          ],
+          [
+            737,
+            1
+          ],
+          [
+            739,
+            2
+          ],
+          [
+            741,
+            1
+          ],
+          [
+            742,
+            2
+          ],
+          [
+            746,
+            1
+          ],
+          [
+            750,
+            1
+          ],
+          [
+            754,
+            1
+          ],
+          [
+            774,
+            3
+          ],
+          [
+            790,
+            1
+          ],
+          [
+            792,
+            1
+          ],
+          [
+            805,
+            1
+          ],
+          [
+            813,
+            1
+          ],
+          [
+            846,
+            1
+          ]
+        ]
+      },
+      "admission": {
+        "count": 0,
+        "sum": 0,
+        "max": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "bins": []
+      },
+      "completion": {
+        "count": 0,
+        "sum": 0,
+        "max": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "bins": []
+      },
+      "sampled_heap": 17289216,
+      "sampled_pages": 4221,
+      "errors": 0,
+      "failed": 0,
+      "inflight_end": 0,
+      "e2e_derived": {
+        "count": 1024,
+        "mean_ns": 3442559.1796875,
+        "max_ns": 94858400,
+        "p50_ns": 2883583,
+        "p95_ns": 5242879,
+        "p99_ns": 11010047
+      },
+      "admission_derived": {
+        "count": 0,
+        "mean_ns": null,
+        "max_ns": 0,
+        "p50_ns": null,
+        "p95_ns": null,
+        "p99_ns": null
+      },
+      "completion_derived": {
+        "count": 0,
+        "mean_ns": null,
+        "max_ns": 0,
+        "p50_ns": null,
+        "p95_ns": null,
+        "p99_ns": null
+      },
+      "mib_s": 17.38528327621317,
+      "iops": 278.1645324194107
+    }
+  ],
+  "qemu": {
+    "argv": [
+      "-machine",
+      "virt",
+      "-cpu",
+      "rv64",
+      "-m",
+      "256M",
+      "-smp",
+      "1",
+      "-nographic",
+      "-drive",
+      "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T080503.175609Z/phase-1-rep-1-backend-0/images-data/s1-root-fat32.img",
+      "-device",
+      "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+      "-drive",
+      "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T080503.175609Z/phase-1-rep-1-backend-0/images-data/s1-data.img",
+      "-device",
+      "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+      "-append",
+      "root=/dev/nvme0n1",
+      "-kernel",
+      "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+      "-initrd",
+      "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio"
+    ],
+    "executable": "/usr/bin/qemu-system-riscv64",
+    "pid": 33071,
+    "kernel_path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+    "kernel_sha256": "3d97e97dd35a9447c96234137b7026834968b7d8626b99d1fedadd2fb6f5d1b5",
+    "started_monotonic": 1157.863442631,
+    "max_rss_kib": 97292,
+    "boot_artifacts": {
+      "-kernel": {
+        "path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.elf",
+        "sha256": "3d97e97dd35a9447c96234137b7026834968b7d8626b99d1fedadd2fb6f5d1b5"
+      },
+      "-initrd": {
+        "path": "/root/os-env/tgoskits-s4-target-0/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.initramfs.cpio",
+        "sha256": "916bc89a42ffd8615edd0b5c45db76e4443e2cc8915b40424e4edff8a3d34c9b"
+      }
+    },
+    "user_seconds": 3.63,
+    "system_seconds": 0.6,
+    "observed_elapsed_seconds": 5.501404527999966,
+    "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+  },
+  "irq_trace_events": null,
+  "readback": {
+    "verified_bytes": 16777216,
+    "sha256": "ad1ec86448d9c9e7224fb80a95523e6b61eff419b973a295285af1da15663486",
+    "errors": 0
+  },
+  "log_sha256": "a6328217640abab8f00909a7848edae017395d4b63ebb15dee6ae947415eb7b3"
+}

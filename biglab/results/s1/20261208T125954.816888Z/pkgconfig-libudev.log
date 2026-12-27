@@ -1,0 +1,4 @@
+Package libudev was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libudev.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libudev', required by 'virtual:world', not found

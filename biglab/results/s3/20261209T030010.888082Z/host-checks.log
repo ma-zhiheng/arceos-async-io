@@ -1,0 +1,12 @@
+test_complete_evidence_is_required_and_failures_are_not_hidden_by_marker (test_s1_evidence.EvidenceContractTests.test_complete_evidence_is_required_and_failures_are_not_hidden_by_marker) ... ok
+test_configuration_is_valid_toml_and_actual_guest_budget_is_checked (test_s1_evidence.EvidenceContractTests.test_configuration_is_valid_toml_and_actual_guest_budget_is_checked) ... ok
+test_host_readback_detects_corruption_and_page_reordering (test_s1_evidence.EvidenceContractTests.test_host_readback_detects_corruption_and_page_reordering) ... ok
+test_same_executor_actual_pending_and_full_batch_results_are_mandatory (test_s2_evidence.S2EvidenceTests.test_same_executor_actual_pending_and_full_batch_results_are_mandatory) ... ok
+test_caps_workload_lifetime_shutdown_and_executed_tests_are_required (test_s3_evidence.S3EvidenceTests.test_caps_workload_lifetime_shutdown_and_executed_tests_are_required) ... ok
+test_host_readback_checks_all_final_stress_regions (test_s3_evidence.S3EvidenceTests.test_host_readback_checks_all_final_stress_regions) ... ok
+test_only_the_intentional_host_test_provider_lock_edge_is_allowed (test_s3_evidence.S3EvidenceTests.test_only_the_intentional_host_test_provider_lock_edge_is_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.971s
+
+OK

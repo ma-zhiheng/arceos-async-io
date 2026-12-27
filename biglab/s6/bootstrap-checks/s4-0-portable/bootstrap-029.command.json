@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:apps/arceos/s3-async-batch/src/stress.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s3",
+  "started_utc": "2026-12-10T01:17:12.102145+00:00",
+  "elapsed_seconds": 0.061598200000389625,
+  "exit_code": 0,
+  "log_sha256": "72a5f6536ac486fdbf65a2d35f762b677c6094b2dedab7f559495e4fe267fdc8"
+}

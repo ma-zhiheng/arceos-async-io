@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/Cargo.toml"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T080503.175609Z/backend-0/base-1.resources.txt",
+    "--",
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s4-window-bench/Cargo.toml"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4-g0",
+  "started_utc": "2026-12-09T08:14:52.127243+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.058596003999923596,
+  "cumulative_child_max_rss_kib": 1943172,
+  "log_sha256": "f3bb95fea514e5c86493d749b9e09de201f2eb4e8d29f6825398a7e8c8443a6a"
+}

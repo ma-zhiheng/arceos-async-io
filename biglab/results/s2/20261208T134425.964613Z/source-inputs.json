@@ -1,0 +1,41 @@
+{
+  "base_commit": "ba171450980e05fbec4dd646a2319eabc2ffaa95",
+  "checkout": "/root/os-env/tgoskits-async-io-s2",
+  "base_file_sha256": {
+    "fs/ax-block/Cargo.toml": "9f65ed3ee4c0f65a1f53249c1be2ee8a3866dbb59a19c6ddb1ac5124d025221a",
+    "fs/ax-block/src/async_io.rs": null,
+    "fs/ax-block/src/lib.rs": "e79ef3c0f7a2ac4ec946c952d9fd02c1e82d9860005d3389385bd5674d83cef2",
+    "fs/ax-block/src/block/cache/mod.rs": "33634d16051261b1cecfc654898eab09f3e6aebc031d3c45958be0330a629ba8",
+    "fs/ax-block/src/block/cache/registry.rs": "26b53e97ed0329dee4d436ce0e1b574b7db3f4ee2cf7e0c44577e6c81601e60d",
+    "fs/ax-block/src/block/runtime/channel.rs": "577008f065c367da0d606055047085eddabd1ba97d86ce1305e9294a96ac2260",
+    "fs/ax-block/src/block/runtime/completion.rs": "3817e5c913baac8b034459bcbf43d2c4358c2715dedc9e816a14da3dacd12073",
+    "fs/ax-block/src/block/runtime/dma.rs": "bd325f4affc778962d72fe2332c9c17bd6e44d86cc1465d69da2691763af3740",
+    "fs/ax-block/src/block/runtime/waiters.rs": "438941ba23de6468e0c3f753eaf7b12d2f522d7b2ddc2d0bf8dc71ac34cafcac",
+    "fs/ax-block/src/block/runtime/lifecycle/device.rs": "2e6b80033472166a554a6ed8111d66b8f17c2912d922bd13ceb2da3c57665d68",
+    "fs/ax-block/src/block/runtime/lifecycle/mod.rs": "08f0c86844f61baebc90c9ef2089c2806bf1e323145f586dfc0b24bf65d25a32",
+    "fs/ax-block/src/block/runtime/lifecycle/submission.rs": "532df499c2da17667ac5f91c5571461fc23aace4eac7ed6851ac2151d0cd6b8f",
+    "fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs": "d4fe4e5483c21638b99d50be39180c6fad1c0fffb8e30301e49f815119f8e58d",
+    "apps/arceos/s2-async-batch/Cargo.toml": null,
+    "apps/arceos/s2-async-batch/src/main.rs": null,
+    "apps/arceos/s2-async-batch/src/progress.rs": null
+  },
+  "input_file_sha256": {
+    "fs/ax-block/Cargo.toml": "080e88178b75fd2c93ac937504e005548dfb4fd70a80cab917e1840a963a9ffa",
+    "fs/ax-block/src/async_io.rs": "d6be9fab3a93b759c5a71e819052f1dcb8ec4ffc2f19ce9cba37f24607448146",
+    "fs/ax-block/src/lib.rs": "aabb8d47865a85f40fa0c19c19d04696a57e2e822861377a6d5b10dfc3059fce",
+    "fs/ax-block/src/block/cache/mod.rs": "c0b42ed5512e1394b82f2c3dc5ae1e576129eec6e39d2e3cd57df2bf0778d61e",
+    "fs/ax-block/src/block/cache/registry.rs": "31396130c6f5116262dec1bf74868c26a54101af64a5bdb7c99b708f9b61dc72",
+    "fs/ax-block/src/block/runtime/channel.rs": "b204305918323ac87e9fb513bb8d055c8b83d40b481c48acfdb9ae96c82a4ea2",
+    "fs/ax-block/src/block/runtime/completion.rs": "9d9e250b2866acf402ad69a63ae7ff7b575ff79c922bc6b30fbe343386250810",
+    "fs/ax-block/src/block/runtime/dma.rs": "a97e95dc998fc373d98d11196523d1d0de47edaf7a24a2e1da645b63ed350a8a",
+    "fs/ax-block/src/block/runtime/waiters.rs": "c8a7643a929ede2784f07d1324dbca16ffa7b12f00f43f6f73b8dbeb7c3e90d7",
+    "fs/ax-block/src/block/runtime/lifecycle/device.rs": "4e406d88ec34e0b2676054b4d33144bfe45bf2a847a1022e45a1476999c76122",
+    "fs/ax-block/src/block/runtime/lifecycle/mod.rs": "13b31e3587707d3059e2df56fa5d228ba10f0f43cc49661fb293bd0e84e82b53",
+    "fs/ax-block/src/block/runtime/lifecycle/submission.rs": "baaddd7f8c772a8c138d55be6aa6fae9498bf162a1fa35486c0e957aaf76be25",
+    "fs/ax-block/src/block/runtime/lifecycle/tests/async_submission.rs": "05b9379866162522633ac89bad78bddfbea0a3cf974b305c724c790058a99e7a",
+    "apps/arceos/s2-async-batch/Cargo.toml": "123ad0c170ea486ee3d0a23e5c4accba6f0211424c37b7d202087fe574e317c9",
+    "apps/arceos/s2-async-batch/src/main.rs": "a24667c68c7858807e7d04e93254caba916fa5169fc3d8477ddd66db670ff5e6",
+    "apps/arceos/s2-async-batch/src/progress.rs": "b2d1462c137d45cb79c57e2e42ce94703f91e2ea9cacaf6a24251cbf632936e4"
+  },
+  "s1_checkout_modified": false
+}

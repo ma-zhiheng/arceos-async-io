@@ -1,0 +1,8 @@
+# Large runtime artifacts are retained in the complete delivery ZIP.
+/dist/
+/results/**/*.img
+/results/**/upstream.bundle
+/s6/upstream.bundle
+/s6/s3-checkpoint.bundle
+__pycache__/
+*.py[cod]

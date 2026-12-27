@@ -1,0 +1,23 @@
+	Command being timed: "cargo xtask arceos build --package arceos-s2-async-batch --target riscv64gc-unknown-none-elf --smp 1 --config /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s2/20261208T134719.525675Z/build.toml"
+	User time (seconds): 69.42
+	System time (seconds): 5.95
+	Percent of CPU this job got: 180%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 439304
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3639
+	Minor (reclaiming a frame) page faults: 1826339
+	Voluntary context switches: 42907
+	Involuntary context switches: 582
+	Swaps: 0
+	File system inputs: 410040
+	File system outputs: 260992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

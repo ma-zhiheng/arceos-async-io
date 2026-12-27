@@ -1,0 +1,277 @@
+"""Reproduce S2 component tests and normal-application QEMU acceptance."""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+
+import s1 as common
+from s1_evidence import EvidenceError, sha256, validate_qemu_record, verify_data_image
+from s2_evidence import GROUP_TEST, validate_s2_log, validate_std_tests
+
+BUNDLE = common.BUNDLE
+PROJECT = common.PROJECT
+PROTOCOL = json.loads((BUNDLE / 's2/protocol.json').read_text(encoding='utf-8'))
+common.PROTOCOL = PROTOCOL
+dump = common.dump
+execute = common.execute
+
+
+def course_event(command: list[str], cwd: Path, code: int, elapsed: float) -> None:
+    adapter = PROJECT / '.ai/course-tools/.course-monitor/ai-ingest.py'
+    event = dict(type='ai_command_result', tool='codex-s2-runner', cwd=str(PROJECT),
+                 command=shlex.join(command), exit_code=code, duration_ms=round(elapsed * 1000),
+                 reason='S2 command; actual subprocess cwd: ' + str(cwd))
+    subprocess.run([sys.executable, str(adapter)], cwd=PROJECT,
+                   input=json.dumps(event, ensure_ascii=False).encode(),
+                   stdout=subprocess.DEVNULL, check=True)
+
+
+common.course_event = course_event
+
+
+def inputs() -> dict[str, Path]:
+    result = {}
+    for directory in ('s2/overlay', 's2/app'):
+        for path in (BUNDLE / directory).rglob('*'):
+            if path.is_file():
+                result[str(path.relative_to(BUNDLE))] = path
+    for name in ('s2/protocol.json', 'scripts/s2.py', 'scripts/s2_evidence.py',
+                 'scripts/s1.py', 'scripts/s1_evidence.py'):
+        result[name] = BUNDLE / name
+    return result
+
+
+def snapshot(output: Path) -> None:
+    manifest = {}
+    for relative, path in inputs().items():
+        target = output / 'runner-inputs' / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+        manifest[relative] = sha256(target)
+    dump(output / 'runner-inputs/manifest.json', manifest)
+
+
+def source_files() -> dict[str, Path]:
+    result = {}
+    for path in (BUNDLE / 's2/overlay').rglob('*'):
+        if path.is_file():
+            result[path.relative_to(BUNDLE / 's2/overlay').as_posix()] = path
+    for path in (BUNDLE / 's2/app').rglob('*'):
+        if path.is_file():
+            result['apps/arceos/s2-async-batch/' + path.relative_to(BUNDLE / 's2/app').as_posix()] = path
+    return result
+
+
+def save_owner(source: Path, output: Path, env: dict, label: str) -> None:
+    head = execute(label + '-head', ['git', 'rev-parse', 'HEAD'], output, source, env, 30).strip()
+    dump(source.parent / (source.name + '.s2-owner.json'), {
+        'base': PROTOCOL['commit'], 'head': head,
+        'files': {name: sha256(source / name) for name in source_files()},
+    })
+
+
+def commit_source(source: Path, output: Path, env: dict, label: str, message: str) -> None:
+    names = [*source_files(), 'Cargo.lock']
+    execute(label + '-stage', ['git', 'add', '--', *names], output, source, env, 30)
+    differences = execute(label + '-staged', ['git', 'diff', '--cached', '--name-only'], output, source, env, 30)
+    if differences.strip():
+        unexpected = set(differences.splitlines()) - set(names)
+        if unexpected:
+            raise RuntimeError(f'unexpected staged source files were preserved: {unexpected}')
+        execute(label + '-commit', ['git', '-c', 'user.name=OS Lab Local',
+            '-c', 'user.email=os-lab@localhost', 'commit', '-m', message], output, source, env, 30)
+    save_owner(source, output, env, label)
+
+
+def prepare_source(source: Path, output: Path, env: dict) -> None:
+    marker = source.parent / (source.name + '.s2-owner.json')
+    if not source.exists():
+        source.parent.mkdir(parents=True, exist_ok=True)
+        s1_source = source.parent / 'tgoskits-async-io-s1'
+        origin = str(s1_source) if (s1_source / '.git').is_dir() else PROTOCOL['repository']
+        execute('clone-s2', ['git', 'clone', '--no-checkout', origin, str(source)], output, PROJECT, env)
+        execute('checkout-base', ['git', 'checkout', '--detach', PROTOCOL['commit']], output, source, env)
+        dump(marker, {'base': PROTOCOL['commit'], 'head': PROTOCOL['commit'], 'files': {}})
+    if not marker.is_file():
+        raise RuntimeError(f'S2 source has no ownership marker and was preserved: {source}')
+    owner = json.loads(marker.read_text())
+    head = execute('source-head', ['git', 'rev-parse', 'HEAD'], output, source, env, 30).strip()
+    if owner['base'] != PROTOCOL['commit'] or head != owner['head']:
+        raise RuntimeError('S2 checkout HEAD changed outside this runner; preserved')
+    status = execute('source-status', ['git', 'status', '--porcelain'], output, source, env, 30)
+    allowed = {*source_files(), 'Cargo.lock', '.arceos.toml'}
+    for row in status.splitlines():
+        if row[3:] not in allowed and row[3:] != 'apps/arceos/s2-async-batch/':
+            raise RuntimeError('unexpected source edit was preserved: ' + row)
+    base_hashes = {}
+    for number, (relative, payload) in enumerate(source_files().items()):
+        original = execute(f'base-file-{number}', ['git', 'show', PROTOCOL['commit'] + ':' + relative],
+                           output, source, env, 30, acceptable_codes=(0, 128))
+        metadata = json.loads((output / f'base-file-{number}.command.json').read_text())
+        base_bytes = (output / f'base-file-{number}.log').read_bytes() if metadata['exit_code'] == 0 else None
+        target = source / relative
+        if target.exists() and target.read_bytes() != payload.read_bytes():
+            if sha256(target) != owner.get('files', {}).get(relative) and target.read_bytes() != base_bytes:
+                raise RuntimeError(f'source file differs from both base and owned state; preserved: {target}')
+        base_hashes[relative] = sha256(output / f'base-file-{number}.log') if base_bytes is not None else None
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(payload.read_bytes())
+    execute('baseline-lock', ['git', 'show', PROTOCOL['commit'] + ':Cargo.lock'], output, source, env, 30)
+    shutil.copy2(output / 'baseline-lock.log', output / 'Cargo.lock.before')
+    dump(output / 'source-inputs.json', {'base_commit': PROTOCOL['commit'], 'checkout': str(source),
+        'base_file_sha256': base_hashes,
+        'input_file_sha256': {relative: sha256(payload) for relative, payload in source_files().items()},
+        's1_checkout_modified': False})
+    save_owner(source, output, env, 'installed-inputs')
+
+
+def deterministic_tests(source: Path, output: Path, env: dict) -> None:
+    """Show that the group test detects early return, then restore and pass."""
+    target = source / 'fs/ax-block/src/block/runtime/completion.rs'
+    correct = target.read_text()
+    start = correct.index('    pub async fn recv_async(self) -> Result<Vec<CompletedRequest>, BlkError>')
+    position = correct.index('for subscription in self.subscriptions {', start)
+    mutant = correct[:position] + correct[position:].replace(
+        'for subscription in self.subscriptions {',
+        'for subscription in self.subscriptions.into_iter().take(2) {', 1)
+    target.write_text(mutant)
+    try:
+        commit_source(source, output, env, 'sensitivity', 'test: inject early group return for sensitivity check')
+        text = execute('std-tests-red', ['cargo', 'xtask', 'test', '--since', PROTOCOL['commit']],
+                       output, source, env, acceptable_codes=(0, 1, 101))
+        if not re.search(r'test [^\r\n]*' + GROUP_TEST + r' \.\.\. FAILED', text):
+            raise EvidenceError('sensitivity check did not reach the expected failing group test')
+        dump(output / 'sensitivity.json', {'status': 'detected', 'mutation': 'return after two group members',
+             'expected_failed_test': GROUP_TEST, 'log': 'std-tests-red.log'})
+    finally:
+        target.write_text(correct)
+        commit_source(source, output, env, 'restore', 'test: restore full asynchronous group draining')
+    text = execute('std-tests', ['cargo', 'xtask', 'test', '--since', PROTOCOL['commit']], output, source, env)
+    dump(output / 'std-tests.validation.json', validate_std_tests(text))
+
+
+def run_linux(output: Path) -> None:
+    common.bootstrap_linux(output)
+    common.prepare_cross_compiler(output)
+    source = Path.home() / 'os-env/tgoskits-async-io-s2'
+    env = dict(os.environ, RUSTUP_TOOLCHAIN=PROTOCOL['toolchain'], CARGO_BUILD_JOBS='2',
+               CARGO_TARGET_DIR=str(source.parent / 'tgoskits-s1-target'),
+               LC_ALL='C', CARGO_TERM_COLOR='never', RUST_BACKTRACE='1')
+    install_env = dict(env)
+    install_env.pop('RUSTUP_TOOLCHAIN')
+    execute('rustup-install', ['rustup', 'toolchain', 'install', PROTOCOL['toolchain'],
+        '--profile', 'minimal', '--component', 'rust-src,llvm-tools,rustfmt,clippy',
+        '--target', PROTOCOL['target']], output, Path.home(), install_env)
+    sysroot = execute('rust-sysroot', ['rustc', '--print', 'sysroot'], output, PROJECT, env, 30).strip()
+    env['PATH'] = str(Path(sysroot) / 'lib/rustlib' / (platform.machine() + '-unknown-linux-gnu') / 'bin') + os.pathsep + env['PATH']
+    qemu = '/usr/bin/qemu-system-riscv64'
+    execute('qemu-version', [qemu, '--version'], output, PROJECT, env, 30)
+    execute('rustc-version', ['rustc', '-Vv'], output, PROJECT, env, 30)
+    trace_help = execute('qemu-trace-events', [qemu, '-trace', 'help'], output, PROJECT, env, 30)
+    events = [name for name in ('pci_nvme_irq_msix', 'pci_nvme_irq_pin') if re.search(r'^' + name + r'\b', trace_help, re.M)]
+    if not events:
+        raise EvidenceError('no supported raised NVMe IRQ trace event')
+    prepare_source(source, output, env)
+    execute('format', ['cargo', 'fmt', '--package', 'ax-block', '--package', PROTOCOL['package']], output, source, env)
+    for relative in source_files():
+        target = output / 'formatted-files' / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / relative, target)
+    save_owner(source, output, env, 'formatted')
+    execute('clippy-block', ['cargo', 'xtask', 'clippy', '--package', 'ax-block'], output, source, env)
+    execute('clippy-app', ['cargo', 'xtask', 'clippy', '--package', PROTOCOL['package']], output, source, env)
+    commit_source(source, output, env, 'implementation', 'feat(ax-block): add authorized asynchronous batches')
+    deterministic_tests(source, output, env)
+    patch = execute('implementation-patch', ['git', 'diff', '--binary', PROTOCOL['commit'], '--', *source_files()], output, source, env, 30)
+    (output / 'implementation.patch').write_text(patch)
+    (output / 'build.toml').write_text('features = []\nlog = "Warn"\nmax_cpu_num = 1\n'
+        'target = "riscv64gc-unknown-none-elf"\n[runtime]\ntask_stack_size = 0x40000\nscheduler_tick_ms = 5\n')
+    wrappers = output / 'bin'
+    wrappers.mkdir()
+    wrapper = wrappers / 'qemu-system-riscv64'
+    wrapper.write_text('#!/bin/sh\nexec ' + shlex.join([sys.executable, str(Path(__file__).resolve()), 'qemu-proxy', qemu]) + ' "$@"\n')
+    wrapper.chmod(0o755)
+    env['PATH'] = str(wrappers) + os.pathsep + env['PATH']
+    common_args = ['--package', PROTOCOL['package'], '--target', PROTOCOL['target'], '--smp', '1', '--config', str(output / 'build.toml')]
+    execute('app-build', ['cargo', 'xtask', 'arceos', 'build', *common_args], output, source, env)
+    runs = []
+    for number in range(1, PROTOCOL['repetitions'] + 1):
+        root, data = common.create_disks(output / f'images-{number}', output, env)
+        trace = output / f'qemu-{number}.trace'
+        config = output / f'qemu-{number}.toml'
+        record = output / f'qemu-{number}.resources.json'
+        common.write_qemu(config, root, data, trace, events, 'S2_PASS')
+        config.write_text(config.read_text().replace('S1_FAIL', 'S2_FAIL'))
+        text = execute(f'run-{number}', ['cargo', 'xtask', 'arceos', 'qemu', *common_args, '--qemu-config', str(config)],
+                       output, source, dict(env, S1_QEMU_RECORD=str(record)))
+        evidence = validate_s2_log(text, trace.read_text(), PROTOCOL)
+        resources = json.loads(record.read_text())
+        validate_qemu_record(resources, PROTOCOL)
+        evidence.update(qemu=resources, host_readback=verify_data_image(data, PROTOCOL))
+        dump(output / f'run-{number}.validation.json', evidence)
+        runs.append(evidence)
+        print(f'[run-{number}] accepted: authorized batches, same-executor progress, data and IRQ', flush=True)
+    identities = {json.dumps({k: v['sha256'] for k, v in run['qemu']['boot_artifacts'].items()}, sort_keys=True) for run in runs}
+    if len(identities) != 1:
+        raise EvidenceError('QEMU rounds used different boot artifacts')
+    status = execute('final-source-status', ['git', 'status', '--porcelain'], output, source, env, 30)
+    unexpected = [row for row in status.splitlines() if row[3:] not in ('Cargo.lock', '.arceos.toml')]
+    if unexpected:
+        raise EvidenceError('source changed after validation: ' + repr(unexpected))
+    shutil.copy2(source / 'Cargo.lock', output / 'Cargo.lock.after')
+    import tomllib
+    locks = [tomllib.loads((output / name).read_text()) for name in ('Cargo.lock.before', 'Cargo.lock.after')]
+    key = lambda p: (p['name'], p['version'], p.get('source', 'workspace'))
+    before = {key(p): p for p in locks[0]['package']}
+    after = {key(p): p for p in locks[1]['package']}
+    if any(after.get(k) != p for k, p in before.items()):
+        raise EvidenceError('an original locked package entry changed')
+    execute('disk-usage', ['du', '-sk', str(source), env['CARGO_TARGET_DIR'], str(Path.home() / 'os-env/tgoskits-s1-tools')], output, source, env)
+    dump(output / 'environment-after.json', common.inventory())
+    dump(output / 'acceptance.json', dict(status='passed', stage='S2', protocol=PROTOCOL, runs=runs,
+        base_commit=PROTOCOL['commit'], patch_sha256=sha256(output / 'implementation.patch'),
+        original_locked_entries_unchanged=len(before),
+        note='S2 correctness/integration evidence; shared DMA quotas and S4 performance comparison remain separate'))
+
+
+def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == 'qemu-proxy':
+        return common.qemu_proxy(sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('run',))
+    parser.add_argument('--wsl-user')
+    args = parser.parse_args()
+    stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+    output = BUNDLE / 'results/s2' / stamp
+    output.mkdir(parents=True, exist_ok=False)
+    try:
+        snapshot(output)
+        if os.name == 'nt':
+            path = Path(__file__).resolve()
+            linux = '/mnt/' + path.drive[0].lower() + path.as_posix()[2:]
+            command = ['wsl.exe', '-d', 'Debian']
+            if args.wsl_user:
+                command += ['--user', args.wsl_user]
+            shell = 'if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi; exec ' + shlex.join(['python3', linux, 'run'])
+            execute('wsl-run', [*command, '--exec', 'bash', '-lc', shell], output, PROJECT, timeout=14400)
+        else:
+            run_linux(output)
+    except (RuntimeError, OSError, EvidenceError) as error:
+        dump(output / 'status.json', dict(status='blocked_or_failed', actual_acceptance=False, error=str(error)))
+        print(f'S2 NOT ACCEPTED: {error}\nEvidence: {output}', file=sys.stderr, flush=True)
+        return 1
+    print(f'Evidence: {output}', flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

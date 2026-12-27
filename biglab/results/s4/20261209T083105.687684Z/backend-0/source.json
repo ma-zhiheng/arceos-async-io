@@ -1,0 +1,22 @@
+{
+  "checkout": "/root/os-env/tgoskits-async-io-s4-g0",
+  "backend": 0,
+  "lock": {
+    "original_locked_entries_unchanged": 984,
+    "intentional_locked_entry_changes": [],
+    "added": [
+      "arceos-s4-window-bench",
+      "s4-bench-metrics"
+    ]
+  },
+  "files": {
+    "Cargo.toml": "b751641e4ad1179798d85a5fc2fa673c6abb86e8cedc847b0cedaabdd2a36609",
+    "apps/arceos/s4-window-bench/Cargo.toml": "57b4e078c3d03720d5e503c45389cb63dcfd188293dba4a70fd373c8b9618fc5",
+    "apps/arceos/s4-window-bench/src/bounded.rs": "b4511ef45525d899eb6b6482a3a6f05cc5eb0101e90a9bbce62633ea0480fd5a",
+    "apps/arceos/s4-window-bench/src/main.rs": "885ffb790c651e50accd416629ca730aad3e8eb847d6bafe540d248a4600458f",
+    "apps/arceos/s4-window-bench/src/progress.rs": "48ddd9601a609c9d06e420c90cbc7b781e92c9d687903440c5ba0ff93a886010",
+    "components/s4-bench-metrics/Cargo.toml": "a50c7a7e4e201e40c7d2177f13374020799a4c42b11f3cc85c974b7a1b51f5fc",
+    "components/s4-bench-metrics/src/lib.rs": "e05f5b2797d55594870a75528ba6dda8d7d4a1ffdff83c2645ba4d7f054bb13d"
+  },
+  "patch_sha256": "68dc06b3939ec9bb3645b069dc336cf10dbcf49f750bcfdcb4d811095c8bddde"
+}

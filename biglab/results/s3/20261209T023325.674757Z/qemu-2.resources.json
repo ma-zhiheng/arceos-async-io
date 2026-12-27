@@ -1,0 +1,53 @@
+{
+  "argv": [
+    "-machine",
+    "virt",
+    "-cpu",
+    "rv64",
+    "-m",
+    "256M",
+    "-smp",
+    "1",
+    "-nographic",
+    "-drive",
+    "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T023325.674757Z/images-2/s1-root-fat32.img",
+    "-device",
+    "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+    "-drive",
+    "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T023325.674757Z/images-2/s1-data.img",
+    "-device",
+    "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+    "-append",
+    "root=/dev/nvme0n1",
+    "-D",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T023325.674757Z/qemu-2.trace",
+    "-trace",
+    "enable=pci_nvme_irq_msix",
+    "-trace",
+    "enable=pci_nvme_irq_pin",
+    "-kernel",
+    "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+    "-initrd",
+    "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.initramfs.cpio"
+  ],
+  "executable": "/usr/bin/qemu-system-riscv64",
+  "pid": 74585,
+  "kernel_path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+  "kernel_sha256": "1960101cd5dae278dac575d8714b69e55800180fb650c5d4c1e051c08951df6e",
+  "started_monotonic": 670.800544349,
+  "max_rss_kib": 100004,
+  "boot_artifacts": {
+    "-kernel": {
+      "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+      "sha256": "1960101cd5dae278dac575d8714b69e55800180fb650c5d4c1e051c08951df6e"
+    },
+    "-initrd": {
+      "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.initramfs.cpio",
+      "sha256": "6174ed56abbf544e4586ca4d43c197287e098b2256e6b630ba34f25cbdc3a85c"
+    }
+  },
+  "user_seconds": 11.41,
+  "system_seconds": 1.95,
+  "observed_elapsed_seconds": 18.46633319600005,
+  "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+}

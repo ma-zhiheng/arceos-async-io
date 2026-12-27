@@ -1,0 +1,18 @@
+S1 NOT ACCEPTED: clippy failed (exit 1); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z/clippy.log
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z
+hain install nightly-2026-11-13 --profile minimal --component rust-src,llvm-tools,rustfmt,clippy --target riscv64gc-unknown-none-elf
+[rustc-version] rustc -Vv
+[cargo-version] cargo -V
+[cross-compiler-version] riscv64-linux-musl-cc --version
+[rust-sysroot] rustc --print sysroot
+[source-head] git rev-parse --verify HEAD
+[source-status] git status --porcelain
+[component-diff-before] git diff --exit-code HEAD -- fs drivers components memory os
+[baseline-lock] git show HEAD:Cargo.lock
+[format] cargo fmt --package arceos-s1-io-baseline
+[clippy] cargo xtask clippy --package arceos-s1-io-baseline
+[clippy] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z/clippy.log
+[clippy] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z/clippy.log
+[clippy] running for 90 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z/clippy.log
+[clippy] running for 120 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z/clippy.log
+[clippy] running for 150 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T130359.510367Z/clippy.log

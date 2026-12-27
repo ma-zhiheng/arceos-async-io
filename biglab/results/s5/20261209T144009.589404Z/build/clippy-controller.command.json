@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "s5-window-control"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/build/clippy-controller.resources.txt",
+    "--",
+    "cargo",
+    "xtask",
+    "clippy",
+    "--package",
+    "s5-window-control"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:43:57.606835+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.0088214459999847,
+  "cumulative_child_max_rss_kib": 1942548,
+  "log_sha256": "51f23faa9b4eba581f9f81e5fbd7df434cd2aef6a7a25bb59c15a4e314d43513"
+}

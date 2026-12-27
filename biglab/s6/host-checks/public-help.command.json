@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\user\\miniconda3\\python.exe",
+    "biglab/reproduce.py",
+    "--help"
+  ],
+  "executed_argv": [
+    "C:\\Users\\user\\miniconda3\\python.exe",
+    "biglab/reproduce.py",
+    "--help"
+  ],
+  "cwd": "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887",
+  "started_utc": "2026-12-10T00:47:56.377635+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.26645970000004127,
+  "log_sha256": "ba2595e27d915ed82dae70c76e395ac5c7a7512d91d091007c7ceda68c372d98"
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "executed_argv": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:16:49.274502+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.10979069999984858,
+  "log_sha256": "deb81ee606b4a6611aadbd2a439be2cb15d8fd58cd8fe36634e3299bf03d0c03"
+}

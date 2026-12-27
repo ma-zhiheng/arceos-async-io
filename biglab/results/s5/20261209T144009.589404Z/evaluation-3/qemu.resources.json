@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "-machine",
+    "virt",
+    "-cpu",
+    "rv64",
+    "-m",
+    "256M",
+    "-smp",
+    "1",
+    "-nographic",
+    "-drive",
+    "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/evaluation-3/images-data/s1-root-fat32.img",
+    "-device",
+    "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+    "-drive",
+    "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/evaluation-3/images-data/s1-data.img",
+    "-device",
+    "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+    "-append",
+    "root=/dev/nvme0n1",
+    "-kernel",
+    "/root/os-env/tgoskits-s5-target/riscv64gc-unknown-linux-musl/release/arceos-s5-feedback-bench.elf",
+    "-initrd",
+    "/root/os-env/tgoskits-s5-target/riscv64gc-unknown-linux-musl/release/arceos-s5-feedback-bench.initramfs.cpio"
+  ],
+  "executable": "/usr/bin/qemu-system-riscv64",
+  "pid": 71403,
+  "kernel_path": "/root/os-env/tgoskits-s5-target/riscv64gc-unknown-linux-musl/release/arceos-s5-feedback-bench.elf",
+  "kernel_sha256": "ecf059cf7d0ee38c2bfab83f239b75ef157bc787668e91b4c80b8d5fe001aa8f",
+  "started_monotonic": 1505.44533948,
+  "max_rss_kib": 107848,
+  "boot_artifacts": {
+    "-kernel": {
+      "path": "/root/os-env/tgoskits-s5-target/riscv64gc-unknown-linux-musl/release/arceos-s5-feedback-bench.elf",
+      "sha256": "ecf059cf7d0ee38c2bfab83f239b75ef157bc787668e91b4c80b8d5fe001aa8f"
+    },
+    "-initrd": {
+      "path": "/root/os-env/tgoskits-s5-target/riscv64gc-unknown-linux-musl/release/arceos-s5-feedback-bench.initramfs.cpio",
+      "sha256": "41ba64048efa5c7dfdd6c89b7b9fdcf546daed8c25fb3936e2f81366d4312a07"
+    }
+  },
+  "user_seconds": 104.46,
+  "system_seconds": 17.34,
+  "observed_elapsed_seconds": 156.663953041,
+  "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/qemu-system-riscv64",
+    "-trace",
+    "help"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T020454.275913Z/qemu-trace-events.resources.txt",
+    "--",
+    "/usr/bin/qemu-system-riscv64",
+    "-trace",
+    "help"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-09T02:05:01.429588+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.6210751850000005,
+  "cumulative_child_max_rss_kib": 40668,
+  "log_sha256": "b0e38e66700c1563be2ba55e0f09eb28681023af874c9fcf48d71e4e7079b2de"
+}

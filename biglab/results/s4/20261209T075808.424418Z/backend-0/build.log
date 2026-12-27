@@ -1,0 +1,98 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.68s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask arceos build --package arceos-s4-window-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-0/build.toml'`
+[2026-12-09T08:02:18Z INFO  axbuild::context] Workspace root: /root/os-env/tgoskits-async-io-s4-g0
+[2026-12-09T08:02:18Z INFO  axbuild::context] Cargo target directory: /root/os-env/tgoskits-s1-target
+[axbuild] cargo build package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-0/build.toml ...
+sh -c /root/os-env/tgoskits-s1-target/axbuild/std/prebuild/prebuild-riscv64gc-unknown-linux-musl-d5c225e8ce1f7f5b.sh
+AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar
+AX_LOG=warn
+AX_NOHZ_FULL=
+AX_SCHEDULER_TICK_MS=5
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_TASK_STACK_SIZE=262144
+BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc
+CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+SMP=1
+cargo build --config /root/os-env/tgoskits-s1-target/axbuild/std/config/7f8b3f4e44224af6/config-riscv64gc-unknown-linux-musl-dynamic.toml -p arceos-s4-window-bench --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z unstable-options --target-dir /root/os-env/tgoskits-s1-target -Z json-target-spec --release --message-format json-render-diagnostics
+   Compiling rdif-def v0.4.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-def)
+   Compiling ax-crate-interface v0.5.8 (/root/os-env/tgoskits-async-io-s4-g0/components/crate_interface)
+   Compiling rdif-base v0.9.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-base)
+   Compiling trait-ffi-macros v0.4.0 (/root/os-env/tgoskits-async-io-s4-g0/components/trait-ffi/trait-ffi-macros)
+   Compiling ax-sync v0.6.0 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/modules/axsync)
+   Compiling ax-memory-addr v0.7.1 (/root/os-env/tgoskits-async-io-s4-g0/memory/memory_addr)
+   Compiling ax-lazyinit v0.5.1 (/root/os-env/tgoskits-async-io-s4-g0/components/ax-lazyinit)
+   Compiling ax-cpu v0.10.3 (/root/os-env/tgoskits-async-io-s4-g0/components/axcpu)
+   Compiling page-table-generic v0.9.1 (/root/os-env/tgoskits-async-io-s4-g0/memory/page-table-generic)
+   Compiling trait-ffi v0.3.1 (/root/os-env/tgoskits-async-io-s4-g0/components/trait-ffi/trait-ffi)
+   Compiling irq-framework v0.5.0 (/root/os-env/tgoskits-async-io-s4-g0/components/irq-framework)
+   Compiling cpu-local v0.4.3 (/root/os-env/tgoskits-async-io-s4-g0/components/cpu-local)
+   Compiling ax-percpu v0.4.24 (/root/os-env/tgoskits-async-io-s4-g0/components/percpu/percpu)
+   Compiling ax-percpu-macros v0.4.12 (/root/os-env/tgoskits-async-io-s4-g0/components/percpu/percpu_macros)
+   Compiling mmio-api v0.3.1 (/root/os-env/tgoskits-async-io-s4-g0/memory/mmio-api)
+   Compiling dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s4-g0/memory/dma-api)
+   Compiling rdif-pcie v0.3.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-pcie)
+   Compiling rdif-msi v0.3.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-msi)
+   Compiling rdif-pinctrl v0.2.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-pinctrl)
+   Compiling pcie v0.7.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/pci/pcie)
+   Compiling rdif-reset v0.2.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-reset)
+   Compiling rdif-clk v0.5.7 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-clk)
+   Compiling rdif-power v0.9.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-power)
+   Compiling rdif-iommu v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-iommu)
+   Compiling rdrive-macros v0.4.3 (/root/os-env/tgoskits-async-io-s4-g0/drivers/rdrive-macros)
+   Compiling rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-block)
+   Compiling rdrive v0.25.0 (/root/os-env/tgoskits-async-io-s4-g0/drivers/rdrive)
+   Compiling rdif-intc v0.16.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-intc)
+   Compiling rdif-serial v0.10.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-serial)
+   Compiling ax-plat-macros v0.3.10 (/root/os-env/tgoskits-async-io-s4-g0/platforms/ax-plat-macros)
+   Compiling ax-alloc v0.9.2 (/root/os-env/tgoskits-async-io-s4-g0/memory/ax-alloc)
+   Compiling some-serial v0.7.8 (/root/os-env/tgoskits-async-io-s4-g0/drivers/serial/some-serial)
+   Compiling ax-plat v0.15.0 (/root/os-env/tgoskits-async-io-s4-g0/platforms/ax-plat)
+   Compiling someboot v0.7.2 (/root/os-env/tgoskits-async-io-s4-g0/platforms/someboot)
+   Compiling ax-config v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/components/ax-config)
+   Compiling buddy-slab-allocator v0.6.1 (/root/os-env/tgoskits-async-io-s4-g0/memory/buddy-slab-allocator)
+   Compiling ranges-ext v0.6.4 (/root/os-env/tgoskits-async-io-s4-g0/memory/ranges-ext)
+   Compiling kernutil v0.3.1 (/root/os-env/tgoskits-async-io-s4-g0/components/kernutil)
+   Compiling somehal-macros v0.1.7 (/root/os-env/tgoskits-async-io-s4-g0/platforms/somehal-macros)
+   Compiling somehal v0.11.3 (/root/os-env/tgoskits-async-io-s4-g0/platforms/somehal)
+   Compiling ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s4-g0/drivers/ax-driver)
+   Compiling axklib v0.9.1 (/root/os-env/tgoskits-async-io-s4-g0/components/axklib)
+   Compiling nvme-driver v0.8.2 (/root/os-env/tgoskits-async-io-s4-g0/drivers/blk/nvme-driver)
+   Compiling ax-riscv-plic v0.4.9 (/root/os-env/tgoskits-async-io-s4-g0/drivers/intc/riscv_plic)
+   Compiling axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s4-g0/platforms/axplat-dyn)
+   Compiling ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/modules/axhal)
+   Compiling scope-local v0.6.5 (/root/os-env/tgoskits-async-io-s4-g0/components/scope-local)
+   Compiling axpoll v0.7.0 (/root/os-env/tgoskits-async-io-s4-g0/components/axpoll)
+   Compiling axfs-ng-vfs v0.8.1 (/root/os-env/tgoskits-async-io-s4-g0/fs/axfs-ng-vfs)
+   Compiling axbacktrace v0.4.12 (/root/os-env/tgoskits-async-io-s4-g0/components/axbacktrace)
+   Compiling ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/fs/ax-block)
+   Compiling ax-io v0.7.2 (/root/os-env/tgoskits-async-io-s4-g0/components/axio)
+   Compiling ax-linked-list-r4l v0.5.7 (/root/os-env/tgoskits-async-io-s4-g0/components/linked_list_r4l)
+   Compiling ax-sched v0.5.11 (/root/os-env/tgoskits-async-io-s4-g0/components/axsched)
+   Compiling ax-fs-ng v0.11.2 (/root/os-env/tgoskits-async-io-s4-g0/fs/ax-fs-ng)
+   Compiling axfs-ramfs v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/fs/axfs-backends/ramfs)
+   Compiling ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/modules/axruntime)
+   Compiling ax-memory-set v0.8.0 (/root/os-env/tgoskits-async-io-s4-g0/memory/memory_set)
+   Compiling ax-ctor-bare-macros v0.4.10 (/root/os-env/tgoskits-async-io-s4-g0/components/ctor_bare/ctor_bare_macros)
+   Compiling axpanic v0.1.1 (/root/os-env/tgoskits-async-io-s4-g0/components/axpanic)
+   Compiling ax-log v0.6.1 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/modules/axlog)
+   Compiling ax-ctor-bare v0.4.10 (/root/os-env/tgoskits-async-io-s4-g0/components/ctor_bare/ctor_bare)
+   Compiling axfs-backends v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/fs/axfs-backends)
+   Compiling ax-mm v0.8.4 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/modules/axmm)
+   Compiling ax-task v0.8.4 (/root/os-env/tgoskits-async-io-s4-g0/components/ax-task)
+   Compiling ax-ipi v0.6.5 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/modules/axipi)
+   Compiling axpoll-set v0.1.1 (/root/os-env/tgoskits-async-io-s4-g0/components/axpoll-set)
+   Compiling rdif-cpufreq v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/drivers/interface/rdif-cpufreq)
+   Compiling ax-posix-api v0.6.8 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/api/arceos_posix_api)
+   Compiling ax-cpumask v0.4.1 (/root/os-env/tgoskits-async-io-s4-g0/components/cpumask)
+   Compiling s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/components/s4-bench-metrics)
+   Compiling ax-api v0.8.6 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/api/arceos_api)
+   Compiling ax-std v0.7.5 (/root/os-env/tgoskits-async-io-s4-g0/os/arceos/ulib/axstd)
+   Compiling arceos-s4-window-bench v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/apps/arceos/s4-window-bench)
+    Finished `release` profile [optimized] target(s) in 1m 01s
+[axbuild] cargo build package=arceos-s4-window-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-0/build.toml ... done (62.17s)
+[axbuild] AXBT map: /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench.axbt
+[axbuild] cargo build elf=/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s4-window-bench
+[axbuild] cargo build artifact_dir=/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release

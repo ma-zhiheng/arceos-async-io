@@ -1,0 +1,59 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask arceos build --package arceos-s1-io-baseline --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml'`
+[2026-12-08T13:12:55Z INFO  axbuild::context] Workspace root: /root/os-env/tgoskits-async-io-s1
+[2026-12-08T13:12:55Z INFO  axbuild::context] Cargo target directory: /root/os-env/tgoskits-s1-target
+[axbuild] cargo build package=arceos-s1-io-baseline target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml ...
+sh -c /root/os-env/tgoskits-s1-target/axbuild/std/prebuild/prebuild-riscv64gc-unknown-linux-musl-d5c225e8ce1f7f5b.sh
+AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar
+AX_LOG=warn
+AX_NOHZ_FULL=
+AX_SCHEDULER_TICK_MS=5
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_TASK_STACK_SIZE=262144
+BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc
+CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+SMP=1
+cargo build --config /root/os-env/tgoskits-s1-target/axbuild/std/config/7f8b3f4e44224af6/config-riscv64gc-unknown-linux-musl-dynamic.toml -p arceos-s1-io-baseline --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z unstable-options --target-dir /root/os-env/tgoskits-s1-target -Z json-target-spec --release --message-format json-render-diagnostics
+   Compiling syn v1.0.109
+   Compiling rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s1/drivers/interface/rdif-block)
+   Compiling strsim v0.10.0
+   Compiling fnv v1.0.7
+   Compiling foldhash v0.2.0
+   Compiling equivalent v1.0.2
+   Compiling allocator-api2 v0.2.21
+   Compiling hashbrown v0.16.1
+   Compiling ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s1/drivers/ax-driver)
+   Compiling nvme-driver v0.8.2 (/root/os-env/tgoskits-async-io-s1/drivers/blk/nvme-driver)
+   Compiling darling_core v0.13.4
+   Compiling darling_macro v0.13.4
+   Compiling darling v0.13.4
+   Compiling inherit-methods-macro v0.1.0
+   Compiling slab v0.4.12
+   Compiling axfs-ng-vfs v0.8.1 (/root/os-env/tgoskits-async-io-s1/fs/axfs-ng-vfs)
+   Compiling axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s1/platforms/axplat-dyn)
+   Compiling axbacktrace v0.4.12 (/root/os-env/tgoskits-async-io-s1/components/axbacktrace)
+   Compiling atomic-waker v1.1.2
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s1/fs/ax-block)
+   Compiling ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axhal)
+   Compiling lru v0.16.4
+   Compiling axfs-ramfs v0.1.0 (/root/os-env/tgoskits-async-io-s1/fs/axfs-backends/ramfs)
+   Compiling ax-fs-ng v0.11.2 (/root/os-env/tgoskits-async-io-s1/fs/ax-fs-ng)
+   Compiling ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axruntime)
+   Compiling starry-fatfs v0.4.1-preview.2
+   Compiling axfs-backends v0.1.0 (/root/os-env/tgoskits-async-io-s1/fs/axfs-backends)
+   Compiling ax-mm v0.8.4 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axmm)
+   Compiling ax-ipi v0.6.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/modules/axipi)
+   Compiling ax-posix-api v0.6.8 (/root/os-env/tgoskits-async-io-s1/os/arceos/api/arceos_posix_api)
+   Compiling ax-api v0.8.6 (/root/os-env/tgoskits-async-io-s1/os/arceos/api/arceos_api)
+   Compiling ax-std v0.7.5 (/root/os-env/tgoskits-async-io-s1/os/arceos/ulib/axstd)
+   Compiling arceos-s1-io-baseline v0.1.0 (/root/os-env/tgoskits-async-io-s1/apps/arceos/s1-io-baseline)
+    Finished `release` profile [optimized] target(s) in 23.68s
+[axbuild] cargo build package=arceos-s1-io-baseline target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/build.toml ... done (24.06s)
+[axbuild] AXBT map: /root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s1-io-baseline.axbt
+[axbuild] cargo build elf=/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s1-io-baseline
+[axbuild] cargo build artifact_dir=/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release

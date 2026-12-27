@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/Cargo.toml"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:components/s4-bench-metrics/Cargo.toml"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:17:05.298763+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.05685860000039611,
+  "log_sha256": "884f806e050fb8b7eaf40a6c8112e5fde89dab43e5007e673801264162cc250b"
+}

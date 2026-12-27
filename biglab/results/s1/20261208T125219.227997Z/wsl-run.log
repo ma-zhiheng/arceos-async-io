@@ -1,0 +1,19 @@
+S1 NOT ACCEPTED: clippy failed (exit 101); see /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/clippy.log
+Evidence: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z
+known-none-elf
+[rustup-install] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/rustup-install.log
+[rustc-version] rustc -Vv
+[cargo-version] cargo -V
+[git-init] git init /root/os-env/tgoskits-async-io-s1
+[git-remote] git remote add origin https://github.com/rcore-os/tgoskits.git
+[source-head] git rev-parse --verify HEAD
+[git-fetch] git fetch --depth 1 origin ba171450980e05fbec4dd646a2319eabc2ffaa95
+[git-checkout] git checkout --detach ba171450980e05fbec4dd646a2319eabc2ffaa95
+[source-head-after-fetch] git rev-parse HEAD
+[source-status] git status --porcelain
+[component-diff-before] git diff --exit-code HEAD -- fs drivers components memory os
+[baseline-lock] git show HEAD:Cargo.lock
+[format] cargo fmt --package arceos-s1-io-baseline
+[clippy] cargo xtask clippy --package arceos-s1-io-baseline
+[clippy] running for 30 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/clippy.log
+[clippy] running for 60 seconds; output: /mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/clippy.log

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "bundle",
+    "verify",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/upstream.bundle"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/bundle-verify.resources.txt",
+    "--",
+    "git",
+    "bundle",
+    "verify",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/upstream.bundle"
+  ],
+  "cwd": "/root/os-env/tgoskits-s6-source-20261210T005915.537977Z",
+  "started_utc": "2026-12-10T00:59:41.698474+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.11180201000001944,
+  "cumulative_child_max_rss_kib": 56492,
+  "log_sha256": "cdd20b15ac1c53eb55467857b716ff271b706094c1e06385d5ed9a1f20e52940"
+}

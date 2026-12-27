@@ -1,0 +1,6 @@
+[detached HEAD bed93ed] feat(ax-block): add authorized asynchronous batches
+ 17 files changed, 1056 insertions(+), 133 deletions(-)
+ create mode 100644 apps/arceos/s2-async-batch/Cargo.toml
+ create mode 100644 apps/arceos/s2-async-batch/src/main.rs
+ create mode 100644 apps/arceos/s2-async-batch/src/progress.rs
+ create mode 100644 fs/ax-block/src/async_io.rs

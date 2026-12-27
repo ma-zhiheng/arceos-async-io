@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "rustc",
+    "-Vv"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/rustc-version.resources.txt",
+    "--",
+    "rustc",
+    "-Vv"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-08T12:53:04.734852+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.060585936000002505,
+  "cumulative_child_max_rss_kib": 548892,
+  "log_sha256": "707bd0fa024016bc0a32b9067ee9a5d830f1fc223c13d361b1e287c7243ac852"
+}

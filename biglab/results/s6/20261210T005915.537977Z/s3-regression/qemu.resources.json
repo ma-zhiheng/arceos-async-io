@@ -1,0 +1,53 @@
+{
+  "argv": [
+    "-machine",
+    "virt",
+    "-cpu",
+    "rv64",
+    "-m",
+    "256M",
+    "-smp",
+    "1",
+    "-nographic",
+    "-drive",
+    "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s3-regression/images-data/s1-root-fat32.img",
+    "-device",
+    "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+    "-drive",
+    "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s3-regression/images-data/s1-data.img",
+    "-device",
+    "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+    "-append",
+    "root=/dev/nvme0n1",
+    "-D",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/s3-regression/irq.trace",
+    "-trace",
+    "enable=pci_nvme_irq_msix",
+    "-trace",
+    "enable=pci_nvme_irq_pin",
+    "-kernel",
+    "/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+    "-initrd",
+    "/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.initramfs.cpio"
+  ],
+  "executable": "/usr/bin/qemu-system-riscv64",
+  "pid": 139832,
+  "kernel_path": "/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+  "kernel_sha256": "42cc79f2b27481b64962ddae44be4913a702bdbee45a492a7bedfd1f169d0775",
+  "started_monotonic": 2251.552858237,
+  "max_rss_kib": 99344,
+  "boot_artifacts": {
+    "-kernel": {
+      "path": "/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+      "sha256": "42cc79f2b27481b64962ddae44be4913a702bdbee45a492a7bedfd1f169d0775"
+    },
+    "-initrd": {
+      "path": "/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.initramfs.cpio",
+      "sha256": "4633e8018116fb0d80ec93921c8d6f89dcf3fd1d85c03ad96c0eec78930b0326"
+    }
+  },
+  "user_seconds": 10.63,
+  "system_seconds": 1.91,
+  "observed_elapsed_seconds": 17.432457031000013,
+  "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+}

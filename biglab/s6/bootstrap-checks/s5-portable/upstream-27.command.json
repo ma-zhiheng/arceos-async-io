@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/stress.rs"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95:apps/arceos/s3-async-batch/src/stress.rs"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:17:04.779105+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.0568039999998291,
+  "log_sha256": "22404363cfac4e3b6b0d6b4bfb7d52af34b5ee14eb9a46a7929a6d60dc29c908"
+}

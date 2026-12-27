@@ -1,0 +1,269 @@
+{
+  "regression_s2": {
+    "auth": {
+      "readonly": 1,
+      "invalid_plans": 7,
+      "cached_owner": 1,
+      "direct_owner": 1,
+      "rejected_device_io": 0
+    },
+    "config": {
+      "device": "nvme",
+      "role": "isolated-data",
+      "block_size": "512",
+      "disk_bytes": "134217728",
+      "io_bytes": "65536",
+      "active_bytes": "16777216",
+      "start_lba": "128",
+      "batch": "4",
+      "mode": "async-batch",
+      "axtest": "0"
+    },
+    "progress": {
+      "executor_owner": 4294967296,
+      "compute_owner": 4294967296,
+      "io_owner": 4294967296,
+      "polls": 388,
+      "pending": 131,
+      "wakes": 131,
+      "compute_chunks": 96872,
+      "pending_chunks": 96871,
+      "checksum": 7836980220563778180,
+      "compute_done": 1
+    },
+    "runtime": {
+      "reads": 256,
+      "writes": 256,
+      "read_sectors": 32768,
+      "write_sectors": 32768,
+      "submitted": 513,
+      "completed": 513,
+      "failed": 0,
+      "inflight": 0
+    },
+    "data": {
+      "verified_bytes": 16777216,
+      "ordered_results": 512,
+      "errors": 0
+    },
+    "phases": {
+      "write": {
+        "batches": 64,
+        "calls": 256,
+        "bytes": 16777216,
+        "wall_ns": 621597600,
+        "wall_mib_s": 25.74012512274822
+      },
+      "read": {
+        "batches": 64,
+        "calls": 256,
+        "bytes": 16777216,
+        "wall_ns": 368649100,
+        "wall_mib_s": 43.401706392338944
+      }
+    },
+    "raised_nvme_irqs": 7311
+  },
+  "stress": [
+    {
+      "phase": 0,
+      "producers": 4,
+      "window": 1,
+      "iterations": 96,
+      "requests": 768,
+      "per_producer": 192,
+      "quota": 32768,
+      "peak_bytes": 16384,
+      "peak_requests": 4,
+      "peak_waiters": 0,
+      "final_bytes": 0,
+      "final_requests": 0,
+      "final_batches": 0,
+      "final_waiters": 0,
+      "quarantined": 0,
+      "errors": 0,
+      "reads": 384,
+      "writes": 384,
+      "failed": 0,
+      "inflight": 0
+    },
+    {
+      "phase": 1,
+      "producers": 4,
+      "window": 2,
+      "iterations": 96,
+      "requests": 1536,
+      "per_producer": 384,
+      "quota": 32768,
+      "peak_bytes": 32768,
+      "peak_requests": 8,
+      "peak_waiters": 3,
+      "final_bytes": 0,
+      "final_requests": 0,
+      "final_batches": 0,
+      "final_waiters": 0,
+      "quarantined": 0,
+      "errors": 0,
+      "reads": 768,
+      "writes": 768,
+      "failed": 0,
+      "inflight": 0
+    },
+    {
+      "phase": 2,
+      "producers": 4,
+      "window": 4,
+      "iterations": 96,
+      "requests": 3072,
+      "per_producer": 768,
+      "quota": 32768,
+      "peak_bytes": 32768,
+      "peak_requests": 8,
+      "peak_waiters": 16,
+      "final_bytes": 0,
+      "final_requests": 0,
+      "final_batches": 0,
+      "final_waiters": 0,
+      "quarantined": 0,
+      "errors": 0,
+      "reads": 1536,
+      "writes": 1536,
+      "failed": 0,
+      "inflight": 0
+    },
+    {
+      "phase": 3,
+      "producers": 4,
+      "window": 8,
+      "iterations": 96,
+      "requests": 6144,
+      "per_producer": 1536,
+      "quota": 32768,
+      "peak_bytes": 32768,
+      "peak_requests": 8,
+      "peak_waiters": 32,
+      "final_bytes": 0,
+      "final_requests": 0,
+      "final_batches": 0,
+      "final_waiters": 0,
+      "quarantined": 0,
+      "errors": 0,
+      "reads": 3072,
+      "writes": 3072,
+      "failed": 0,
+      "inflight": 0
+    },
+    {
+      "phase": 4,
+      "producers": 8,
+      "window": 4,
+      "iterations": 32,
+      "requests": 2048,
+      "per_producer": 256,
+      "quota": 32768,
+      "peak_bytes": 32768,
+      "peak_requests": 8,
+      "peak_waiters": 32,
+      "final_bytes": 0,
+      "final_requests": 0,
+      "final_batches": 0,
+      "final_waiters": 0,
+      "quarantined": 0,
+      "errors": 0,
+      "reads": 1024,
+      "writes": 1024,
+      "failed": 0,
+      "inflight": 0
+    }
+  ],
+  "lifecycle": {
+    "rounded_512_to": 4096,
+    "delayed_result": 1,
+    "cpu_escape_retained": 1,
+    "nonpow2_12288_to": 16384,
+    "canceled_waiter": 1,
+    "canceled_accepted": 1,
+    "close_wakes": 1,
+    "final_bytes": 0,
+    "final_requests": 0,
+    "final_waiters": 0
+  },
+  "total": {
+    "requests": 13568,
+    "data_errors": 0,
+    "unexpected_timeouts": 0,
+    "axtest": 0
+  },
+  "shutdown": {
+    "irqs_released": 4,
+    "waiter_wakes": 1,
+    "accepted_terminal": 1,
+    "successful": 1,
+    "closed": 1,
+    "final_bytes": 0,
+    "final_requests": 0,
+    "final_waiters": 0,
+    "quarantined": 0
+  },
+  "qemu": {
+    "argv": [
+      "-machine",
+      "virt",
+      "-cpu",
+      "rv64",
+      "-m",
+      "256M",
+      "-smp",
+      "1",
+      "-nographic",
+      "-drive",
+      "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T024033.382649Z/images-1/s1-root-fat32.img",
+      "-device",
+      "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+      "-drive",
+      "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T024033.382649Z/images-1/s1-data.img",
+      "-device",
+      "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+      "-append",
+      "root=/dev/nvme0n1",
+      "-D",
+      "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T024033.382649Z/qemu-1.trace",
+      "-trace",
+      "enable=pci_nvme_irq_msix",
+      "-trace",
+      "enable=pci_nvme_irq_pin",
+      "-kernel",
+      "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+      "-initrd",
+      "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.initramfs.cpio"
+    ],
+    "executable": "/usr/bin/qemu-system-riscv64",
+    "pid": 107721,
+    "kernel_path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+    "kernel_sha256": "1960101cd5dae278dac575d8714b69e55800180fb650c5d4c1e051c08951df6e",
+    "started_monotonic": 1015.375223132,
+    "max_rss_kib": 98884,
+    "boot_artifacts": {
+      "-kernel": {
+        "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.elf",
+        "sha256": "1960101cd5dae278dac575d8714b69e55800180fb650c5d4c1e051c08951df6e"
+      },
+      "-initrd": {
+        "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s3-bounded-io.initramfs.cpio",
+        "sha256": "6174ed56abbf544e4586ca4d43c197287e098b2256e6b630ba34f25cbdc3a85c"
+      }
+    },
+    "user_seconds": 9.3,
+    "system_seconds": 1.6,
+    "observed_elapsed_seconds": 11.853957064000042,
+    "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+  },
+  "host_readback": {
+    "verified_bytes": 16777216,
+    "extent_sha256": "96117e287a12015b82ee2cb448221bd5f22fe3ecfc081775e9ac574769e32de8"
+  },
+  "stress_readback": {
+    "verified_bytes": 753664,
+    "extent_sha256": "1b66269ab966bd2898ac74211d39fbc32b0b345b892649005984fe5fabb4197b"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "config": {
+    "device": "nvme",
+    "role": "isolated-data",
+    "block_size": "512",
+    "disk_bytes": "134217728",
+    "io_bytes": "65536",
+    "active_bytes": "16777216",
+    "start_lba": "128",
+    "window": "2",
+    "mode": "original-sync"
+  },
+  "runtime": {
+    "reads": 256,
+    "writes": 256,
+    "read_sectors": 32768,
+    "write_sectors": 32768,
+    "submitted": 513,
+    "completed": 513,
+    "failed": 0,
+    "inflight": 0
+  },
+  "memory": {
+    "sampled_heap_max": 17297408,
+    "sampled_used_pages_max": 4223,
+    "heap_after": 17297408,
+    "used_pages_after": 4223
+  },
+  "data": {
+    "verified_bytes": "16777216",
+    "errors": "0"
+  },
+  "phases": {
+    "write": {
+      "calls": 256,
+      "bytes": 16777216,
+      "io_sum_ns": 706099200,
+      "wall_ns": 749876100,
+      "p50_ns": 1978700,
+      "p99_ns": 10618700,
+      "validated_wall_mib_s": 21.33685818230505
+    },
+    "read": {
+      "calls": 256,
+      "bytes": 16777216,
+      "io_sum_ns": 674910100,
+      "wall_ns": 719856800,
+      "p50_ns": 1926100,
+      "p99_ns": 9428100,
+      "validated_wall_mib_s": 22.22664285452329
+    }
+  },
+  "raised_nvme_irqs": 558,
+  "qemu": {
+    "argv": [
+      "-machine",
+      "virt",
+      "-cpu",
+      "rv64",
+      "-m",
+      "256M",
+      "-smp",
+      "1",
+      "-nographic",
+      "-drive",
+      "id=s1disk0,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/images-2/s1-root-fat32.img",
+      "-device",
+      "nvme,drive=s1disk0,serial=s1-0,max_ioqpairs=2,msix_qsize=3",
+      "-drive",
+      "id=s1disk1,if=none,format=raw,cache=writeback,file=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/images-2/s1-data.img",
+      "-device",
+      "nvme,drive=s1disk1,serial=s1-1,max_ioqpairs=2,msix_qsize=3",
+      "-append",
+      "root=/dev/nvme0n1",
+      "-D",
+      "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T131130.998777Z/qemu-2.trace",
+      "-trace",
+      "enable=pci_nvme_irq_msix",
+      "-trace",
+      "enable=pci_nvme_irq_pin",
+      "-kernel",
+      "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s1-io-baseline.elf",
+      "-initrd",
+      "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s1-io-baseline.initramfs.cpio"
+    ],
+    "executable": "/usr/bin/qemu-system-riscv64",
+    "pid": 5155,
+    "kernel_path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s1-io-baseline.elf",
+    "kernel_sha256": "7a07251b5859a6b1664e78730ecccadb301bdc24e9e403dbd7de039c5c747da9",
+    "started_monotonic": 121.860902092,
+    "max_rss_kib": 97284,
+    "boot_artifacts": {
+      "-kernel": {
+        "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s1-io-baseline.elf",
+        "sha256": "7a07251b5859a6b1664e78730ecccadb301bdc24e9e403dbd7de039c5c747da9"
+      },
+      "-initrd": {
+        "path": "/root/os-env/tgoskits-s1-target/riscv64gc-unknown-linux-musl/release/arceos-s1-io-baseline.initramfs.cpio",
+        "sha256": "dadfb8648e983f7ff2ddcd13b33e006e93716c573434c5e4b575c81c0237fe92"
+      }
+    },
+    "user_seconds": 1.35,
+    "system_seconds": 0.16,
+    "observed_elapsed_seconds": 2.0675039589999926,
+    "measurement": "sampled QEMU /proc VmHWM and CPU ticks; final interval may be missed"
+  },
+  "host_readback": {
+    "verified_bytes": 16777216,
+    "extent_sha256": "4c576048a200318b4a7f37a4cd8c6de5b3082de128c6919d8ed7d4b362fd5665"
+  },
+  "log": "run-2.log",
+  "trace": "qemu-2.trace"
+}

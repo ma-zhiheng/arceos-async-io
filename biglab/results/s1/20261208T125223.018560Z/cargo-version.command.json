@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cargo",
+    "-V"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/cargo-version.resources.txt",
+    "--",
+    "cargo",
+    "-V"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-08T12:53:05.020422+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.11596252599999701,
+  "cumulative_child_max_rss_kib": 548892,
+  "log_sha256": "7b5062adb092cc584911a2a899c4052bc00bc2cb059cbc6f8cb57dc65ee716dd"
+}

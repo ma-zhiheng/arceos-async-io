@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s5-feedback-bench/Cargo.toml"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s5/20261209T144009.589404Z/build/base-31.resources.txt",
+    "--",
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:apps/arceos/s5-feedback-bench/Cargo.toml"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s5",
+  "started_utc": "2026-12-09T14:41:02.536127+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.06742427700000064,
+  "cumulative_child_max_rss_kib": 56100,
+  "log_sha256": "3a4cfd01de98b6de0f4d98a230a26bacfea6e9d8773527c3883e2073d4b5659b"
+}

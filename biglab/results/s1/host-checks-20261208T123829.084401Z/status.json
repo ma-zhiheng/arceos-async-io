@@ -1,0 +1,5 @@
+{
+  "status": "host_checks_passed",
+  "qemu_acceptance": false,
+  "note": "Synthetic verifier tests and Python syntax checks only."
+}

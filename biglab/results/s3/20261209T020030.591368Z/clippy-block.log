@@ -1,0 +1,190 @@
+   Compiling ax-cpumask v0.4.1 (/root/os-env/tgoskits-async-io-s3/components/cpumask)
+   Compiling ax-memory-addr v0.7.1 (/root/os-env/tgoskits-async-io-s3/memory/memory_addr)
+   Compiling axvm-types v0.7.6 (/root/os-env/tgoskits-async-io-s3/virtualization/axvm-types)
+   Compiling ax-config v0.1.0 (/root/os-env/tgoskits-async-io-s3/components/ax-config)
+   Compiling axvmconfig v0.8.9 (/root/os-env/tgoskits-async-io-s3/virtualization/axvmconfig)
+   Compiling axbuild v0.9.1 (/root/os-env/tgoskits-async-io-s3/scripts/axbuild)
+   Compiling tg-xtask v0.5.11 (/root/os-env/tgoskits-async-io-s3/xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 38.02s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask clippy --package ax-block`
+clippy started at: 2026-12-09 10:01:40 +0800
+running clippy for 1 package(s) with 7 check(s) from /root/os-env/tgoskits-async-io-s3
+[1/7] ax-block (base)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block -- -D warnings
+    Checking rdif-def v0.4.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-def)
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Checking rdif-base v0.9.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-base)
+   Compiling ax-crate-interface v0.5.8 (/root/os-env/tgoskits-async-io-s3/components/crate_interface)
+    Checking rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-block)
+    Checking irq-framework v0.5.0 (/root/os-env/tgoskits-async-io-s3/components/irq-framework)
+    Checking ax-lazyinit v0.5.1 (/root/os-env/tgoskits-async-io-s3/components/ax-lazyinit)
+    Checking ax-sync v0.6.0 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axsync)
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.84s
+ok: ax-block (base)
+[2/7] ax-block (feature: async-io)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features async-io -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.04s
+ok: ax-block (feature: async-io)
+[3/7] ax-block (feature: cache)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features cache -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.04s
+ok: ax-block (feature: cache)
+[4/7] ax-block (feature: reclaim)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features reclaim -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.11s
+ok: ax-block (feature: reclaim)
+[5/7] ax-block (feature: write-zeroes)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features write-zeroes -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.19s
+ok: ax-block (feature: write-zeroes)
+[6/7] ax-block (feature: host-test)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --tests --no-default-features --features host-test -- -D warnings
+    Checking rdif-def v0.4.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-def)
+   Compiling trait-ffi-macros v0.4.0 (/root/os-env/tgoskits-async-io-s3/components/trait-ffi/trait-ffi-macros)
+    Checking rdif-base v0.9.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-base)
+    Checking irq-framework v0.5.0 (/root/os-env/tgoskits-async-io-s3/components/irq-framework)
+   Compiling ax-crate-interface v0.5.8 (/root/os-env/tgoskits-async-io-s3/components/crate_interface)
+   Compiling ax-cpu v0.10.3 (/root/os-env/tgoskits-async-io-s3/components/axcpu)
+    Checking ax-memory-addr v0.7.1 (/root/os-env/tgoskits-async-io-s3/memory/memory_addr)
+    Checking trait-ffi v0.3.1 (/root/os-env/tgoskits-async-io-s3/components/trait-ffi/trait-ffi)
+    Checking ax-sync v0.6.0 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axsync)
+    Checking page-table-generic v0.9.1 (/root/os-env/tgoskits-async-io-s3/memory/page-table-generic)
+   Compiling cpu-local v0.4.3 (/root/os-env/tgoskits-async-io-s3/components/cpu-local)
+    Checking rdif-pcie v0.3.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-pcie)
+    Checking rdif-msi v0.3.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-msi)
+    Checking mmio-api v0.3.1 (/root/os-env/tgoskits-async-io-s3/memory/mmio-api)
+   Compiling ax-percpu v0.4.24 (/root/os-env/tgoskits-async-io-s3/components/percpu/percpu)
+    Checking pcie v0.7.1 (/root/os-env/tgoskits-async-io-s3/drivers/pci/pcie)
+    Checking rdif-pinctrl v0.2.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-pinctrl)
+    Checking rdif-intc v0.16.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-intc)
+    Checking rdif-power v0.9.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-power)
+    Checking rdif-clk v0.5.7 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-clk)
+    Checking rdif-reset v0.2.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-reset)
+    Checking rdif-iommu v0.1.0 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-iommu)
+   Compiling rdrive-macros v0.4.3 (/root/os-env/tgoskits-async-io-s3/drivers/rdrive-macros)
+   Compiling ax-percpu-macros v0.4.12 (/root/os-env/tgoskits-async-io-s3/components/percpu/percpu_macros)
+    Checking rdrive v0.25.0 (/root/os-env/tgoskits-async-io-s3/drivers/rdrive)
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Checking rdif-serial v0.10.1 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-serial)
+   Compiling ax-plat-macros v0.3.10 (/root/os-env/tgoskits-async-io-s3/platforms/ax-plat-macros)
+   Compiling ax-alloc v0.9.2 (/root/os-env/tgoskits-async-io-s3/memory/ax-alloc)
+    Checking ax-plat v0.15.0 (/root/os-env/tgoskits-async-io-s3/platforms/ax-plat)
+   Compiling ax-config v0.1.0 (/root/os-env/tgoskits-async-io-s3/components/ax-config)
+    Checking some-serial v0.7.8 (/root/os-env/tgoskits-async-io-s3/drivers/serial/some-serial)
+   Compiling someboot v0.7.2 (/root/os-env/tgoskits-async-io-s3/platforms/someboot)
+    Checking buddy-slab-allocator v0.6.1 (/root/os-env/tgoskits-async-io-s3/memory/buddy-slab-allocator)
+    Checking ranges-ext v0.6.4 (/root/os-env/tgoskits-async-io-s3/memory/ranges-ext)
+    Checking kernutil v0.3.1 (/root/os-env/tgoskits-async-io-s3/components/kernutil)
+   Compiling somehal-macros v0.1.7 (/root/os-env/tgoskits-async-io-s3/platforms/somehal-macros)
+   Compiling ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s3/drivers/ax-driver)
+   Compiling somehal v0.11.3 (/root/os-env/tgoskits-async-io-s3/platforms/somehal)
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s3/components/axklib)
+    Checking x86-apic-driver v0.2.0 (/root/os-env/tgoskits-async-io-s3/drivers/intc/x86-apic-driver)
+   Compiling axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s3/platforms/axplat-dyn)
+   Compiling ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axhal)
+    Checking ax-linked-list-r4l v0.5.7 (/root/os-env/tgoskits-async-io-s3/components/linked_list_r4l)
+    Checking axpoll v0.7.0 (/root/os-env/tgoskits-async-io-s3/components/axpoll)
+    Checking ax-sched v0.5.11 (/root/os-env/tgoskits-async-io-s3/components/axsched)
+   Compiling ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axruntime)
+    Checking axbacktrace v0.4.12 (/root/os-env/tgoskits-async-io-s3/components/axbacktrace)
+   Compiling ax-ctor-bare-macros v0.4.10 (/root/os-env/tgoskits-async-io-s3/components/ctor_bare/ctor_bare_macros)
+    Checking axpanic v0.1.1 (/root/os-env/tgoskits-async-io-s3/components/axpanic)
+    Checking ax-ctor-bare v0.4.10 (/root/os-env/tgoskits-async-io-s3/components/ctor_bare/ctor_bare)
+    Checking ax-log v0.6.1 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axlog)
+    Checking axpoll-set v0.1.1 (/root/os-env/tgoskits-async-io-s3/components/axpoll-set)
+    Checking ax-task v0.8.4 (/root/os-env/tgoskits-async-io-s3/components/ax-task)
+    Checking rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-block)
+    Checking rdif-cpufreq v0.1.0 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-cpufreq)
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+error: pinning a value with `Box::pin` when local pinning suffices
+   --> fs/ax-block/src/async_budget.rs:384:26
+    |
+384 |         let mut future = Box::pin(future);
+    |                          ^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://clippy.rust-lang.org/main/index.html#unnecessary_box_pin
+    = note: `-D clippy::unnecessary-box-pin` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unnecessary_box_pin)]`
+help: use the `pin!` macro
+    |
+384 -         let mut future = Box::pin(future);
+384 +         let mut future = std::pin::pin!(future);
+    |
+
+error: could not compile `ax-block` (lib test) due to 1 previous error
+clippy finished at: 2026-12-09 10:01:59 +0800
+clippy elapsed: 19s
+Error: clippy failed for ax-block (feature: host-test): aborting (fail-fast, 1 check(s) remaining)
+
+Stack backtrace:
+   0: <anyhow::Error>::msg::<alloc::string::String>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.104/src/backtrace.rs:10:14
+   1: axbuild::checks::clippy::runner::run_clippy_checks::<axbuild::checks::clippy::runner::ProcessCargoRunner>
+             at ./scripts/axbuild/src/checks/clippy/runner.rs:52:13
+   2: axbuild::checks::clippy::run_workspace_clippy_command
+             at ./scripts/axbuild/src/checks/clippy/mod.rs:79:9
+   3: axbuild::cli::run_root_cli::{closure#0}
+             at ./scripts/axbuild/src/cli/mod.rs:121:35
+   4: axbuild::cli::run::{closure#0}
+             at ./scripts/axbuild/src/cli/mod.rs:99:23
+   5: tg_xtask::main::{closure#0}
+             at ./xtask/src/main.rs:7:20
+   6: <core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>> as core::future::future::Future>::poll
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/future/future.rs:133:9
+   7: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:71
+   8: tokio::task::coop::with_budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:167:5
+   9: tokio::task::coop::budget::<core::task::poll::Poll<core::result::Result<(), anyhow::Error>>, <tokio::runtime::park::CachedParkThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/task/coop/mod.rs:133:5
+  10: <tokio::runtime::park::CachedParkThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/park.rs:284:31
+  11: <tokio::runtime::context::blocking::BlockingRegionGuard>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/blocking.rs:66:14
+  12: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:92:22
+  13: tokio::runtime::context::runtime::enter_runtime::<<tokio::runtime::scheduler::multi_thread::MultiThread>::block_on<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>::{closure#0}, core::result::Result<(), anyhow::Error>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/context/runtime.rs:65:16
+  14: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/scheduler/multi_thread/mod.rs:91:9
+  15: <tokio::runtime::runtime::Runtime>::block_on_inner::<core::pin::Pin<alloc::boxed::Box<tg_xtask::main::{closure#0}>>>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:376:50
+  16: <tokio::runtime::runtime::Runtime>::block_on::<tg_xtask::main::{closure#0}>
+             at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.2/src/runtime/runtime.rs:341:18
+  17: tg_xtask::main
+             at ./xtask/src/main.rs:8:7
+  18: <fn() -> core::result::Result<(), anyhow::Error> as core::ops::function::FnOnce<()>>::call_once
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/function.rs:250:5
+  19: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), anyhow::Error>, core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/sys/backtrace.rs:166:18
+  20: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>::{closure#0}
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:206:18
+  21: <&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/core/src/ops/function.rs:287:21
+  22: std::panicking::catch_unwind::do_call::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  23: std::panicking::catch_unwind::<i32, &dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  24: std::panic::catch_unwind::<&dyn core::ops::function::Fn<(), Output = i32> + core::panic::unwind_safe::RefUnwindSafe + core::marker::Sync, i32>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  25: std::rt::lang_start_internal::{closure#0}
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:175:24
+  26: std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:573:43
+  27: std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panicking.rs:541:19
+  28: std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize>
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/panic.rs:359:14
+  29: std::rt::lang_start_internal
+             at /rustc/8eb778d04094d3af4b26580cab327e0413eb1e02/library/std/src/rt.rs:171:5
+  30: std::rt::lang_start::<core::result::Result<(), anyhow::Error>>
+             at /root/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/rt.rs:205:5
+  31: main
+  32: <unknown>
+  33: __libc_start_main
+  34: _start

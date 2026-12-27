@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/tests/std.rs"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s4/20261209T075808.424418Z/backend-1/base-6.resources.txt",
+    "--",
+    "git",
+    "show",
+    "cc6684d51981156eaf64756b3c78a1c821905d38:memory/dma-api/tests/std.rs"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s4",
+  "started_utc": "2026-12-09T07:58:27.537241+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06074219300001005,
+  "cumulative_child_max_rss_kib": 31880,
+  "log_sha256": "f2fed6e76085f53ec14de4d8bd1d76490e08e29556377e4ff1a4398ce79d73df"
+}

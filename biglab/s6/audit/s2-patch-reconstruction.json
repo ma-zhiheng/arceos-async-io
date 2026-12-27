@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "files": 16,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--check",
+        "--whitespace=error",
+        "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s2\\20261208T134719.525675Z\\implementation.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "C:\\Users\\user\\Desktop\\操作系统\\labs-2023010887\\biglab\\results\\s2\\20261208T134719.525675Z\\implementation.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

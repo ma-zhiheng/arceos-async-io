@@ -1,0 +1,51 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask clippy --package axklib`
+clippy started at: 2026-12-09 10:41:24 +0800
+running clippy for 1 package(s) with 3 check(s) from /root/os-env/tgoskits-async-io-s3
+[1/3] axklib (base)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p axklib -- -D warnings
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s3/components/axklib)
+warning: unused dependency `ax-alloc`
+  --> components/axklib/Cargo.toml:14:1
+   |
+14 | ax-alloc = { workspace = true }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `ax-alloc`
+warning: `axklib` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.29s
+ok: axklib (base)
+[2/3] axklib (feature: buddy-slab)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p axklib --no-default-features --features buddy-slab -- -D warnings
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s3/components/axklib)
+warning: unused dependency `ax-alloc`
+  --> components/axklib/Cargo.toml:14:1
+   |
+14 | ax-alloc = { workspace = true }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `ax-alloc`
+warning: `axklib` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+ok: axklib (feature: buddy-slab)
+[3/3] axklib (feature: tlsf)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p axklib --no-default-features --features tlsf -- -D warnings
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s3/components/axklib)
+warning: unused dependency `ax-alloc`
+  --> components/axklib/Cargo.toml:14:1
+   |
+14 | ax-alloc = { workspace = true }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `ax-alloc`
+warning: `axklib` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+ok: axklib (feature: tlsf)
+clippy summary: 1 package(s), 3 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 3, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-09 10:41:25 +0800
+clippy elapsed: 1s
+all clippy checks passed

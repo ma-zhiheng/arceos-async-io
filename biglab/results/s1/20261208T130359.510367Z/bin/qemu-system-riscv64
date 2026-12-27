@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/scripts/s1.py' qemu-proxy /usr/bin/qemu-system-riscv64 "$@"

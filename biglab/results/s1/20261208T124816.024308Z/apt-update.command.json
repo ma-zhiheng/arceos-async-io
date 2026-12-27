@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "apt-get",
+    "update"
+  ],
+  "executed_argv": [
+    "apt-get",
+    "update"
+  ],
+  "cwd": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887",
+  "started_utc": "2026-12-08T12:48:16.806171+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.8303570019999995,
+  "cumulative_child_max_rss_kib": 67508,
+  "log_sha256": "5b0ab6ee660a913b5bdabafebcd0a75de0c3d922a8b28e629099d27f32409a36"
+}

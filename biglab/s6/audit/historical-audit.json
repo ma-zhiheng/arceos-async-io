@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "stages": {
+    "s2": {
+      "status": "passed",
+      "evidence": "results/s2/20261208T134719.525675Z",
+      "accepted_review_sha256": "462c0aa842079e604c609cfe3240ea0287bf660de50153c27841b5657276074f",
+      "revalidation_sha256": "1c7677cdca3e757eaeab024114e37f7b34192e824d39d21ac9508ec2bbb818bc"
+    },
+    "s3": {
+      "status": "passed",
+      "evidence": "results/s3/20261209T030010.888082Z",
+      "accepted_review_sha256": "96e2516400ad877f503ce5985ada5dcfc90519498e1dab6af4442925b1f751d0",
+      "revalidation_sha256": "5cf2d78f7425f05a2defe98900d62f1d4f72b73c08d70e8de8fd23ef6e5c961b"
+    },
+    "s4": {
+      "status": "passed",
+      "evidence": "results/s4/20261209T083105.687684Z",
+      "accepted_review_sha256": "017deda7b5bb678cd8093c8d8c9b8c2a9f0f92ee9db6fb8869e30d40537e7455",
+      "revalidation_sha256": "360d26a1f24fed5f5ea06119a6ec219e1c585cc2a2f09af6af5d5df883e70acc"
+    },
+    "s5": {
+      "status": "passed",
+      "evidence": "results/s5/20261209T144009.589404Z",
+      "accepted_review_sha256": "429bf06a60466622618b4c43c0b348e725df7a914122e1eb276b94cedc8053d1",
+      "revalidation_sha256": "482a7d0261e4276417083e907e2f0f302f21322beb6442027d01e793b7ec80ae"
+    },
+    "s1": {
+      "status": "passed",
+      "evidence": "results/s1/20261208T131130.998777Z",
+      "accepted_review_sha256": "bffb7f80492623b78ae52f2a006aa3adea9be203d0eb03d2228342eadcd48f4b",
+      "revalidation_sha256": "859a791048d8a3ec5321e1b6f2b06cf6ea2b1d44eb4730a30c16d1f6e9c2afb6"
+    }
+  },
+  "scope": "read-only revalidation; not additional native boots or performance repetitions"
+}

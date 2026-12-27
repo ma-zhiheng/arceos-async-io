@@ -1,0 +1,20 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running `/root/os-env/tgoskits-s4-target-0/debug/tg-xtask clippy --package arceos-s4-window-bench`
+clippy started at: 2026-12-09 16:32:57 +0800
+running clippy for 1 package(s) with 2 check(s) from /root/os-env/tgoskits-async-io-s4-g0
+[1/2] arceos-s4-window-bench (base, target: riscv64gc-unknown-linux-musl)
+          cd /root/os-env/tgoskits-async-io-s4-g0 && AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany CARGO_UNSTABLE_JSON_TARGET_SPEC=true CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector cargo clippy --no-deps -p arceos-s4-window-bench --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z json-target-spec -Z build-std=std,panic_abort -- -D warnings
+    Checking s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/components/s4-bench-metrics)
+    Checking arceos-s4-window-bench v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/apps/arceos/s4-window-bench)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.75s
+ok: arceos-s4-window-bench (base, target: riscv64gc-unknown-linux-musl)
+[2/2] arceos-s4-window-bench (feature: arceos, target: riscv64gc-unknown-linux-musl)
+          cd /root/os-env/tgoskits-async-io-s4-g0 && AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany CARGO_UNSTABLE_JSON_TARGET_SPEC=true CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector cargo clippy --no-deps -p arceos-s4-window-bench --no-default-features --features arceos --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z json-target-spec -Z build-std=std,panic_abort -- -D warnings
+    Checking arceos-s4-window-bench v0.1.0 (/root/os-env/tgoskits-async-io-s4-g0/apps/arceos/s4-window-bench)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.52s
+ok: arceos-s4-window-bench (feature: arceos, target: riscv64gc-unknown-linux-musl)
+clippy summary: 1 package(s), 2 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 2, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-09 16:32:59 +0800
+clippy elapsed: 1s
+all clippy checks passed

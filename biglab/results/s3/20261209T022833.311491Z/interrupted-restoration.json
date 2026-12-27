@@ -1,0 +1,7 @@
+{
+  "status": "recognized_exact_runner_restoration",
+  "previous_evidence": "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T021638.516224Z",
+  "head": "f45ea66c8ff687aea67e70ec2c55b93e4caeaad6",
+  "file": "fs/ax-block/src/async_budget.rs",
+  "sha256": "26e0f2ab74cb28e651bd92ce5677cb79f2de2d98a44aa60ff7dc6df55b3dec43"
+}

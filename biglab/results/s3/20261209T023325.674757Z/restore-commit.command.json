@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "test: restore shared byte quota"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T023325.674757Z/restore-commit.resources.txt",
+    "--",
+    "git",
+    "-c",
+    "user.name=OS Lab Local",
+    "-c",
+    "user.email=os-lab@localhost",
+    "commit",
+    "-m",
+    "test: restore shared byte quota"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:36:14.586513+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.06182526600002802,
+  "cumulative_child_max_rss_kib": 1238652,
+  "log_sha256": "a2fdc1e6a60aa6b5fc37c2ddf6d8b2cf689e144e752711afb6f081e5028c7fcb"
+}

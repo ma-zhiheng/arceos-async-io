@@ -1,0 +1,14 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running `/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/debug/tg-xtask clippy --package s4-bench-metrics`
+clippy started at: 2026-12-10 09:04:52 +0800
+running clippy for 1 package(s) with 1 check(s) from /root/os-env/tgoskits-s6-source-20261210T005915.537977Z
+[1/1] s4-bench-metrics (base)
+          cd /root/os-env/tgoskits-s6-source-20261210T005915.537977Z && cargo clippy --no-deps -p s4-bench-metrics -- -D warnings
+    Checking s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/s4-bench-metrics)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+ok: s4-bench-metrics (base)
+clippy summary: 1 package(s), 1 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 1, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-10 09:04:52 +0800
+clippy elapsed: 452ms
+all clippy checks passed

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--name-only"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T021638.516224Z/implementation-staged.resources.txt",
+    "--",
+    "git",
+    "diff",
+    "--cached",
+    "--name-only"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s3",
+  "started_utc": "2026-12-09T02:17:33.677720+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.0680884739999783,
+  "cumulative_child_max_rss_kib": 233068,
+  "log_sha256": "ecbabe050b7bcd60780e49544a60425470a612db14c9db330a6e8ab5048ece5c"
+}

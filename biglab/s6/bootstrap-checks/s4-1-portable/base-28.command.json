@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:Cargo.toml"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:Cargo.toml"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s4",
+  "started_utc": "2026-12-10T01:17:52.051541+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05640900000025795,
+  "log_sha256": "6cf99b86e1af225c529ab1a0af8ad213ec271710c7901a9f95c5e597ed3cdf46"
+}

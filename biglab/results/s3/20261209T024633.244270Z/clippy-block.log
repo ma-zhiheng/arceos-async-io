@@ -1,0 +1,55 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.04s
+     Running `/root/os-env/tgoskits-s1-target/debug/tg-xtask clippy --package ax-block`
+clippy started at: 2026-12-09 10:48:10 +0800
+running clippy for 1 package(s) with 7 check(s) from /root/os-env/tgoskits-async-io-s3
+[1/7] ax-block (base)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block -- -D warnings
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Checking rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-block)
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s
+ok: ax-block (base)
+[2/7] ax-block (feature: async-io)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features async-io -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+ok: ax-block (feature: async-io)
+[3/7] ax-block (feature: cache)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features cache -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+ok: ax-block (feature: cache)
+[4/7] ax-block (feature: reclaim)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features reclaim -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.47s
+ok: ax-block (feature: reclaim)
+[5/7] ax-block (feature: write-zeroes)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --no-default-features --features write-zeroes -- -D warnings
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.45s
+ok: ax-block (feature: write-zeroes)
+[6/7] ax-block (feature: host-test)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --tests --no-default-features --features host-test -- -D warnings
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Checking axklib v0.9.1 (/root/os-env/tgoskits-async-io-s3/components/axklib)
+    Checking rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-block)
+    Checking ax-driver v0.18.1 (/root/os-env/tgoskits-async-io-s3/drivers/ax-driver)
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Checking axplat-dyn v0.10.4 (/root/os-env/tgoskits-async-io-s3/platforms/axplat-dyn)
+    Checking ax-hal v0.8.4 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axhal)
+    Checking ax-runtime v0.13.5 (/root/os-env/tgoskits-async-io-s3/os/arceos/modules/axruntime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.19s
+ok: ax-block (feature: host-test)
+[7/7] ax-block (configuration: axtest, features: host-test,reclaim,write-zeroes, target: x86_64-unknown-linux-gnu)
+          cd /root/os-env/tgoskits-async-io-s3 && cargo clippy --no-deps -p ax-block --features host-test,reclaim,write-zeroes --target x86_64-unknown-linux-gnu -- --cfg axtest -D warnings
+    Checking dma-api v0.10.2 (/root/os-env/tgoskits-async-io-s3/memory/dma-api)
+    Checking rdif-block v0.13.2 (/root/os-env/tgoskits-async-io-s3/drivers/interface/rdif-block)
+    Checking ax-block v0.1.0 (/root/os-env/tgoskits-async-io-s3/fs/ax-block)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s
+ok: ax-block (configuration: axtest, features: host-test,reclaim,write-zeroes, target: x86_64-unknown-linux-gnu)
+clippy summary: 1 package(s), 7 check(s), 1 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 7, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-09 10:48:15 +0800
+clippy elapsed: 4s
+all clippy checks passed

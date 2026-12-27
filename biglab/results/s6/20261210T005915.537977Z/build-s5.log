@@ -1,0 +1,34 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.67s
+     Running `/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/debug/tg-xtask arceos build --package arceos-s5-feedback-bench --target riscv64gc-unknown-none-elf --smp 1 --config '/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml'`
+[2026-12-10T01:16:37Z INFO  axbuild::context] Workspace root: /root/os-env/tgoskits-s6-source-20261210T005915.537977Z
+[2026-12-10T01:16:37Z INFO  axbuild::context] Cargo target directory: /root/os-env/tgoskits-s6-target-20261210T005915.537977Z
+[axbuild] cargo build package=arceos-s5-feedback-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml ...
+sh -c /root/os-env/tgoskits-s6-target-20261210T005915.537977Z/axbuild/std/prebuild/prebuild-riscv64gc-unknown-linux-musl-2edb843a364978ce.sh
+AR_riscv64gc_unknown_linux_musl=riscv64-linux-musl-ar
+AX_LOG=warn
+AX_NOHZ_FULL=
+AX_SCHEDULER_TICK_MS=5
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_TASK_STACK_SIZE=524288
+BINDGEN_EXTRA_CLANG_ARGS_riscv64gc_unknown_linux_musl=--target=riscv64-linux-musl --sysroot=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl --gcc-toolchain=/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/../riscv64-linux-musl/include -isystem /root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/lib/gcc/riscv64-linux-musl/11.2.1/include -march=rv64gc -mabi=lp64d -mcmodel=medany
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+CC_riscv64gc_unknown_linux_musl=riscv64-linux-musl-cc
+CFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+CXXFLAGS_riscv64gc_unknown_linux_musl=-march=rv64gc -mabi=lp64d -mcmodel=medany -fno-stack-protector
+SMP=1
+cargo build --config /root/os-env/tgoskits-s6-target-20261210T005915.537977Z/axbuild/std/config/5449b044ed8eadd4/config-riscv64gc-unknown-linux-musl-dynamic.toml -p arceos-s5-feedback-bench --target scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json -Z unstable-options --target-dir /root/os-env/tgoskits-s6-target-20261210T005915.537977Z -Z json-target-spec --release --message-format json-render-diagnostics
+   Compiling ax-hal v0.8.4 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/modules/axhal)
+   Compiling ax-runtime v0.13.5 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/modules/axruntime)
+   Compiling s5-window-control v0.1.0 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/s5-window-control)
+   Compiling s4-bench-metrics v0.1.0 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/components/s4-bench-metrics)
+   Compiling ax-mm v0.8.4 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/modules/axmm)
+   Compiling ax-ipi v0.6.5 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/modules/axipi)
+   Compiling ax-api v0.8.6 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/api/arceos_api)
+   Compiling ax-posix-api v0.6.8 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/api/arceos_posix_api)
+   Compiling ax-std v0.7.5 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/os/arceos/ulib/axstd)
+   Compiling arceos-s5-feedback-bench v0.1.0 (/root/os-env/tgoskits-s6-source-20261210T005915.537977Z/apps/arceos/s5-feedback-bench)
+    Finished `release` profile [optimized] target(s) in 8.34s
+[axbuild] cargo build package=arceos-s5-feedback-bench target=scripts/targets/std/pie/riscv64gc-unknown-linux-musl.json config=/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s6/20261210T005915.537977Z/arceos-s5-feedback-bench.toml ... done (8.80s)
+[axbuild] AXBT map: /root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release/arceos-s5-feedback-bench.axbt
+[axbuild] cargo build elf=/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release/arceos-s5-feedback-bench
+[axbuild] cargo build artifact_dir=/root/os-env/tgoskits-s6-target-20261210T005915.537977Z/riscv64gc-unknown-linux-musl/release

@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "git",
+    "fetch",
+    "--depth",
+    "1",
+    "origin",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s1/20261208T125223.018560Z/git-fetch.resources.txt",
+    "--",
+    "git",
+    "fetch",
+    "--depth",
+    "1",
+    "origin",
+    "ba171450980e05fbec4dd646a2319eabc2ffaa95"
+  ],
+  "cwd": "/root/os-env/tgoskits-async-io-s1",
+  "started_utc": "2026-12-08T12:53:06.432992+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 8.464767098000003,
+  "cumulative_child_max_rss_kib": 548892,
+  "log_sha256": "755698e877cceb1d8c997e490f6b63630215651d07f08c550057dd0a80751d67"
+}

@@ -1,0 +1,13 @@
+{
+  "url": "https://github.com/arceos-org/setup-musl/releases/download/prebuilt/riscv64-linux-musl-cross.tgz",
+  "status": "installed",
+  "archive_sha256": "db0bc413bd4a93f2012cc74b9ba0c4af29d8bc18b88e9c61998738ccb918604b",
+  "compiler": "/root/os-env/tgoskits-s1-tools/riscv64-linux-musl-cross/bin/riscv64-linux-musl-cc",
+  "rewritten_sysroot_links": [
+    {
+      "member": "riscv64-linux-musl-cross/riscv64-linux-musl/lib/ld-musl-riscv64.so.1",
+      "original": "/lib/libc.so",
+      "relative": "libc.so"
+    }
+  ]
+}

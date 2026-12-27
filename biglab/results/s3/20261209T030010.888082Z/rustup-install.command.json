@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "rustup",
+    "toolchain",
+    "install",
+    "nightly-2026-11-13",
+    "--profile",
+    "minimal",
+    "--component",
+    "rust-src,llvm-tools,rustfmt,clippy",
+    "--target",
+    "riscv64gc-unknown-none-elf"
+  ],
+  "executed_argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/mnt/c/Users/user/Desktop/操作系统/labs-2023010887/biglab/results/s3/20261209T030010.888082Z/rustup-install.resources.txt",
+    "--",
+    "rustup",
+    "toolchain",
+    "install",
+    "nightly-2026-11-13",
+    "--profile",
+    "minimal",
+    "--component",
+    "rust-src,llvm-tools,rustfmt,clippy",
+    "--target",
+    "riscv64gc-unknown-none-elf"
+  ],
+  "cwd": "/root",
+  "started_utc": "2026-12-09T03:00:18.375034+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 5.612667748,
+  "cumulative_child_max_rss_kib": 41076,
+  "log_sha256": "1b71de50743d4d7ff2e2e08f2a30e4c8f1b7d99a73dbfeb82d7e5410dd420ff7"
+}

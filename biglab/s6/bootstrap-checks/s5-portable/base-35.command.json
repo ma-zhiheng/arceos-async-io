@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:components/s5-window-control/Cargo.toml"
+  ],
+  "executed_argv": [
+    "git",
+    "show",
+    "2e9b0fb96ec59ce99cdfef4b0fedef77a0aa0361:components/s5-window-control/Cargo.toml"
+  ],
+  "cwd": "C:\\Users\\user\\AppData\\Local\\Temp\\s6-replay-w76b92qe\\os-env\\tgoskits-async-io-s5",
+  "started_utc": "2026-12-10T01:17:08.225533+00:00",
+  "exit_code": 128,
+  "elapsed_seconds": 0.0593260000000555,
+  "log_sha256": "5c3e898ea0b5badba5ee168bbbded4443a710d5e3011f578395b701702bec9d9"
+}

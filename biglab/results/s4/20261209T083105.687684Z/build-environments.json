@@ -1,0 +1,12 @@
+{
+  "0": {
+    "target_dir": "/root/os-env/tgoskits-s4-target-0",
+    "jobs": 2,
+    "toolchain": "nightly-2026-11-13"
+  },
+  "1": {
+    "target_dir": "/root/os-env/tgoskits-s4-target-1",
+    "jobs": 2,
+    "toolchain": "nightly-2026-11-13"
+  }
+}

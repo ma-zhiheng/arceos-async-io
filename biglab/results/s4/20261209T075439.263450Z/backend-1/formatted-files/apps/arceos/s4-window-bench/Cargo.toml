@@ -1,0 +1,23 @@
+[package]
+name = "arceos-s4-window-bench"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+
+[features]
+default = ["arceos"]
+arceos = ["ax-std/arceos", "ax-std/fatfs", "ax-std/nvme"]
+bounded = ["arceos", "ax-block/async-io"]
+
+[dependencies]
+ax-std = { workspace = true, features = ["default"] }
+ax-block = { workspace = true, features = ["cache"] }
+ax-alloc.workspace = true
+atomic-waker.workspace = true
+s4-bench-metrics.workspace = true
+
+[package.metadata.docs.rs]
+targets = ["riscv64gc-unknown-linux-musl"]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(axtest)'] }

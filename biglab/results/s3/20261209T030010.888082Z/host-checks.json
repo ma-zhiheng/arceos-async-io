@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\Users\\user\\miniconda3\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "biglab/tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.2274999000001117,
+  "observed_utc": "2026-12-09T03:06:56.895372+00:00",
+  "log_sha256": "223d09dd03b7567835d3fa0b5dc13f75d872ae8e34eea20fc833cf19f5b956ef",
+  "syntax_checks": "passed",
+  "qemu_acceptance": false,
+  "note": "Seven real host validator regressions; separate from guest evidence."
+}
